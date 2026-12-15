@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build and Release"
+  short_description: "Reproducible game builds and release preparation"
+  default_prompt: "Use $build-release to create and verify game build artifacts, package identity, install behavior, and release readiness without publishing without authorization."

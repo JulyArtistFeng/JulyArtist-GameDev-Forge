@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gameplay Verification"
+  short_description: "Tests and runtime evidence for game behavior"
+  default_prompt: "Use $gameplay-verification to verify implemented behavior through appropriate tests and a real runtime journey, recording evidence and untested gaps."

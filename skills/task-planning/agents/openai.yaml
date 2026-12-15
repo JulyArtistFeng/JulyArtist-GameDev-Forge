@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Planning"
+  short_description: "Small implementation tasks, dependencies and acceptance"
+  default_prompt: "Use $task-planning to turn approved game requirements into bounded engineering tasks with dependencies, acceptance checks, and rollback points."

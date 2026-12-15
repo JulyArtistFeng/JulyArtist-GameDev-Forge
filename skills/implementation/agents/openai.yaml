@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Implementation"
+  short_description: "Scoped game coding against an approved design"
+  default_prompt: "Use $implementation to implement one bounded task in the existing game project while preserving architecture, save compatibility, and approved design."

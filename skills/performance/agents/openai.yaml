@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Performance"
+  short_description: "Profile and optimize target-device performance"
+  default_prompt: "Use $performance to measure frame time, memory, load behavior, and other agreed budgets on the actual target workload before optimizing."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Debugging"
+  short_description: "Reproduce defects and validate root-cause fixes"
+  default_prompt: "Use $debugging to reproduce a game defect, locate the first state divergence, repair the root cause, and test the fix against adversarial neighboring cases."

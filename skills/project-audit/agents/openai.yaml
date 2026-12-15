@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Audit"
+  short_description: "Read-only game project baseline and implementation inventory"
+  default_prompt: "Use $project-audit to inspect the actual project, detect its engine and version, map approved requirements to implementation evidence, and report blockers before editing."
