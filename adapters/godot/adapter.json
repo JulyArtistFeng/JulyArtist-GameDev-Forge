@@ -1,0 +1,24 @@
+{
+  "format": "gamedev-engine-adapter/1",
+  "id": "godot",
+  "display_name": "Godot",
+  "project_markers": [
+    "project.godot"
+  ],
+  "version_policy": "Detect the installed editor with --version and reconcile with project/CI pins; do not assume a major version or auto-upgrade.",
+  "capabilities": {
+    "project_audit": "documented",
+    "resource_import": "documented",
+    "headless_startup_smoke": "documented",
+    "project_test_runner": "project_specific",
+    "csharp_build": "conditional",
+    "export": "conditional",
+    "visual_audio_device_review": "requires_target_runtime"
+  },
+  "runtime_verified": false,
+  "validation_status": "documented_not_runtime_verified",
+  "official_references": [
+    "https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html",
+    "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html"
+  ]
+}
