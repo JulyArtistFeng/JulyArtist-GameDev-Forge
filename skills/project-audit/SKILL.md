@@ -18,7 +18,7 @@ Establish what is actually present and runnable before planning changes. This is
 ## Procedure
 
 1. Read repository-level instructions (`AGENTS.md`, `README`, build docs, contribution rules) and inspect `git status`, branch and current commit. Preserve user changes; do not reset, clean or overwrite.
-2. Detect engine, language and versions from project metadata, manifests and lockfiles. Record confidence and conflicts. Do not infer from user history or from an unrelated repository.
+2. If available, run the read-only `python scripts/probe_project.py <project-root>` marker probe. Corroborate its result with project metadata, manifests and lockfiles; it does not execute the engine or prove the exact installed version. Record confidence and conflicts. Do not infer from user history or from an unrelated repository.
 3. Find the actual launch, test, import, export and packaging entrypoints. Check whether required tools are installed before invoking them.
 4. Inventory only scope-relevant systems: code owners, data sources, generated assets, save schema/migrations, tests, CI, runtime logs and build artifacts.
 5. Read the approved design handoff. Map its stable unit IDs to code/data/test locations. Mark each as absent, partial, implemented-but-unverified, verified, blocked or ambiguous.
