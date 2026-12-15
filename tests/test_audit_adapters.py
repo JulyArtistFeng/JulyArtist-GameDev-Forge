@@ -49,6 +49,17 @@ class AdapterAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "40-character SHA"):
                 audit(root)
 
+    def test_missing_fixture_evidence_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            shutil.copytree(ROOT / "adapters", root / "adapters")
+            path = root / "adapters/godot/adapter.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["fixture_evidence"] = None
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "fixture evidence URL"):
+                audit(root)
+
     def test_missing_official_references_is_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
