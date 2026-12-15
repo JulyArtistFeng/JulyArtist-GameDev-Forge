@@ -1,0 +1,4 @@
+interface:
+  display_name: "JulyArtist-GameDev-Forge"
+  short_description: "Engine-neutral game implementation, testing and delivery"
+  default_prompt: "Use $gamedev-forge to inspect the game project, consume its approved design handoff, route to the relevant implementation Skill, and report verified outcomes without changing design canon."

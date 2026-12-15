@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.dist/
+.DS_Store
+Thumbs.db
+
+# Engine-generated and local build outputs
+.godot/
+Build/
+Builds/
+build/
+dist/
+artifacts/
+*.log
