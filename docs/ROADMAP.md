@@ -34,6 +34,7 @@
 **Status: started; Godot adapter documented, runtime gate blocked.**
 
 - The core remains engine-neutral. Adapters are optional and loaded only after project markers and exact engine version are confirmed.
+- A read-only cross-engine project marker probe is included for Godot, Unity and Unreal. It distinguishes Unity project-pinned versions from Godot compatibility hints and Unreal association IDs, and fails closed on ambiguous roots.
 - First adapter: Godot. It documents import, headless startup, project-owned test harnesses, conditional C# build, export and evidence capture.
 - Static adapter audit passes. Runtime verification is **not assessed** because the authoring environment did not have a Godot executable or a project fixture. Do not treat this as an M3 exit-gate pass.
 - Next: validate the adapter on a clean Godot checkout at an explicitly pinned version, then run a deliberate negative case (missing project marker, version conflict or invalid preset). Record logs and exact binary version.
