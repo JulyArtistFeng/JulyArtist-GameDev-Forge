@@ -1,6 +1,6 @@
 # Godot adapter
 
-**Status:** documented, structurally audited; not runtime-verified in this environment.
+**Status:** documented and structurally audited; **not runtime-verified yet**. A pinned Godot 4.7.2 Linux fixture workflow is provided in `.github/workflows/godot-adapter.yml`; its runtime result must be checked before claiming fixture verification. Full-project and device validation are separate.
 
 ## Trigger and non-triggers
 

@@ -1,0 +1,80 @@
+
+name: godot-adapter-smoke
+
+on:
+  push:
+    paths:
+      - "adapters/godot/**"
+      - "scripts/probe_project.py"
+      - "tests/fixtures/godot-4.7.2/**"
+      - ".github/workflows/godot-adapter.yml"
+  pull_request:
+    paths:
+      - "adapters/godot/**"
+      - "scripts/probe_project.py"
+      - "tests/fixtures/godot-4.7.2/**"
+      - ".github/workflows/godot-adapter.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-4-7-2-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download pinned official Godot editor
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          expected="cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+          mkdir -p "$RUNNER_TEMP/godot" "$RUNNER_TEMP/godot-logs"
+          curl -fL --retry 3 "$url" -o "$RUNNER_TEMP/godot.zip"
+          echo "$expected  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Verify exact editor build
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --version | tee "$RUNNER_TEMP/godot-logs/version.txt"
+          grep -Fx "4.7.2.stable.official.ed1daf0bf" "$RUNNER_TEMP/godot-logs/version.txt"
+      - name: Import fixture resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path tests/fixtures/godot-4.7.2 --import 2>&1 | tee "$RUNNER_TEMP/godot-logs/import.txt"
+      - name: Run headless main-scene smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path tests/fixtures/godot-4.7.2 --quit-after 120 2>&1 | tee "$RUNNER_TEMP/godot-logs/main-scene.txt"
+          grep -F "GODOT_ADAPTER_MAIN_SCENE_PASS" "$RUNNER_TEMP/godot-logs/main-scene.txt"
+      - name: Run project-owned SceneTree script
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$GODOT_BIN" --headless --path tests/fixtures/godot-4.7.2 --script res://smoke.gd 2>&1 | tee "$RUNNER_TEMP/godot-logs/script.txt"
+          grep -F "GODOT_ADAPTER_SCRIPT_PASS" "$RUNNER_TEMP/godot-logs/script.txt"
+      - name: Verify unknown project root is rejected before engine execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/not-a-godot-project"
+          python scripts/probe_project.py "$RUNNER_TEMP/not-a-godot-project" > "$RUNNER_TEMP/godot-logs/negative-probe.json"
+          python -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d['status']=='UNKNOWN' and d['engine'] is None; print('GODOT_ADAPTER_NEGATIVE_PREFLIGHT_PASS')" "$RUNNER_TEMP/godot-logs/negative-probe.json"
+      - name: Upload Godot adapter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-adapter-smoke-linux
+          path: ${{ runner.temp }}/godot-logs/
+          if-no-files-found: warn
