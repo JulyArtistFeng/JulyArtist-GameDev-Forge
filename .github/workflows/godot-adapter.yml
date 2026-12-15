@@ -78,3 +78,67 @@ jobs:
           name: godot-4.7.2-adapter-smoke-linux
           path: ${{ runner.temp }}/godot-logs/
           if-no-files-found: warn
+
+  godot-4-7-2-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download pinned official Godot editor
+        shell: pwsh
+        run: |
+          $url = "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip"
+          $expected = "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"
+          $zip = Join-Path $env:RUNNER_TEMP "godot.zip"
+          $dest = Join-Path $env:RUNNER_TEMP "godot"
+          $logs = Join-Path $env:RUNNER_TEMP "godot-logs"
+          New-Item -ItemType Directory -Force -Path $dest, $logs | Out-Null
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          $actual = (Get-FileHash -Path $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne $expected) { throw "Godot archive SHA-256 mismatch: $actual" }
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          $binary = Join-Path $dest "Godot_v4.7.2-stable_win64.exe"
+          if (-not (Test-Path $binary)) { throw "Godot executable not found: $binary" }
+          "GODOT_BIN=$binary" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Verify exact editor build
+        shell: pwsh
+        run: |
+          $version = & $env:GODOT_BIN --version 2>&1
+          $version | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "godot-logs/version.txt")
+          if ($LASTEXITCODE -ne 0 -or $version -ne "4.7.2.stable.official.ed1daf0bf") { throw "Unexpected Godot version: $version" }
+      - name: Import fixture resources
+        shell: pwsh
+        run: |
+          & $env:GODOT_BIN --headless --path tests/fixtures/godot-4.7.2 --import 2>&1 | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "godot-logs/import.txt")
+          if ($LASTEXITCODE -ne 0) { throw "Godot import failed" }
+      - name: Run headless main-scene smoke
+        shell: pwsh
+        run: |
+          & $env:GODOT_BIN --headless --path tests/fixtures/godot-4.7.2 --quit-after 120 2>&1 | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "godot-logs/main-scene.txt")
+          if ($LASTEXITCODE -ne 0) { throw "Godot main-scene smoke failed" }
+          if (-not (Select-String -Path (Join-Path $env:RUNNER_TEMP "godot-logs/main-scene.txt") -Pattern "GODOT_ADAPTER_MAIN_SCENE_PASS")) { throw "Main-scene marker missing" }
+      - name: Run project-owned SceneTree script
+        shell: pwsh
+        run: |
+          & $env:GODOT_BIN --headless --path tests/fixtures/godot-4.7.2 --script res://smoke.gd 2>&1 | Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "godot-logs/script.txt")
+          if ($LASTEXITCODE -ne 0) { throw "Godot SceneTree script failed" }
+          if (-not (Select-String -Path (Join-Path $env:RUNNER_TEMP "godot-logs/script.txt") -Pattern "GODOT_ADAPTER_SCRIPT_PASS")) { throw "SceneTree script marker missing" }
+      - name: Verify unknown project root is rejected before engine execution
+        shell: pwsh
+        run: |
+          $empty = Join-Path $env:RUNNER_TEMP "not-a-godot-project"
+          New-Item -ItemType Directory -Force -Path $empty | Out-Null
+          $report = Join-Path $env:RUNNER_TEMP "godot-logs/negative-probe.json"
+          python scripts/probe_project.py $empty | Out-File -FilePath $report -Encoding utf8
+          python -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8-sig')); assert d['status']=='UNKNOWN' and d['engine'] is None; print('GODOT_ADAPTER_NEGATIVE_PREFLIGHT_PASS')" $report
+      - name: Upload Godot adapter evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-adapter-smoke-windows
+          path: ${{ runner.temp }}/godot-logs/
+          if-no-files-found: warn
