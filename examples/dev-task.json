@@ -1,0 +1,80 @@
+{
+  "format": "gamedev-dev-task/1",
+  "project": {
+    "id": "sample-platformer",
+    "name": "Sample Platformer",
+    "baseline_commit": null,
+    "engine": {
+      "status": "undecided",
+      "name": null,
+      "version": null
+    },
+    "platforms": []
+  },
+  "source_design": {
+    "authority": "user-approved-spec",
+    "format": "user-spec/1",
+    "revision": "approved-brief-001",
+    "manifest_path": null,
+    "manifest_sha256": null,
+    "unit_ids": [
+      "move-player"
+    ]
+  },
+  "task": {
+    "id": "implement-movement",
+    "title": "Implement the approved movement rule",
+    "objective": "Make the player move according to the approved movement contract.",
+    "priority": "P1",
+    "risk": "medium",
+    "scope_in": [
+      "player movement controller",
+      "movement tests"
+    ],
+    "scope_out": [
+      "camera redesign",
+      "new movement abilities"
+    ],
+    "requirement_ids": [
+      "move-player"
+    ]
+  },
+  "execution": {
+    "engine": {
+      "status": "undecided",
+      "name": null,
+      "version": null
+    },
+    "dependencies": [],
+    "steps": [
+      {
+        "id": "inspect-controller",
+        "action": "Inspect the current controller and its tests."
+      },
+      {
+        "id": "implement-rule",
+        "action": "Implement only the approved movement behavior."
+      },
+      {
+        "id": "run-tests",
+        "action": "Run the focused tests and a runtime movement check when the project supports it."
+      }
+    ],
+    "files_in_scope": []
+  },
+  "acceptance": [
+    {
+      "id": "movement-responds",
+      "criterion": "The player responds to the declared movement input and remains within the approved movement limits.",
+      "verification": "Run a focused behavior test and verify the same action in the actual runtime when available.",
+      "evidence_ids": []
+    }
+  ],
+  "recovery": {
+    "rollback_point": "The baseline commit and unmodified movement controller.",
+    "strategy": "Revert the scoped implementation commit and retain the failing reproduction/test."
+  },
+  "status": "planned",
+  "evidence": [],
+  "deviations": []
+}

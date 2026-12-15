@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gamedev-forge:schema:dev-task:1",
+  "title": "JulyArtist-GameDev-Forge implementation task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "project", "source_design", "task", "execution", "acceptance", "recovery", "status", "evidence", "deviations"],
+  "properties": {
+    "format": {"const": "gamedev-dev-task/1"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "baseline_commit"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "baseline_commit": {"type": ["string", "null"]},
+        "engine": {"$ref": "#/$defs/engine"},
+        "platforms": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "source_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authority", "format", "revision"],
+      "properties": {
+        "authority": {"enum": ["GDD-Forge", "user-approved-spec"]},
+        "format": {"enum": ["gdd-handoff/1", "user-spec/1", "none"]},
+        "revision": {"type": ["string", "null"]},
+        "manifest_path": {"type": ["string", "null"]},
+        "manifest_sha256": {"$ref": "#/$defs/hashOrNull"},
+        "unit_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "objective", "priority", "risk", "scope_in", "scope_out", "requirement_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "objective": {"type": "string", "minLength": 1},
+        "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+        "risk": {"enum": ["low", "medium", "high", "critical"]},
+        "scope_in": {"type": "array", "items": {"type": "string"}},
+        "scope_out": {"type": "array", "items": {"type": "string"}},
+        "requirement_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine", "dependencies", "steps", "files_in_scope"],
+      "properties": {
+        "engine": {"$ref": "#/$defs/engine"},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "action"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "action": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "files_in_scope": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "criterion", "verification"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "criterion": {"type": "string", "minLength": 1},
+          "verification": {"type": "string", "minLength": 1},
+          "evidence_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+        }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rollback_point", "strategy"],
+      "properties": {
+        "rollback_point": {"type": "string", "minLength": 1},
+        "strategy": {"type": "string", "minLength": 1}
+      }
+    },
+    "status": {"enum": ["planned", "blocked", "in_progress", "implemented", "verified"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "path", "sha256", "result", "method", "observed_at", "inputs"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "kind": {"enum": ["static", "unit", "integration", "runtime", "visual", "audio", "device", "performance", "build", "human"]},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/hashOrNull"},
+          "result": {"enum": ["pass", "fail", "blocked", "not_assessed"]},
+          "method": {"type": "string", "minLength": 1},
+          "observed_at": {"type": "string", "minLength": 1},
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": {"type": "string", "minLength": 1},
+                "sha256": {"$ref": "#/$defs/hash"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "deviations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_unit_id", "expected", "observed", "impact", "disposition"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "source_unit_id": {"$ref": "#/$defs/id"},
+          "expected": {"type": "string"},
+          "observed": {"type": "string"},
+          "impact": {"type": "string"},
+          "disposition": {"enum": ["fix_in_implementation", "return_to_GDD-Forge", "user_approval_required", "accepted_not_a_deviation"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "hashOrNull": {"oneOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "name", "version"],
+      "properties": {
+        "status": {"enum": ["undecided", "proposed", "approved"]},
+        "name": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
