@@ -16,9 +16,19 @@
     "visual_audio_device_review": "requires_target_runtime"
   },
   "runtime_verified": false,
-  "validation_status": "documented_not_runtime_verified",
+  "validation_status": "fixture_runtime_verified",
   "official_references": [
     "https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html",
     "https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html"
-  ]
+  ],
+  "fixture_runtime_verified": true,
+  "fixture_verified_engine_versions": [
+    "4.7.2.stable.official.ed1daf0bf"
+  ],
+  "fixture_verified_platforms": [
+    "ubuntu-latest",
+    "windows-latest"
+  ],
+  "fixture_verified_commit": "e8d4b6128680e8e245f2f719c39155d3c45d79ff",
+  "fixture_evidence": "https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49549347054"
 }
