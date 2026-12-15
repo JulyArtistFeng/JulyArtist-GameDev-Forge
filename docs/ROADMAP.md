@@ -36,7 +36,8 @@
 - The core remains engine-neutral. Adapters are optional and loaded only after project markers and exact engine version are confirmed.
 - A read-only cross-engine project marker probe is included for Godot, Unity and Unreal. It distinguishes Unity project-pinned versions from Godot compatibility hints and Unreal association IDs, and fails closed on ambiguous roots.
 - First adapter: Godot. It documents import, headless startup, project-owned test harnesses, conditional C# build, export and evidence capture.
-- Static adapter audit passes. Runtime verification is **not assessed** because the authoring environment did not have a Godot executable or a project fixture. Do not treat this as an M3 exit-gate pass.
+- A clean Godot 4.7.2 fixture and paths-filtered GitHub Actions workflow passed exact version identity, resource import, headless main-scene startup, project-owned SceneTree script execution and negative preflight on Ubuntu and Windows runners.
+- This verifies only the adapter command fixture. The full private game project, macOS, C#/.NET, visual/audio, physical input, device, performance and export dimensions remain separate and not assessed.
 - Next: validate the adapter against an authorized real-project checkout using its pinned editor and existing test runner. Record logs and exact binary version; do not copy private game source into this public tooling repository.
 - Unity and Unreal adapters are deferred until actual project demand and version-matched command validation justify them.
 - Later M3 work: save migration probes, build identity checks, platform/device test templates, performance capture and CI integration.

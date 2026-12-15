@@ -19,7 +19,7 @@ JulyArtist-GameDev-Forge is a modular, engine-neutral skill system for turning a
 - M0: independent product boundary established; repository created by the owner.
 - M1: initial competitor research and method-only distillation recorded.
 - M2: seven engine-neutral execution Skills, task contract, route-coverage checks, and a model-routing evaluation protocol are included. Intended-host model evaluation and real-project evidence remain open.
-- M3: a read-only Godot/Unity/Unreal project-marker probe is included; the first optional Godot adapter is documented and structurally audited. It is **not runtime-verified** in this authoring environment because a Godot editor binary and a real Godot project were not available. Unity and Unreal adapters remain future work.
+- M3: a read-only Godot/Unity/Unreal project-marker probe and pinned Godot 4.7.2 fixture workflow are included. Fixture smoke passes on Ubuntu and Windows; full-project, macOS, visual/audio and device validation remain unverified. Unity and Unreal adapters remain future work.
 - M4: multi-agent orchestration remains deliberately deferred until the Skills and adapters prove useful in real execution.
 
 This is an alpha package, not a claim that every workflow has been validated on a complete commercial game. Read `docs/ROADMAP.md`, `docs/DEFINITION_OF_DONE.md`, `docs/ENGINE_ADAPTER_CONTRACT.md`, and `docs/VALIDATION_REPORT.md`.

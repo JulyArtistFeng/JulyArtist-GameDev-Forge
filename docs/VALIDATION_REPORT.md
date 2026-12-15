@@ -11,7 +11,7 @@
 | `gamedev-dev-task/1` example validator | PASS | Required fields, task/acceptance IDs, explicit engine decision, evidence references and safe relative paths |
 | JSON artifact parsing | PASS | All repository JSON files parse |
 | Routing coverage lint | PASS | 14 positive/negative scenarios cover all seven child Skills; not a model-based routing benchmark |
-| Engine adapter audit | PASS | Manifest/docs structure and truthful runtime status only; no engine execution |
+| Engine adapter audit | PASS | Manifest/evidence declaration audit; pinned Godot 4.7.2 fixture runtime was separately executed on Ubuntu and Windows |
 | Unit tests | PASS | 32 tests passed on Python 3.13.5 (Linux) |
 
 ## Explicit limitations
@@ -36,4 +36,4 @@
 - `python scripts/validate_dev_task.py examples/dev-task.json`: PASS (structure and references only)
 - JSON parsing: PASS (4 JSON files)
 
-GitHub Actions run [#8](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49547455405): PASS on all four matrix combinations (Ubuntu/Windows × Python 3.12/3.13), including unit tests, Skill/routing/adapter audits, the read-only project probe, example validation and JSON parsing. The dedicated Godot 4.7.2 fixture workflow [#4](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49549347054) also passed on Ubuntu and Windows runners. Static package checks validate structure and contracts, not game quality or production readiness.
+GitHub Actions run [#15](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49550318846): PASS on all four matrix combinations (Ubuntu/Windows × Python 3.12/3.13), including 32 unit tests, Skill/routing/adapter audits, the read-only project probe, example validation and JSON parsing. The dedicated Godot 4.7.2 fixture workflow [#4](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49549347054) also passed on Ubuntu and Windows runners. Static package checks validate structure and contracts, not game quality or production readiness.

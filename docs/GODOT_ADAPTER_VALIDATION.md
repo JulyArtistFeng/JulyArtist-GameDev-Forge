@@ -12,6 +12,6 @@ The opt-in/paths-filtered workflow `.github/workflows/godot-adapter.yml` verifie
 4. a project-owned `SceneTree` script and its required output marker;
 5. negative preflight behavior for a directory without `project.godot`.
 
-A passing fixture run verifies the documented command sequence for that exact editor build on the tested Ubuntu and Windows runners. It does not verify the user's full game project, Windows/macOS, C#/.NET, visual/audio quality, input, export templates, target devices, performance or release readiness. Do not promote those dimensions to PASS based on this workflow.
+A passing fixture run verifies the documented command sequence for that exact editor build on the tested Ubuntu and Windows runners. It does not verify the user's full game project, macOS, C#/.NET, visual/audio quality, input, export templates, target devices, performance or release readiness. Do not promote those dimensions to PASS based on this workflow.
 
 The fixture uses the same Godot 4.7 feature hint pattern found in a current project. That hint is not an exact engine version; the binary's `--version` output is the version authority.
