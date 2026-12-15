@@ -65,6 +65,7 @@ python -m unittest discover -s tests -p "test_*.py"
 python scripts/audit_skills.py
 python scripts/audit_scenarios.py
 python scripts/audit_adapters.py
+python scripts/probe_project.py <project-root>
 python scripts/validate_dev_task.py examples/dev-task.json
 ```
 
@@ -72,7 +73,7 @@ GitHub Actions runs the same checks on Linux and Windows with Python 3.12 and 3.
 
 ## Technology policy
 
-The core is engine-, language-, platform-, model-, and vendor-neutral. Engine-specific guidance belongs in optional adapters under `adapters/`, with exact version detection and version-matched official references. Never auto-upgrade an engine or silently change a project's engine, language, platform, renderer, build system or dependencies.
+The read-only project probe identifies known project markers and conservatively distinguishes exact pins from compatibility hints or association IDs. The core is engine-, language-, platform-, model-, and vendor-neutral. Engine-specific guidance belongs in optional adapters under `adapters/`, with exact version detection and version-matched official references. Never auto-upgrade an engine or silently change a project's engine, language, platform, renderer, build system or dependencies.
 
 ## Research and rights
 
