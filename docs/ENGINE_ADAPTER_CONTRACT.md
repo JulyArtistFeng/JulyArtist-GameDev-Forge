@@ -15,7 +15,7 @@ The manifest must identify project markers, a version policy, capability status,
 
 ## Detection and version rules
 
-1. Detect from project files (for example, `project.godot`, `ProjectSettings/ProjectVersion.txt`, or a `.uproject` file), not from user history or repository name.
+1. Detect from project files (for example, `project.godot`, `ProjectSettings/ProjectVersion.txt`, or a `.uproject` file), not from user history or repository name. Use `scripts/probe_project.py` as a conservative marker probe when available; it does not establish the installed engine version.
 2. Confirm the installed executable and exact version using its own version output.
 3. Compare project-pinned, CI-pinned and installed versions. Report conflicts; do not pick one silently.
 4. Read the official documentation matching the installed version. A current/latest URL is a starting point, not proof that an older project supports the same flags or APIs.
