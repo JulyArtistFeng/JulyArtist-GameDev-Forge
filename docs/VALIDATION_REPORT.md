@@ -32,7 +32,8 @@
 - `python scripts/audit_scenarios.py`: PASS (14 cases; positive and negative for all 7 child Skills)
 - `python scripts/audit_adapters.py`: PASS (1 adapter; runtime status remains false)
 - `python scripts/probe_project.py .`: PASS (expected UNKNOWN because this is a tooling repository, not an engine project)
+- Godot marker fixture: PASS (detected `project.godot`; treated `config/features` value `4.7` as a compatibility hint, not the exact installed editor version)
 - `python scripts/validate_dev_task.py examples/dev-task.json`: PASS (structure and references only)
 - JSON parsing: PASS (4 JSON files)
 
-GitHub Actions run [#1](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49545817698): PASS on all four matrix combinations (Ubuntu/Windows × Python 3.12/3.13), including unit tests, all audits, example validation and JSON parsing. Static package checks validate structure and contracts, not game quality or production readiness.
+GitHub Actions run [#7](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49546954505): PASS on all four matrix combinations (Ubuntu/Windows × Python 3.12/3.13), including unit tests, Skill/routing/adapter audits, the read-only project probe, example validation and JSON parsing. Static package checks validate structure and contracts, not game quality or production readiness.
