@@ -12,7 +12,7 @@
 | JSON artifact parsing | PASS | All repository JSON files parse |
 | Routing coverage lint | PASS | 14 positive/negative scenarios cover all seven child Skills; not a model-based routing benchmark |
 | Engine adapter audit | PASS | Manifest/docs structure and truthful runtime status only; no engine execution |
-| Unit tests | PASS | 21 tests passed on Python 3.13.5 (Linux) |
+| Unit tests | PASS | 28 tests passed on Python 3.13.5 (Linux) |
 
 ## Explicit limitations
 
@@ -27,10 +27,11 @@
 ## Local run details
 
 - `python -m compileall -q scripts tests`: PASS
-- `python -m unittest discover -s tests -p "test_*.py" -v`: PASS (21 tests)
+- `python -m unittest discover -s tests -p "test_*.py" -v`: PASS (28 tests)
 - `python scripts/audit_skills.py`: PASS (8 Skills including root; 7 child routes)
 - `python scripts/audit_scenarios.py`: PASS (14 cases; positive and negative for all 7 child Skills)
 - `python scripts/audit_adapters.py`: PASS (1 adapter; runtime status remains false)
+- `python scripts/probe_project.py .`: PASS (expected UNKNOWN because this is a tooling repository, not an engine project)
 - `python scripts/validate_dev_task.py examples/dev-task.json`: PASS (structure and references only)
 - JSON parsing: PASS (4 JSON files)
 

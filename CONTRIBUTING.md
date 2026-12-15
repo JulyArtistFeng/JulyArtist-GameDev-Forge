@@ -18,6 +18,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 python scripts/audit_skills.py
 python scripts/audit_scenarios.py
 python scripts/audit_adapters.py
+python scripts/probe_project.py <project-root>
 python scripts/validate_dev_task.py examples/dev-task.json
 ```
 
