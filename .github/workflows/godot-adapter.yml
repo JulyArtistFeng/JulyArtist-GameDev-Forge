@@ -101,7 +101,7 @@ jobs:
           $actual = (Get-FileHash -Path $zip -Algorithm SHA256).Hash.ToLowerInvariant()
           if ($actual -ne $expected) { throw "Godot archive SHA-256 mismatch: $actual" }
           Expand-Archive -Path $zip -DestinationPath $dest -Force
-          $binary = Join-Path $dest "Godot_v4.7.2-stable_win64.exe"
+          $binary = Join-Path $dest "Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"
           if (-not (Test-Path $binary)) { throw "Godot executable not found: $binary" }
           "GODOT_BIN=$binary" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Verify exact editor build
