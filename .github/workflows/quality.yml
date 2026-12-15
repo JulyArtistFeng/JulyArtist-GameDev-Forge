@@ -1,0 +1,40 @@
+name: quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-quality:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile Python sources
+        run: python -m compileall -q scripts tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Skill audit
+        run: python scripts/audit_skills.py
+      - name: Routing coverage audit
+        run: python scripts/audit_scenarios.py
+      - name: Engine adapter audit
+        run: python scripts/audit_adapters.py
+      - name: Validate example development task
+        run: python scripts/validate_dev_task.py examples/dev-task.json
+      - name: Parse JSON artifacts
+        run: python -c "import json,pathlib; files=list(pathlib.Path('.').rglob('*.json')); [json.loads(p.read_text(encoding='utf-8')) for p in files if '.git' not in p.parts and '__pycache__' not in p.parts]; print(f'Validated {len(files)} JSON files')"
