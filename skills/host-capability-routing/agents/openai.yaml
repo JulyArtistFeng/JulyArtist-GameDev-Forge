@@ -1,0 +1,4 @@
+interface:
+  display_name: "Host Capability Router"
+  short_description: "Discover and select the best tools and specialist Skills actually available"
+  default_prompt: "Use $host-capability-routing to inspect the current host's actual tools and installed Skills, compare safe and cost-aware options for this production task, and return a verified toolchain decision without assuming unavailable capabilities."

@@ -21,7 +21,7 @@ Do not silently change host configuration during a run. Do not use private proje
 
 ## Execution
 
-1. Use the exact 32 prompts from `routing-cases.json`; do not paraphrase.
+1. Use the exact 36 prompts from `routing-cases.json`; do not paraphrase.
 2. Randomize case order. Each attempt starts in a fresh conversation/session with no prior case context.
 3. Run each case at least three times for a baseline. Record one row per attempt.
 4. Observe actual Skill activation/tool routing from host-visible traces. Do not infer activation from the assistant's prose or from the quality of its answer.
@@ -46,7 +46,7 @@ The scorer validates result structure and calculates metrics. It does not indepe
 ## Suggested baseline gate (provisional)
 
 For an initial 3-attempt-per-case run, use the following as a proposed internal gate, not a universal industry benchmark:
-- full coverage of all 32 cases;
+- full coverage of all 36 cases;
 - at least 3 attempts per case;
 - positive recall at least 0.90;
 - negative specificity at least 0.95;

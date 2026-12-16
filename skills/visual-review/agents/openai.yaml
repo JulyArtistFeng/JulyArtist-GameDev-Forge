@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Review"
+  short_description: "Matched visual QA and regression review"
+  default_prompt: "Use $visual-review to compare approved targets with exact-build captures, triage measurable drift and verify repairs"

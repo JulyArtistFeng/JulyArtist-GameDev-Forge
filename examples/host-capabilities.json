@@ -1,0 +1,35 @@
+{
+  "format": "gamedev-host-capabilities/1",
+  "host": {
+    "name": "Example host",
+    "version": null,
+    "model": null,
+    "model_version": null,
+    "inspected_at": "2026-12-16T00:00:00Z"
+  },
+  "capabilities": [
+    {
+      "id": "engine-runtime",
+      "category": "engine_runtime",
+      "status": "not_assessed",
+      "provider": null,
+      "tool_name": null,
+      "prerequisite_skills": [],
+      "version": null,
+      "cost": {
+        "class": "unknown",
+        "notes": "Not inspected in this example."
+      },
+      "data_handling": {
+        "class": "unknown",
+        "notes": "Not inspected in this example."
+      },
+      "limitations": [
+        "Example only; no real engine access is claimed."
+      ],
+      "verification": "not_assessed",
+      "evidence_refs": [],
+      "notes": "A real project must inspect the host and exact engine version."
+    }
+  ]
+}

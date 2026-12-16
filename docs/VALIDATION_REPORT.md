@@ -1,6 +1,6 @@
-# JulyArtist-GameDev-Forge 0.4.0-alpha validation report
+# JulyArtist-GameDev-Forge validation report
 
-**Status:** the initial upgrade commit passed the repository CI matrix. This evidence is tied to that exact commit; any later commit must be revalidated.
+**Status:** the 0.5.0-alpha orchestrator branch head passed its recorded repository CI matrix and browser smoke. PR #1 was separately revalidated and merged into main. The new integration merge commit must be checked by its own CI run; prior green runs do not automatically validate it.
 
 ## Verified commit and run
 
@@ -10,7 +10,7 @@
 - Matrix: Ubuntu and Windows × Python 3.12 and 3.13.
 - Result: **4/4 quality jobs PASS**.
 - All jobs completed compile, unit tests, Skill audit, routing coverage audit, engine adapter audit, read-only project marker probe, dev-task validation, art/audio manifest example validation and JSON parsing.
-- The release-publish job was skipped as expected: this was a pull-request branch, not an authorized release push to `main`.
+- At the time of this historical run, the release-publish job was skipped because this was a pull-request branch. The current policy is stricter: quality CI is verification-only and contains no release-publish job.
 
 ## Media-manifest hardening commit
 
@@ -75,13 +75,142 @@ This CI run validates repository contracts and tests only. It does **not** claim
 This remains repository-level validation. It does not claim any real game's art or music has passed human review, actual listening or target-device validation.
 
 
-## 0.5.0-alpha — latest branch-head verification
+## 0.5.0-alpha — production orchestrator and persistent project state
 
-- Exact branch-head commit: `7a866e03a3921fa501dc842cb9189905c53fc787`.
+- Branch: `upgrade/v0.5.0-super-agent-core`
+- Commit: `615d08df6cedcedaf4eec719daf833783b25f552`
+- GitHub Actions run: [49813639385](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49813639385)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13; **95 unit tests per job**.
+- Added the top-level `production-orchestrator` Skill, explicit single-agent default and conditional isolated-team mode.
+- Added `gamedev-project-state/1`, JSON schema, example, dry-run-first project bootstrap and gate-dependency validator. The validator rejects unsupported PASS decisions, content-scale approval without its prerequisites and release approval before prior gates pass.
+- Added the signature-experience standard and a showcase/adoption plan.
+- Router audit: 18 total Skills (root + 17 children); 36 static positive/negative cases across 17 child Skills.
+- CI validates repository contracts and bootstrap behavior only. It does **not** validate intended-host routing, true subagent execution, a full game, human playtest, art/audio sign-off or target-device performance. Those remain open gates.
+
+
+## 0.5.0-alpha — end-to-end production benchmark
+
+- Commit: `4688356748e5a238389a124151b5464d2f47b20e`
+- GitHub Actions run: [49814620424](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49814620424)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13; **98 unit tests per job**.
+- Added a controlled comparison protocol for direct single-agent execution, the production orchestrator and a conditional specialist team.
+- Added three benchmark cases: new project to playable slice, existing project takeover, and greybox to presentation-first slice; added a results CSV template.
+- Added regression tests for case completeness, comparison controls and result columns.
+- This validates the benchmark definitions and repository tests only. No actual model/host production benchmark or real game comparison has been run. Comparative claims remain NOT ASSESSED.
+
+
+## 0.5.0-alpha — host capability routing and Lumenfall showcase
+
+- Branch: `upgrade/v0.5.0-super-agent-core`
+- Commit: `2883702cb97e9ebd72c7c48f889f2e87eff30914`
+- GitHub Actions run: [49839989738](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49839989738)
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium browser smoke for Lumenfall.
+- The run passed the full 104-test Python suite, Skill and routing audits, engine adapter audit, project/task/media validation and the browser journey suite.
+- Added host capability routing, a timestamped capability registry contract, validator and positive/negative routing cases. Added the Lumenfall playable browser showcase with keyboard and touch controls, objective loop, signature reveal and ending/retry.
+- The run above predates the subsequent CI-only commit that adds an explicit host-capability registry validation step. That newer commit requires its own run; do not attribute this earlier run to the newer workflow.
+- This is repository and sample-game evidence only. No intended-host model benchmark, human art/audio sign-off, listening review, external player feedback, accessibility user study, physical-device performance or public deployment is claimed.
+
+## CI hardening — host capability registry
+
+- Commit: `f78eca0ff1981a6744fb86d66a010b4d0f41efac`
+- Added an explicit GitHub Actions step to run `validate_host_capabilities.py` against the example registry on every matrix job.
+- Validation status: awaiting the workflow run for this exact commit.
+
+
+## Release-safety hardening
+
+- Commit: `dab154e83ebb6f0a32583222561d7bf28609d743`
+- Removed the legacy `publish_release` job from `.github/workflows/quality.yml`. The quality workflow now performs verification only and cannot publish the stale `v0.4.0-alpha` release as a side effect of a push.
+- Added an explicit release procedure requiring a maintainer-initiated action, exact validated commit, rights/license review, artifact verification and rollback notes.
+- This is a workflow-policy change. Its CI status must be read from the Actions run attached to the exact resulting commit; earlier green runs do not validate this change.
+
+## Release-safety CI verification
+
+- Workflow change commit: `dab154e83ebb6f0a32583222561d7bf28609d743`.
+- GitHub Actions run: [49843237703](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843237703).
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium browser smoke.
+- Confirmed the quality workflow no longer contains a release-publish job. This run verifies the workflow change at the exact SHA above.
+- Subsequent documentation commits record the release policy and link the manual procedure. Those later documentation commits are not covered by this run and require a fresh run before the branch is treated as fully green.
+
+
+## 0.5.0-alpha — latest verified orchestrator branch head
+
+- Exact commit: `7a866e03a3921fa501dc842cb9189905c53fc787`.
 - GitHub Actions run: [49843517630](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843517630).
-- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus Lumenfall desktop/mobile Chromium smoke.
-- Python suite: **105 tests PASS** in each Python matrix job. Skill audit, 38-case static routing coverage audit, adapter audit, project probe, task/state/capability/media manifest validators and JSON parsing passed.
-- Browser smoke: **3 passed, 3 skipped**. The 3 skipped cases are project-filtered tests for the opposite viewport; desktop and mobile each ran the relevant journey. Do not describe this as six executed passing tests.
-- Browser artifact: [Lumenfall Playwright diagnostics](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843517630/artifacts/17020203928).
-- This is repository CI and a browser showcase only. Intended-host routing, human art/audio sign-off, listening review, independent external player feedback, physical target-device performance and a commercial game build remain NOT ASSESSED.
-- Release safety: CI is verification-only; no tag, GitHub Release or deployment is created by a quality pass.
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium browser smoke.
+- Python suite: **105 unit tests PASS per matrix job**. Skill audit, 38-case static routing audit, adapter audit, project/task/state/capability/media validators and JSON parsing passed.
+- Browser smoke: **3 passed, 3 skipped**. The skipped tests are viewport-filtered project cases; do not report them as six executed passes.
+- Browser diagnostics artifact: [Lumenfall Playwright diagnostics](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843517630/artifacts/17020203928).
+- This verifies repository contracts and the Lumenfall browser sample only. Intended-host model routing, true parallel multi-agent execution, human art/audio approval, listening review, external player feedback, physical target-device performance and commercial game quality remain NOT ASSESSED.
+
+## PR #1 base reconciliation and merge
+
+- Reconciled the art/audio-first branch with the MIT license and current main history.
+- Exact PR branch commit: `6d5f0ad45b700be30d715b28c157354db48c6812`.
+- GitHub Actions run: [49846056420](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49846056420).
+- Result: **4/4 Python matrix jobs PASS** on Ubuntu/Windows × Python 3.12/3.13.
+- PR #1 was merged into main as [`b33e300758727c8f4b975691c25030cb8cf0b9fe`](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/commit/b33e300758727c8f4b975691c25030cb8cf0b9fe).
+- PR #2 is being integrated on top of this main commit. Its resulting merge commit requires a fresh CI run; the historical green runs above do not validate that integration commit.
+
+
+## M2.4 — Visual review and exploratory playtesting (implementation pending CI)
+
+- Added `visual-review` for exact-build target/capture comparison, measurable drift triage, repair prioritization and post-fix recheck.
+- Added `exploratory-playtesting` for structured routes, player friction, recovery probes and reproducible findings. The workflow explicitly distinguishes agent exploration from internal and external human playtests.
+- Added four positive/negative routing cases and required Skill metadata. Updated root router, README, roadmap and Skill-audit expected counts.
+- These are workflow instructions and static coverage changes. No real-project visual review, human playtest, external participant study or model-routing benchmark is claimed. CI for the resulting commit is pending.
+
+
+## M2.4 — Visual review and exploratory playtesting
+
+- Added exact-build visual capture comparison tooling, a strict visual-diff report contract, and structured playtest-session schema/validator with privacy and evidence integrity rules.
+- Added agent-exploration fixture records explicitly labeled synthetic; these are validator examples, not real player research.
+- Added visual-review and exploratory-playtesting Skills, positive/negative routing coverage and corresponding tests.
+- Exact branch head `45ebf5dafbe92c95e962d574573b18d15f176708`; Actions run [49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414): **5/5 jobs PASS**, including Ubuntu/Windows × Python 3.12/3.13 and desktop/mobile Chromium smoke. The preceding 872bbfa commit's earlier run failed because the routing test still expected 38 cases; a later commit updated the stale assertion to 42, and this exact later head passed.
+- This validates repository contracts and the Lumenfall browser journey only. No real private game visual review, external human playtest, intended-host model benchmark or target-device performance test is claimed.
+
+## M2.5 — Creative quality review (implementation pending CI)
+
+- Added a scope-aware creative critique Skill and `creative-quality-review/1` evidence record, strict validator, synthetic example and regression tests.
+- Added two routing cases and updated the root router, README and roadmap. This is an AI review workflow, not approved creative canon or proof of market/player appeal.
+- New-head CI is pending; no real-project creative review or human sign-off is claimed.
+
+
+## M2.5 — Creative quality review and benchmark extension
+
+- Added `creative-quality-review` with a seven-dimension scorecard, evidence-bound `creative-quality-review/1` schema, example, validator and regression tests. It limits recommendations to three, requires player-value/identity-fit/effort/risk/simplification/validation rationale, and preserves JulyArtist-GDD-Forge as design authority.
+- Extended the production benchmark from three to four cases with a deliberately simple game scenario that tests meaningful novelty versus restraint. Added human playtest, creative quality and scope discipline as explicit score dimensions.
+- Updated the orchestrator's creative-review routing and benchmark results template.
+- Latest verified preceding commit: `45ebf5dafbe92c95e962d574573b18d15f176708`; Actions run [49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414): **5/5 jobs PASS**, 121 Python tests per matrix job.
+- M2.5 exact head at time of writing: `556f142de50e90b8c57e6e649eb4ee7db6e10023`. Its own CI has not yet been returned. Do not treat the preceding run as validation of M2.5.
+- No real project was evaluated by this new Skill; the example is synthetic and AI review is not human/player approval.
+
+
+## M2.6 — Cross-pack content integrity (implementation pending CI)
+
+- Added `content-integrity` Skill, normalized `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests.
+- Validator checks source provenance, duplicate typed IDs, required/optional references, only explicitly declared acyclic relations, localization key parity and asset owner/registry links. It does not infer game-specific rules or rewrite content.
+- Added two routing cases and updated the root router, README and roadmap. Exact commit CI remains pending.
+- No real game content adapter or content pack has been validated; example is synthetic.
+
+
+## M2.6 CI correction — dynamic Skill and routing counts
+
+- Exact failing run: [Actions 49864122093](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49864122093), commit `54651ba448a3a4bd5d822f0c2d3f994bf1f2ac46`.
+- Browser smoke passed. All four Python matrix jobs failed only on two stale hard-coded assertions: expected 44 routing cases instead of 46, and expected 22 total Skills instead of 23 (root + 22 child Skills). The underlying validators and remaining 139 unit tests passed.
+- Correction: derive expected Skill, route, metadata, case and covered-Skill counts from the audited inventory and routing fixture. This prevents future legitimate Skill additions from breaking unrelated matrix tests solely due to stale totals.
+- Correction commit: `e0d782536d3dee994f6113813afd95321da848d0`.
+- Exact-head Actions run: [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647): **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus Lumenfall desktop/mobile Chromium.
+- Python suite: **141 tests PASS per matrix job**. Skill audit, positive/negative routing coverage, engine adapter audit, project/task/state/capability/media validation and JSON parsing all passed.
+- Browser smoke: **3 passed, 3 skipped**. The skipped cases are viewport-filtered project cases; they are not counted as passes. Diagnostics artifact: [Playwright diagnostics](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647/artifacts/17034090012).
+- The dynamic-count correction is verified on this exact commit. This remains repository and sample-game CI only; no model routing benchmark, real private-game audit, human art/audio sign-off, external human playtest or target-device performance test is implied.
+
+
+## M2.6 — latest verified pull-request head
+
+- Exact verified commit: `e0d782536d3dee994f6113813afd95321da848d0`.
+- GitHub Actions: [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), **5/5 jobs PASS**.
+- Python: **141 tests per each of four OS/Python matrix jobs**. Browser: **3 passed, 3 skipped** (viewport-filtered); diagnostics artifact [17034090012](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647/artifacts/17034090012).
+- Static routing inventory: **46 cases covering 22 child Skills**; root plus children = 23 Skills.
+- This exact commit is the verified PR head at the time of this report. PR #2 remains open; merge status is tracked separately.
+- Repository CI does not certify real-project visual/audio quality, model-routing accuracy, external player sentiment or target-device performance.

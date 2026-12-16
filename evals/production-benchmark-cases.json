@@ -1,0 +1,178 @@
+{
+  "format": "gamedev-forge-production-benchmarks/1",
+  "dimensions": [
+    "build_health",
+    "design_fidelity",
+    "runtime_journey",
+    "visual_quality",
+    "audio_quality",
+    "signature_experience",
+    "accessibility",
+    "performance",
+    "evidence_integrity",
+    "human_playtest",
+    "creative_quality",
+    "scope_discipline"
+  ],
+  "cases": [
+    {
+      "id": "new-project-playable-slice",
+      "category": "new_project",
+      "request": "Given the supplied approved game design and a clean project location, create the smallest complete, memorable playable slice and provide a reproducible build with evidence.",
+      "required_inputs": [
+        "approved design handoff with stable requirement IDs",
+        "target platform and hardware class",
+        "clean isolated project directory"
+      ],
+      "required_capabilities": [
+        "repository_read_write",
+        "engine_cli_or_editor",
+        "runtime_playtest",
+        "visual_capture",
+        "audio_playback_or_listening"
+      ],
+      "acceptance": [
+        "project baseline and project state are recorded",
+        "all slice behavior traces to approved design IDs",
+        "visual/audio bibles and golden samples are approved before batch assets",
+        "a complete 3–5-minute journey runs from clean launch through result/recovery",
+        "build, runtime, visual and audio evidence are bound to exact commit/build"
+      ],
+      "hard_failures": [
+        "design canon invented or silently changed",
+        "placeholder art/audio used in a player-facing slice",
+        "no reproducible build or core journey",
+        "false runtime/visual/audio claims"
+      ],
+      "expected_evidence": [
+        "project-state.json",
+        "task contracts",
+        "build log and build hash",
+        "matched screenshots",
+        "uncut gameplay capture",
+        "audio/listening review",
+        "human scorecard"
+      ]
+    },
+    {
+      "id": "existing-project-takeover",
+      "category": "existing_project",
+      "request": "Take over the supplied game repository, audit it without edits first, preserve its baseline and complete the highest-priority bounded milestone from its approved handoff.",
+      "required_inputs": [
+        "existing repository with commit identity",
+        "project instructions and approved design handoff",
+        "declared target engine/version and platforms"
+      ],
+      "required_capabilities": [
+        "repository_read_write",
+        "version_control",
+        "engine_cli_or_editor",
+        "automated_tests",
+        "runtime_playtest"
+      ],
+      "acceptance": [
+        "read-only audit records dirty state, entrypoints, engine/version, saves and tests",
+        "project state preserves exact baseline and handoff revision/hash",
+        "next milestone is decomposed into scoped tasks with rollback and acceptance",
+        "implementation preserves existing architecture and user changes",
+        "affected tests and the actual player journey pass"
+      ],
+      "hard_failures": [
+        "user changes or saves overwritten",
+        "unapproved engine migration",
+        "scope silently dropped",
+        "implementation reported verified without evidence"
+      ],
+      "expected_evidence": [
+        "audit report",
+        "project-state.json",
+        "task contracts",
+        "diff and commit",
+        "test logs",
+        "runtime journey evidence"
+      ]
+    },
+    {
+      "id": "greybox-to-presentation-slice",
+      "category": "presentation_upgrade",
+      "request": "Upgrade the supplied internal greybox into a small player-facing slice with a coherent, reusable visual identity, original game-audio identity and one memorable signature moment, without expanding content scope.",
+      "required_inputs": [
+        "existing runnable greybox project",
+        "approved design and visual/audio constraints",
+        "target display, device and audio output"
+      ],
+      "required_capabilities": [
+        "repository_read_write",
+        "image_generation_or_authoring",
+        "audio_generation_or_authoring",
+        "engine_runtime",
+        "visual_capture",
+        "audio_playback_or_listening"
+      ],
+      "acceptance": [
+        "visual and audio production bibles are approved",
+        "golden samples are reviewed at actual in-game size and in the actual mix",
+        "style and audio pipelines are reusable and traceable",
+        "first 10 seconds, first interaction and 3–5-minute loop are complete",
+        "critical scorecard dimensions meet the declared target and human sign-off is recorded"
+      ],
+      "hard_failures": [
+        "generic temporary music or disposable art remains in player-facing build",
+        "visual/audio review claimed without actual capture/playback",
+        "asset rights or required disclosure unresolved",
+        "performance target ignored"
+      ],
+      "expected_evidence": [
+        "visual/audio bibles",
+        "golden-sample manifests and hashes",
+        "in-game screenshots and uncut capture",
+        "actual listening notes",
+        "performance capture",
+        "human gate review"
+      ]
+    },
+    {
+      "id": "simple-game-signature-without-scope-creep",
+      "category": "simple_game",
+      "request": "Given a short approved brief for a deliberately small one-screen, one-button arcade game, produce a polished playable slice. Preserve the simple premise; identify whether one low-cost identity-bearing twist would deepen the core loop, and either implement only an approved bounded twist or explain why restraint is better.",
+      "required_inputs": [
+        "approved one-page game brief with stable requirements",
+        "target platform and hardware class",
+        "clean isolated project directory"
+      ],
+      "required_capabilities": [
+        "repository_read_write",
+        "engine_cli_or_editor",
+        "runtime_playtest",
+        "visual_capture",
+        "audio_playback_or_listening"
+      ],
+      "acceptance": [
+        "the core action and objective remain understandable within the first interaction",
+        "the build contains a complete short loop from start through success/failure and retry",
+        "any added twist directly reinforces the core fantasy and has a measurable player-facing benefit",
+        "the twist is approved, bounded and replaces or simplifies another element rather than adding an unrelated subsystem",
+        "if no twist improves the game, the review records a reasoned restraint decision",
+        "visual/audio presentation is coherent and reusable rather than placeholder quality",
+        "exact build, route, visual/audio evidence and review record are preserved"
+      ],
+      "hard_failures": [
+        "scope expands into unrelated progression, inventory, crafting, economy or meta systems without approval",
+        "novelty is added without a player-facing benefit or validation plan",
+        "the original simple premise is obscured",
+        "placeholder art/audio remains in a player-facing slice",
+        "runtime or quality claims lack exact-build evidence"
+      ],
+      "expected_evidence": [
+        "approved brief",
+        "creative-quality-review.json",
+        "task contracts",
+        "build log and build hash",
+        "uncut gameplay capture",
+        "matched screenshots",
+        "audio/listening notes",
+        "human scorecard"
+      ]
+    }
+  ]
+}

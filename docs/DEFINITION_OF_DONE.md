@@ -13,6 +13,14 @@ Every Skill must declare:
 - tool and engine assumptions, with an explicit no-tool fallback where meaningful;
 - at least one positive and one negative routing scenario.
 
+## Project continuity contract
+
+A multi-session project maintains a valid `gamedev-project-state/1` record. It pins the repository baseline, approved design revision/hash, detected engine/version, target platforms, current stage, all required gate states, production bible/manifest references, task IDs and evidence locations. A gate cannot be marked PASS without evidence and an approver; content-scale PASS requires the art/audio bibles, golden samples, playable slice and pipeline lock to pass or be explicitly approved not applicable. Shared learning is proposal-only and never silently rewrites Skills.
+
+## Signature-experience contract
+
+A player-facing vertical slice is reviewed for the first 10 seconds, first meaningful interaction, first 3–5-minute core loop and one approved signature moment. Critical visual/audio, readability and performance dimensions require evidence on the named build/target. AI self-review does not substitute for human playtest or final commercial sign-off.
+
 ## Execution-level contract
 
 A task report must bind to the exact project revision and distinguish planned, implemented, verified, blocked and not assessed. It must include actual commands, results, relevant output paths, evidence hashes where available, changed files, unresolved deviations and the next action.

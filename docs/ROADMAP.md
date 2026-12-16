@@ -10,7 +10,7 @@
 **0.4.0-alpha implementation included; exit gate open.**
 - Seven original execution Skills retained.
 - Nine specialists added: game-loop, asset-production, audio-design, game-feel, technical-art, game-ui-ux, architecture-review, test-engineering and independent-review.
-- Root router covers 16 child Skills with 32 positive/negative static cases.
+- Root router covers 16 child Skills with 32 positive/negative static cases in the 0.4.0 baseline.
 - Added intended-host routing evaluation protocol, CSV result template and human-adjudicated scoring tool. No model benchmark has been run yet.
 - game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator added.
 - Player-facing demos require reusable production-intent art/audio; internal greybox remains separate.
@@ -27,17 +27,56 @@
 - Final commercial-intent sign-off requires human review; AI-only self-review remains NOT ASSESSED.
 - Exit gate: one authorized real-project slice passes the visual/audio scorecards on named target hardware with exact build and asset evidence.
 
-## M2.1/M2.2 — Production workflow and orchestration
-**0.5.0-alpha implementation included on the stacked upgrade branch; real-host and real-project gates remain open.**
-- 18 Skills total (root + 17 child Skills), 38 static positive/negative routing cases across 18 child Skills.
-- CI at `7a866e03a3921fa501dc842cb9189905c53fc787`: 5/5 jobs PASS; 105 Python unit tests per matrix job; Lumenfall browser run reported 3 passed and 3 skipped (desktop/mobile Chromium projects).
-- Static coverage and CI validate repository contracts, not real model routing, human quality, full game behavior or target-device performance.
+## M2.2 — Production orchestration and project continuity
+**Repository implementation and CI complete; real-host orchestration gate open.**
+- Added one top-level production orchestrator that sequences the complete lifecycle while preserving JulyArtist-GDD-Forge design authority.
+- Added persistent `gamedev-project-state/1`, dry-run-first bootstrap and gate-dependency validation.
+- Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.
+- Added a conditional small-team protocol; real parallel execution requires isolated contexts and worktrees. Single-agent remains the default.
+- Added three end-to-end benchmark cases and a controlled comparison protocol for new-project slices, existing-project takeover and presentation-first upgrades. No host/model benchmark has yet been run.
+- Added 38 static routing cases across 18 child Skills, including positive and negative host-capability routing cases. Intended-host routing has not yet been run.
+- Exit gate: validate bootstrap on clean and existing projects, run the 38-case suite in fresh intended-host sessions, and demonstrate one real-project milestone with exact runtime, visual/audio and human-review evidence.
+
+## M2.3 — Host capability routing and runnable showcase
+**Repository contracts and browser-verifiable sample implemented; intended-host/provider and human-quality gates open.**
+- Added `host-capability-routing` to discover actual tools, installed specialist Skills and exact action schemas without assuming providers.
+- Added `gamedev-host-capabilities/1`, example snapshot and validator; capability states distinguish discovery from runtime and human verification.
+- Added LUMENFALL, a compact original browser game with a complete keyboard-driven objective route, signature reveal, ending/retry and mobile touch controls.
+- Added a Playwright desktop/mobile Chromium browser smoke suite covering the keyboard-driven win route, pause/resume, touch movement, browser errors and unexpected external requests.
+- Exit gate: green CI on the full branch (including capability-registry validation), intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
+
+## M2.4 — Visual review and exploratory playtesting
+**Skill workflows and static routing coverage added; real-project evidence gates remain open.**
+- Added `visual-review` for matched target/runtime capture inspection, measurable drift triage, bounded repair and exact-build recheck.
+- Added `exploratory-playtesting` to distinguish agent exploration, internal playtests and external human sessions; capture routes, friction, recoveries and reproducible findings.
+- Added positive/negative routing cases for both Skills and metadata required by the Skill audit.
+- Existing `visual-targets/1` and `visual-review/1` sidecars remain the machine-checkable exchange format; no duplicate visual schema is introduced.
+- Exit gate: fresh-host routing evaluation, one authorized real-project visual review with exact-build captures, and one honestly labeled exploratory session with replayable findings. Human art approval and external participant evidence remain separate.
+
+## M2.5 — Creative quality and originality review
+**Creative-review workflow and structured evidence contract added; real-project and human-quality gates remain open.**
+- Added `creative-quality-review` to assess identity, originality, coherence, emotional impact, player agency, memorability and restraint against approved intent.
+- Added a strict `creative-quality-review/1` record, example, validator and regression tests; limits recommendations to three and requires value/effort/risk, identity fit, simplification trade-off and validation method.
+- Added explicit novelty-tax guidance: new systems must justify player value against production, testing, localization, performance and maintenance cost.
+- Creative review cannot author or approve canon. Design changes return to JulyArtist-GDD-Forge/user; implementation-only polish must preserve approved behavior.
+- Added positive/negative routing cases. The exact current branch CI passes the preceding visual/playtest commit; this M2.5 commit still requires its own CI run.
+- Exit gate: fresh-host routing evaluation and a human-adjudicated review of one real project/build. AI rubric output is not a substitute for player feedback or commercial sign-off.
+
+## M2.6 — Cross-pack content integrity
+**Normalized inventory contract, deterministic validator and Skill added; real-project adapter and data-pack gates remain open.**
+- Added `content-integrity` to audit stable IDs, source provenance, required/optional references, explicitly acyclic dependency relations, locale key parity and asset ownership/registry links.
+- Added `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests. Project-specific extractors remain responsible for mapping native game data to the normalized inventory.
+- Rules are project-owned: the validator does not assume every relationship is acyclic, every asset must be used, or every reference is mandatory.
+- Added positive/negative routing cases and updated the root router, README and Skill counts.
+- Exit gate: validate a real project adapter and content pack, demonstrate source-bound findings and verify no unintended ID/save migration. Current synthetic fixture does not establish real-game content integrity.
 
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 
 ## M4 — Agent coordination and real-project validation
-**Single orchestrator implemented; true multi-agent execution remains conditional and unverified.** Add only a small coordinator and optional roles after Skills pass real projects. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
+**Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
 ## Release gate
-Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
+Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and original repository license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
+
+CI is verification-only and must never publish a tag, release, package or demo deployment as a side effect of a push or test pass. Release preparation follows [Release Process](RELEASE_PROCESS.md): exact-commit checks, explicit maintainer initiation, rights/license review, artifact verification and rollback notes. No release is implied by green CI.

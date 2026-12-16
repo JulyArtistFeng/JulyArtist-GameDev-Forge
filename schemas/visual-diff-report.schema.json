@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gamedev-forge:schema:visual-diff-report:1",
+  "title": "Matched PNG visual difference report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "reference",
+    "capture",
+    "dimensions",
+    "metrics",
+    "thresholds",
+    "verdict"
+  ],
+  "properties": {
+    "format": {
+      "const": "visual-diff-report/1"
+    },
+    "reference": {
+      "$ref": "#/$defs/image"
+    },
+    "capture": {
+      "$ref": "#/$defs/image"
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pixel_threshold",
+        "changed_pixels",
+        "changed_pixel_ratio",
+        "mean_absolute_error",
+        "p95_pixel_error",
+        "max_pixel_error",
+        "identical"
+      ],
+      "properties": {
+        "pixel_threshold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "changed_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "changed_pixel_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mean_absolute_error": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "p95_pixel_error": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "max_pixel_error": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "identical": {
+          "type": "boolean"
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_mean_absolute_error",
+        "max_changed_pixel_ratio"
+      ],
+      "properties": {
+        "max_mean_absolute_error": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 255
+        },
+        "max_changed_pixel_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "verdict": {
+      "enum": [
+        "measured_only",
+        "within_threshold",
+        "exceeds_threshold"
+      ]
+    },
+    "diff_heatmap": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

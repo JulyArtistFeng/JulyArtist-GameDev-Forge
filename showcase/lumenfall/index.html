@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="Lumenfall — The Last Tide. An original, short atmospheric exploration game.">
+  <title>LUMENFALL — The Last Tide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="Lumenfall home">
+        <span class="brand-mark" aria-hidden="true">✧</span>
+        <span>LUMENFALL</span>
+        <span class="brand-divider"></span>
+        <small>THE LAST TIDE</small>
+      </a>
+      <div class="mast-actions">
+        <span class="edition">AN ORIGINAL MINIATURE</span>
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Turn sound off" title="Toggle sound">♫</button>
+        <button class="icon-button" id="pauseButton" type="button" aria-label="Pause game" title="Pause game" hidden>Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap" aria-label="Lumenfall game">
+      <div class="stage-frame">
+        <canvas id="game" width="960" height="540" aria-label="Game world. Use WASD or arrow keys to move, Shift to dash, E to release a light pulse, and F to awaken the beacon."></canvas>
+        <div class="vignette" aria-hidden="true"></div>
+
+        <section class="hud" id="hud" hidden aria-label="Game status">
+          <div class="mission-card">
+            <div class="eyebrow"><span class="live-dot"></span> YOUR JOURNEY</div>
+            <div class="mission-title" id="objective" aria-live="polite">Find the echo fragments — 0 / 3</div>
+            <div class="mission-track"><span id="progressFill"></span></div>
+          </div>
+          <div class="status-card">
+            <div class="shard-count"><span class="shard-icon">✧</span><strong id="shardCount">0</strong><small>/ 3</small></div>
+            <div class="health-row" id="healthRow" aria-label="Three lantern hearts">♥ ♥ ♥</div>
+          </div>
+          <div class="prompt" id="beaconPrompt" hidden aria-live="polite"><span class="keycap">F</span><span>Awaken the beacon</span></div>
+          <div class="controls-hint"><span><kbd>W A S D</kbd> MOVE</span><i></i><span><kbd>SHIFT</kbd> DASH</span><i></i><span><kbd>E</kbd> LIGHT PULSE</span></div>
+          <div class="cooldowns">
+            <span class="cooldown-label">DASH <b id="dashReady">READY</b></span>
+            <span class="cooldown-label">PULSE <b id="pulseReady">READY</b></span>
+          </div>
+        </section>
+
+        <section class="screen screen-intro" id="intro">
+          <div class="intro-kicker"><span></span> AN ORIGINAL MINIATURE ADVENTURE <span></span></div>
+          <div class="intro-emblem" aria-hidden="true">✧</div>
+          <h1>LUMEN<span>FALL</span></h1>
+          <p class="intro-subtitle">THE LAST TIDE</p>
+          <p class="intro-copy">When the sky forgot the sea,<br>one little light remembered.</p>
+          <button class="primary-button" id="startButton" type="button"><span>BEGIN THE JOURNEY</span><b>↗</b></button>
+          <div class="intro-foot"><span>3 ECHOES TO FIND</span><i></i><span>1 BEACON TO AWAKEN</span></div>
+        </section>
+
+        <section class="screen screen-pause" id="pauseScreen" hidden>
+          <div class="panel-kicker">TAKE A BREATH</div>
+          <h2>THE WORLD<br><em>CAN WAIT.</em></h2>
+          <button class="primary-button" id="resumeButton" type="button"><span>CONTINUE</span><b>↗</b></button>
+          <button class="text-button" id="restartButton" type="button">RESTART JOURNEY</button>
+        </section>
+
+        <section class="screen screen-outcome" id="outcome" hidden>
+          <div class="outcome-symbol" aria-hidden="true">✦</div>
+          <div class="panel-kicker" id="outcomeKicker">THE SKY REMEMBERS</div>
+          <h2 id="outcomeTitle">THE TIDE<br><em>RETURNS.</em></h2>
+          <p id="outcomeCopy">The old light has found its way home.</p>
+          <div class="outcome-stats">
+            <span>TIME <b id="finalTime">00:00</b></span>
+            <span>ECHOES <b id="finalEchoes">03 / 03</b></span>
+          </div>
+          <button class="primary-button" id="againButton" type="button"><span>WALK THE LIGHT AGAIN</span><b>↗</b></button>
+        </section>
+
+        <div class="mobile-controls" id="mobileControls" hidden aria-label="Touch controls">
+          <div class="touch-pad" aria-label="Movement">
+            <button type="button" data-move="up" aria-label="Move up">↑</button>
+            <button type="button" data-move="left" aria-label="Move left">←</button>
+            <button type="button" data-move="down" aria-label="Move down">↓</button>
+            <button type="button" data-move="right" aria-label="Move right">→</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" id="mobilePulse" aria-label="Light pulse">✧<small>PULSE</small></button>
+            <button type="button" id="mobileDash" aria-label="Dash">↗<small>DASH</small></button>
+            <button type="button" id="mobileInteract" aria-label="Awaken beacon" hidden>✦<small>AWAKEN</small></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <div class="footer-note"><span class="footer-star">✧</span><span>AN EXPERIMENT IN LIGHT, MOTION &amp; MEMORY</span></div>
+      <div class="footer-right"><span>BUILT TO BE PLAYED</span><span class="footer-dot">●</span><span>NO ENGINE INSTALL</span></div>
+    </footer>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

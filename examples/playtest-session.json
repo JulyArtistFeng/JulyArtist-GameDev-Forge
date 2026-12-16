@@ -1,0 +1,94 @@
+{
+  "format": "playtest-session/1",
+  "session_id": "synthetic-agent-route-01",
+  "session_type": "agent_exploration",
+  "project": {
+    "repository": "https://github.com/example/game",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "build_id": "fixture-build-not-a-game"
+  },
+  "environment": {
+    "platform": "desktop",
+    "device": "CI fixture",
+    "os": "synthetic",
+    "input": "keyboard",
+    "locale": "en",
+    "accessibility_settings": []
+  },
+  "operator": {
+    "kind": "agent",
+    "id": "ci-fixture-agent"
+  },
+  "participant": null,
+  "consent": null,
+  "question": "Can a scripted exploration complete the retry route and detect an unclear recovery affordance?",
+  "started_at": "2026-12-16T10:00:00Z",
+  "ended_at": "2026-12-16T10:00:30Z",
+  "routes": [
+    {
+      "id": "normal-start",
+      "kind": "normal",
+      "objective": "Reach the first objective",
+      "status": "complete",
+      "steps": [
+        {
+          "id": "move-to-objective",
+          "action": "Move toward the visible objective",
+          "expected": "Objective state changes when reached",
+          "observed": "Objective state changes",
+          "result": "pass",
+          "timestamp_ms": 5000,
+          "evidence_refs": [
+            "fixture://agent-route/step-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery-retry",
+      "kind": "recovery",
+      "objective": "Recover after a failed attempt",
+      "status": "complete",
+      "steps": [
+        {
+          "id": "retry",
+          "action": "Activate retry after failure",
+          "expected": "The retry affordance is discoverable and restarts the route",
+          "observed": "Retry works but the affordance has no distinct focus cue",
+          "result": "fail",
+          "timestamp_ms": 18000,
+          "evidence_refs": [
+            "fixture://agent-route/step-2"
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "retry-focus-cue",
+      "route_id": "recovery-retry",
+      "step_id": "retry",
+      "severity": "medium",
+      "expected": "A clear focus/selection cue is visible before activation",
+      "observed": "The retry control has no distinct focus cue",
+      "repro_steps": [
+        "Complete the route once",
+        "Reach the failure screen",
+        "Navigate to retry with keyboard focus"
+      ],
+      "frequency": "repeatable",
+      "evidence_refs": [
+        "fixture://agent-route/step-2"
+      ],
+      "diagnosis_hypothesis": "The focus style may not be applied to the retry control; this is an unverified hypothesis."
+    }
+  ],
+  "outcome": "partial",
+  "summary": "Synthetic fixture only: the sample record demonstrates schema validation and is not evidence of a real playtest.",
+  "limitations": [
+    "Synthetic fixture; no game was launched.",
+    "Agent exploration is not a human participant session.",
+    "Evidence references are illustrative and do not point to real recordings."
+  ]
+}

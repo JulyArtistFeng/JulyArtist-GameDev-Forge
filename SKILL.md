@@ -3,9 +3,9 @@ name: gamedev-forge
 description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for JulyArtist-GDD-Forge or permission to change approved design."
 ---
 
-# JulyArtist-GameDev-Forge 0.4.0-alpha
+# JulyArtist-GameDev-Forge 0.5.0-alpha
 
-Turn approved design and a verified project baseline into a playable, polished and evidenced game. This is an execution/production system, not a GDD generator.
+Turn approved design and a verified project baseline into a playable, polished and evidenced game. The root Skill is the single accountable production orchestrator; specialists are loaded only when needed. This is an execution/production system, not a GDD generator.
 
 ## Authority
 1. Read project instructions, branch/status, build entrypoints, tests, saves, asset pipeline and approved design.
@@ -14,6 +14,8 @@ Turn approved design and a verified project baseline into a playable, polished a
 4. Keep core engine/model/platform/vendor neutral. Detect actual project and exact tool version; load only the matching adapter.
 
 ## Route by task
+- Complete new game, project takeover or multi-discipline milestone: `skills/production-orchestrator/SKILL.md`.
+- Discover host tools, installed specialist Skills or select a provider/toolchain: `skills/host-capability-routing/SKILL.md`.
 - Unknown project/takeover: `skills/project-audit/SKILL.md`.
 - Convert approved requirements to tasks: `skills/task-planning/SKILL.md`.
 - Full playable milestone or iterative polish: `skills/game-loop/SKILL.md`.
@@ -27,6 +29,10 @@ Turn approved design and a verified project baseline into a playable, polished a
 - Fresh-context/independent review: `skills/independent-review/SKILL.md`.
 - Bounded code change: `skills/implementation/SKILL.md`.
 - Verify player behavior/milestone: `skills/gameplay-verification/SKILL.md`.
+- Visual target comparison, screenshot drift triage or visual regression review: `skills/visual-review/SKILL.md`.
+- Structured exploratory playtesting, route discovery or player-friction review: `skills/exploratory-playtesting/SKILL.md`.
+- Creative coherence, originality, memorability or signature-experience review: `skills/creative-quality-review/SKILL.md`.
+- Cross-pack data references, localization keys, declared dependency cycles and asset registry validation: `skills/content-integrity/SKILL.md`.
 - Reproduce/fix defect: `skills/debugging/SKILL.md`.
 - Frame time, memory, load or thermal budget: `skills/performance/SKILL.md`.
 - Export, package or release candidate: `skills/build-release/SKILL.md`.
@@ -53,7 +59,7 @@ For demos shown to players, gameplay scope may be minimal but presentation canno
 A file, screenshot, menu, test declaration or listed command is not proof by itself. Distinguish static, unit, integration, headless, runtime, visual/audio, device and human evidence. Never claim playtest, listening, performance or device validation that did not occur. A headless run cannot prove rendering or sound. A build is not a release.
 
 ## Agent policy
-Skills-first. Do not create a large fixed agent roster. Independent review requires a fresh isolated context. Add orchestration only after Skill-level workflows are proven and measured.
+Use one production orchestrator by default. Optional specialist agents require real host support for separate contexts and safe worktree/file isolation. If those are absent, run specialist passes sequentially. Never claim parallelism or independent review that did not occur. See `docs/AGENT_OPERATING_MODEL.md`.
 
 ## Completion
 A task is complete only when acceptance is met, evidence belongs to the exact revision/build, no blocking deviation is hidden and untested dimensions remain visible. External publishing, destructive migrations and deployments require explicit authorization.

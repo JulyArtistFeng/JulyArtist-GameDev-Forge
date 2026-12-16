@@ -224,6 +224,104 @@
       "polarity": "negative",
       "prompt": "Review your own code in the same context and call it independent blind review.",
       "rationale": "independent-review is not the correct route for this request."
+    },
+    {
+      "id": "orchestrator-new-game",
+      "skill": "production-orchestrator",
+      "polarity": "positive",
+      "prompt": "Take this approved game design and turn it into a complete game. Inspect the project, plan milestones, coordinate code, art, audio and QA, keep project state across sessions and deliver a verified build.",
+      "rationale": "A complete multi-discipline game lifecycle requires the production orchestrator."
+    },
+    {
+      "id": "orchestrator-project-takeover",
+      "skill": "production-orchestrator",
+      "polarity": "positive",
+      "prompt": "Take over this existing game repository and own the remaining production from its current baseline through the next playable milestone, including art/audio gates, integration and evidence.",
+      "rationale": "A project takeover with several production disciplines is an orchestrator task."
+    },
+    {
+      "id": "orchestrator-single-bug",
+      "skill": "production-orchestrator",
+      "polarity": "negative",
+      "prompt": "A single quest reward is duplicated. Reproduce the defect, fix the root cause and add one regression test; do not plan the whole game.",
+      "rationale": "A single bounded defect should route directly to debugging, not the full production orchestrator."
+    },
+    {
+      "id": "orchestrator-write-gdd",
+      "skill": "production-orchestrator",
+      "polarity": "negative",
+      "prompt": "Invent the game's entire world, story, combat mechanics and progression from scratch and declare them approved canon.",
+      "rationale": "Game design and creative canon remain with JulyArtist-GDD-Forge/user."
+    },
+    {
+      "id": "host-routing-discover-current-tools",
+      "skill": "host-capability-routing",
+      "polarity": "positive",
+      "prompt": "Before producing the next game's art and audio, inspect this host's actual tools and installed specialist Skills, read mandatory prerequisites, compare available options on output quality, cost, privacy and engine compatibility, and recommend only a verifiable authorized toolchain.",
+      "rationale": "The task explicitly asks for current-host capability discovery and evidence-based provider/toolchain selection."
+    },
+    {
+      "id": "host-routing-known-bounded-tool",
+      "skill": "host-capability-routing",
+      "polarity": "negative",
+      "prompt": "The exact connected editor action and engine version are already selected and authorized. Implement this small approved inventory UI fix with the existing tool; do not discover providers or compare alternative toolchains.",
+      "rationale": "A known bounded implementation task with an already selected tool should route directly to implementation, not host capability discovery."
+    },
+    {
+      "id": "visual-review-drift",
+      "skill": "visual-review",
+      "polarity": "positive",
+      "prompt": "Compare the approved UI target against captures from the exact release build at matching viewport and state. Log measurable drift, prioritize blockers and recheck after repair.",
+      "rationale": "Matched target-to-runtime visual QA is the visual-review trigger."
+    },
+    {
+      "id": "visual-review-invent-style",
+      "skill": "visual-review",
+      "polarity": "negative",
+      "prompt": "Ignore the approved art bible and invent a completely new art direction while reviewing screenshots.",
+      "rationale": "Visual review verifies approved intent; it does not own design canon."
+    },
+    {
+      "id": "playtest-first-session",
+      "skill": "exploratory-playtesting",
+      "polarity": "positive",
+      "prompt": "Run a first-time player journey on this build without coaching. Record hesitation, failed affordances, recovery paths and reproducible evidence.",
+      "rationale": "Structured player-friction discovery is exploratory-playtesting."
+    },
+    {
+      "id": "playtest-claim-from-synthetic",
+      "skill": "exploratory-playtesting",
+      "polarity": "negative",
+      "prompt": "A scripted bot completed one route, so write a report claiming external human players loved the game.",
+      "rationale": "Agent exploration is not human participant research and cannot support sentiment claims."
+    },
+    {
+      "id": "creative-quality-audit",
+      "skill": "creative-quality-review",
+      "polarity": "positive",
+      "prompt": "Review this approved game and playable slice for identity, originality, coherence, emotional impact, player agency, memorability and restraint. Rank up to three improvements by player value versus effort, and route canon changes for approval.",
+      "rationale": "Evidence-backed creative critique and scope-aware improvement proposals are the creative-quality-review trigger."
+    },
+    {
+      "id": "creative-quality-invent-canon",
+      "skill": "creative-quality-review",
+      "polarity": "negative",
+      "prompt": "Replace the approved story, combat mechanics and progression with your own ideas and mark them as final canon without review.",
+      "rationale": "The creative review Skill may critique and propose but does not own or approve design canon."
+    },
+    {
+      "id": "content-integrity-cross-pack",
+      "skill": "content-integrity",
+      "polarity": "positive",
+      "prompt": "Audit the game's quest, item, dialogue, localization and asset registries against their project schemas. Check stable IDs, required references, declared dependency cycles and locale parity; report source-bound findings without rewriting content.",
+      "rationale": "Cross-pack normalized content validation is the content-integrity trigger."
+    },
+    {
+      "id": "content-integrity-invent-constraints",
+      "skill": "content-integrity",
+      "polarity": "negative",
+      "prompt": "Assume every relationship must be acyclic, rename duplicate IDs automatically and delete unreferenced assets without checking project rules or migration impact.",
+      "rationale": "Content integrity follows project-owned invariants and reports problems; it does not invent constraints or perform destructive repairs."
     }
   ]
 }
