@@ -119,7 +119,7 @@ Describe the visual identity in 3–6 sentences:
 - Localization and large-text behavior:
 - Small-screen and safe-area behavior:
 
-## 11. Technical and platform budgets
+## 11. Technical and platform performance budget
 
 - Target platforms and minimum hardware:
 - Native render resolution / scaling:
