@@ -123,3 +123,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - Removed the legacy `publish_release` job from `.github/workflows/quality.yml`. The quality workflow now performs verification only and cannot publish the stale `v0.4.0-alpha` release as a side effect of a push.
 - Added an explicit release procedure requiring a maintainer-initiated action, exact validated commit, rights/license review, artifact verification and rollback notes.
 - This is a workflow-policy change. Its CI status must be read from the Actions run attached to the exact resulting commit; earlier green runs do not validate this change.
+
+## Release-safety CI verification
+
+- Workflow change commit: `dab154e83ebb6f0a32583222561d7bf28609d743`.
+- GitHub Actions run: [49843237703](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843237703).
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium browser smoke.
+- Confirmed the quality workflow no longer contains a release-publish job. This run verifies the workflow change at the exact SHA above.
+- Subsequent documentation commits record the release policy and link the manual procedure. Those later documentation commits are not covered by this run and require a fresh run before the branch is treated as fully green.
