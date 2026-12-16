@@ -223,3 +223,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - The exact executable head `e0d782536d3dee994f6113813afd95321da848d0` passed Actions [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), 5/5 jobs, 141 Python tests per matrix job and browser smoke 3 passed/3 skipped.
 - The final PR-head commit before merge only updated this validation report; the merge commit has its own CI identity and must be checked independently. No claim is made that the merge commit CI passed until that run is observed.
 - Main now contains 22 child Skills (23 including the root), 46 static routing cases, the production orchestrator, visual review, exploratory playtesting, creative quality review and content integrity.
+
+
+## M2.6.1 — source-byte verification hardening (CI pending)
+
+- Added optional --source-root verification to the content-integrity validator. It resolves listed relative paths under the supplied project root, rejects paths escaping through symlinks, requires regular files and hashes actual bytes with SHA-256.
+- The report distinguishes VERIFIED from NOT_REQUESTED; metadata-only inventory checks cannot be mistaken for source-byte verification.
+- Added tests for correct hashes, mismatches, missing files and symlink escape. The synthetic example remains structural-only unless a matching source tree is supplied.
+- Isolated on improve/content-integrity-source-verification; its own CI and PR review are required before integration.

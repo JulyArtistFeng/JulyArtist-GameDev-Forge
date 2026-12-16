@@ -1,4 +1,4 @@
-import copy,json,unittest
+import copy,json,unittest,hashlib,tempfile
 from pathlib import Path
 from scripts.validate_content_integrity import validate
 ROOT=Path(__file__).resolve().parents[1]
@@ -34,4 +34,37 @@ class ContentIntegrityTests(unittest.TestCase):
     def test_path_traversal_rejected(self):
         data=copy.deepcopy(BASE); data["sources"][0]["path"]="../outside.json"
         with self.assertRaises(ValueError): validate(data)
+    def test_source_root_verifies_actual_file_hashes(self):
+        data=copy.deepcopy(BASE)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for index,source in enumerate(data["sources"]):
+                path=root/source["path"]; path.parent.mkdir(parents=True,exist_ok=True)
+                payload=("source-" + str(index)).encode("utf-8"); path.write_bytes(payload)
+                source["sha256"]=hashlib.sha256(payload).hexdigest()
+            result=validate(data,source_root=root)
+            self.assertEqual(result["source_verification"]["status"],"VERIFIED")
+            self.assertEqual(result["source_verification"]["files_verified"],3)
+    def test_source_hash_mismatch_fails_closed(self):
+        data=copy.deepcopy(BASE)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for index,source in enumerate(data["sources"]):
+                path=root/source["path"]; path.parent.mkdir(parents=True,exist_ok=True)
+                payload=("source-" + str(index)).encode("utf-8"); path.write_bytes(payload)
+                source["sha256"]=hashlib.sha256(payload).hexdigest()
+            data["sources"][0]["sha256"]="0"*64
+            with self.assertRaisesRegex(ValueError,"SHA-256 mismatch"): validate(data,source_root=root)
+    def test_missing_source_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(FileNotFoundError): validate(copy.deepcopy(BASE),source_root=directory)
+    def test_source_symlink_cannot_escape_root(self):
+        data=copy.deepcopy(BASE)
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root=Path(directory); external=Path(outside)/"outside.json"; external.write_text("outside",encoding="utf-8")
+            link=root/data["sources"][0]["path"]; link.parent.mkdir(parents=True,exist_ok=True)
+            try: link.symlink_to(external)
+            except (OSError,NotImplementedError): self.skipTest("symlink creation unavailable")
+            with self.assertRaisesRegex(ValueError,"escapes source root"): validate(data,source_root=root)
+
 if __name__=="__main__": unittest.main()

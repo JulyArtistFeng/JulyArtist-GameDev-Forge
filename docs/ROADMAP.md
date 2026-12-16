@@ -65,7 +65,7 @@
 ## M2.6 — Cross-pack content integrity
 **Normalized inventory contract, deterministic validator and Skill added; exact-head CI verified; real-project adapter and data-pack gates remain open.**
 - Added `content-integrity` to audit stable IDs, source provenance, required/optional references, explicitly acyclic dependency relations, locale key parity and asset ownership/registry links.
-- Added `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests. Project-specific extractors remain responsible for mapping native game data to the normalized inventory.
+- Added `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests. Project-specific extractors remain responsible for mapping native game data to the normalized inventory. The validator can optionally verify actual source bytes and SHA-256 values against a supplied project root, with root-containment checks.
 - Rules are project-owned: the validator does not assume every relationship is acyclic, every asset must be used, or every reference is mandatory.
 - Added positive/negative routing cases and updated the root router, README and Skill counts.
 - Exit gate: validate a real project adapter and content pack, demonstrate source-bound findings and verify no unintended ID/save migration. Current synthetic fixture does not establish real-game content integrity.
