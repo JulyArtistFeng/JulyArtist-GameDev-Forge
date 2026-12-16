@@ -13,8 +13,8 @@
 - Target hardware / minimum hardware class:
 - Display resolution / viewport / scaling:
 - Audio output used (headphones / desktop speakers / mobile speaker / other):
-- Visual reviewer (human):
-- Audio reviewer (human):
+- Human reviewer — visual:
+- Human reviewer — audio:
 
 ## 2. Gate status
 
