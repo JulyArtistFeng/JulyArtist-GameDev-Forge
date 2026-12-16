@@ -151,3 +151,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - Result: **4/4 Python matrix jobs PASS** on Ubuntu/Windows × Python 3.12/3.13.
 - PR #1 was merged into main as [`b33e300758727c8f4b975691c25030cb8cf0b9fe`](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/commit/b33e300758727c8f4b975691c25030cb8cf0b9fe).
 - PR #2 is being integrated on top of this main commit. Its resulting merge commit requires a fresh CI run; the historical green runs above do not validate that integration commit.
+
+
+## M2.4 — Visual review and exploratory playtesting (implementation pending CI)
+
+- Added `visual-review` for exact-build target/capture comparison, measurable drift triage, repair prioritization and post-fix recheck.
+- Added `exploratory-playtesting` for structured routes, player friction, recovery probes and reproducible findings. The workflow explicitly distinguishes agent exploration from internal and external human playtests.
+- Added four positive/negative routing cases and required Skill metadata. Updated root router, README, roadmap and Skill-audit expected counts.
+- These are workflow instructions and static coverage changes. No real-project visual review, human playtest, external participant study or model-routing benchmark is claimed. CI for the resulting commit is pending.

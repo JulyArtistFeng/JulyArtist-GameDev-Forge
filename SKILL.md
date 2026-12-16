@@ -29,6 +29,8 @@ Turn approved design and a verified project baseline into a playable, polished a
 - Fresh-context/independent review: `skills/independent-review/SKILL.md`.
 - Bounded code change: `skills/implementation/SKILL.md`.
 - Verify player behavior/milestone: `skills/gameplay-verification/SKILL.md`.
+- Visual target comparison, screenshot drift triage or visual regression review: `skills/visual-review/SKILL.md`.
+- Structured exploratory playtesting, route discovery or player-friction review: `skills/exploratory-playtesting/SKILL.md`.
 - Reproduce/fix defect: `skills/debugging/SKILL.md`.
 - Frame time, memory, load or thermal budget: `skills/performance/SKILL.md`.
 - Export, package or release candidate: `skills/build-release/SKILL.md`.

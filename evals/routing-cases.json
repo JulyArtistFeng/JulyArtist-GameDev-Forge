@@ -266,6 +266,34 @@
       "polarity": "negative",
       "prompt": "The exact connected editor action and engine version are already selected and authorized. Implement this small approved inventory UI fix with the existing tool; do not discover providers or compare alternative toolchains.",
       "rationale": "A known bounded implementation task with an already selected tool should route directly to implementation, not host capability discovery."
+    },
+    {
+      "id": "visual-review-drift",
+      "skill": "visual-review",
+      "polarity": "positive",
+      "prompt": "Compare the approved UI target against captures from the exact release build at matching viewport and state. Log measurable drift, prioritize blockers and recheck after repair.",
+      "rationale": "Matched target-to-runtime visual QA is the visual-review trigger."
+    },
+    {
+      "id": "visual-review-invent-style",
+      "skill": "visual-review",
+      "polarity": "negative",
+      "prompt": "Ignore the approved art bible and invent a completely new art direction while reviewing screenshots.",
+      "rationale": "Visual review verifies approved intent; it does not own design canon."
+    },
+    {
+      "id": "playtest-first-session",
+      "skill": "exploratory-playtesting",
+      "polarity": "positive",
+      "prompt": "Run a first-time player journey on this build without coaching. Record hesitation, failed affordances, recovery paths and reproducible evidence.",
+      "rationale": "Structured player-friction discovery is exploratory-playtesting."
+    },
+    {
+      "id": "playtest-claim-from-synthetic",
+      "skill": "exploratory-playtesting",
+      "polarity": "negative",
+      "prompt": "A scripted bot completed one route, so write a report claiming external human players loved the game.",
+      "rationale": "Agent exploration is not human participant research and cannot support sentiment claims."
     }
   ]
 }

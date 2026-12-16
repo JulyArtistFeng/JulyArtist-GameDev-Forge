@@ -59,6 +59,8 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 | architecture-review | Read-only architecture, state ownership and blast radius |
 | test-engineering | Behavior tests, invariants, regression and runner validation |
 | independent-review | Fresh-context reconstruction and adversarial review |
+| visual-review | Matched target/runtime visual inspection, drift triage and recheck |
+| exploratory-playtesting | Structured route exploration, player friction and recovery testing |
 | implementation | Bounded coding against approved design |
 | gameplay-verification | Runtime journey and layered evidence |
 | debugging | Reproduction, root-cause repair and adversarial regression |

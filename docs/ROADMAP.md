@@ -45,6 +45,14 @@
 - Added a Playwright desktop/mobile Chromium browser smoke suite covering the keyboard-driven win route, pause/resume, touch movement, browser errors and unexpected external requests.
 - Exit gate: green CI on the full branch (including capability-registry validation), intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
 
+## M2.4 — Visual review and exploratory playtesting
+**Skill workflows and static routing coverage added; real-project evidence gates remain open.**
+- Added `visual-review` for matched target/runtime capture inspection, measurable drift triage, bounded repair and exact-build recheck.
+- Added `exploratory-playtesting` to distinguish agent exploration, internal playtests and external human sessions; capture routes, friction, recoveries and reproducible findings.
+- Added positive/negative routing cases for both Skills and metadata required by the Skill audit.
+- Existing `visual-targets/1` and `visual-review/1` sidecars remain the machine-checkable exchange format; no duplicate visual schema is introduced.
+- Exit gate: fresh-host routing evaluation, one authorized real-project visual review with exact-build captures, and one honestly labeled exploratory session with replayable findings. Human art approval and external participant evidence remain separate.
+
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 

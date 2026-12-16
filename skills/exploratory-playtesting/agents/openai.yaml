@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exploratory Playtesting"
+  short_description: "Structured play sessions and friction discovery"
+  default_prompt: "Use $exploratory-playtesting to run structured routes, observe player friction and record reproducible evidence"
