@@ -252,3 +252,16 @@ This remains repository-level validation. It does not claim any real game's art 
 - Adds regression tests for clean/dirty state, active rebase, existing worktrees, read-only behavior and non-Git directories.
 - Remote PR/CI inspection remains a separate connector-backed check. No private project code or paths are copied into this public repository.
 - Exact commit CI and PR review are pending; no validation pass is claimed yet.
+
+
+## M3.1 — read-only project baseline and worktree safety
+
+- PR: [#4](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/4), merged into main.
+- Feature commit: `2f39d42960f0d836782413e2d68f83a9c86492bb`.
+- Merge commit: `c5d22dc4d5854d53ba0e63550a0423b689cd478e`.
+- Feature-head CI: [49874022474](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874022474), **5/5 jobs PASS**.
+- Main merge-commit CI: [49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963), **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus Lumenfall desktop/mobile Chromium.
+- Python suite: **151 tests PASS per each of four OS/Python matrix jobs**.
+- Browser smoke: **3 passed, 3 skipped** (viewport-filtered); skipped tests are not counted as passes.
+- New audit tests use temporary synthetic Git repositories. They cover clean/dirty trees, staged/unstaged/untracked changes, an active rebase marker, existing worktrees, non-Git folders and read-only behavior.
+- The audit does not inspect remote PRs/CI or run an engine. No claim is made that the private Lingyou checkout was locally audited by the new script. The open Lingyou PR #1 remains separate and unmerged.

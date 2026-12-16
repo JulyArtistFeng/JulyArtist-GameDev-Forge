@@ -14,7 +14,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 
 ## What 0.5.0-alpha adds
 
-- Latest main after M2.6.1: [CI 49870645812](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870645812), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. The source-byte verifier also passed its PR CI [49870183473](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870183473), with 145 Python tests per matrix job.
+- Latest main after M3.1: [CI 49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. Python suite: 151 tests per matrix job; browser smoke: 3 passed, 3 skipped.
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.
@@ -24,6 +24,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A production orchestrator for complete game lifecycles, persistent project state and capability-aware specialist routing.
 - A host-capability router that discovers actual tools and installed specialist Skills, inspects exact schemas and validates a cost/privacy-aware capability snapshot.
 - A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
+- A read-only project-baseline auditor that captures exact Git state, dirty paths, active operations and existing worktrees; blocks unsafe mutation and requires isolated task worktrees.
 - A read-only project-baseline auditor that captures exact Git state, dirty files, in-progress operations, existing worktrees and engine/project markers before edits; defaults to isolated worktree execution.
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
 - Creative Quality Review for identity, originality, coherence, emotional impact, player agency, memorability and restraint, with an evidence-bound review record and a strict novelty-versus-scope decision.
@@ -84,7 +85,7 @@ GitHub Actions quality workflows run checks only. They do not create tags, GitHu
 
 ## Project baseline safety
 
-Before editing an existing repository, run [Project Baseline Protocol](docs/PROJECT_BASELINE_PROTOCOL.md) and `scripts/audit_project_baseline.py`. The audit is read-only, records exact Git/worktree state and never authorizes in-place edits. Dirty worktrees and in-progress Git operations block mutation.
+Before editing an existing repository, run [Project Baseline Protocol](docs/PROJECT_BASELINE_PROTOCOL.md) and `scripts/audit_project_baseline.py`. The audit is read-only, records exact Git/worktree state and never authorizes in-place edits. Dirty worktrees and in-progress Git operations block mutation. M3.1 is merged; see [CI 49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963).
 
 ## Super-agent operating model
 

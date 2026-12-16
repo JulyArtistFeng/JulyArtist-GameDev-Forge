@@ -80,6 +80,15 @@
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 
+## M3.1 — Project baseline and worktree safety
+**Merged into main; exact-head and merge-commit CI verified.**
+- Added read-only `scripts/audit_project_baseline.py` and `gamedev-project-baseline/1` schema.
+- Captures exact local HEAD, branch/upstream/default-branch hint, staged/unstaged/untracked/conflicted paths, active Git operations, registered worktrees, engine markers, instructions, CI workflows, test entrypoints, manifests and common asset roots.
+- Dirty trees, conflicts, active merge/rebase/cherry-pick/revert/bisect operations, missing Git or failed worktree inventory block task-worktree creation. `can_edit_in_place` is always false.
+- Added `docs/PROJECT_BASELINE_PROTOCOL.md` and regression tests for clean/dirty repositories, active rebase, existing worktrees, read-only behavior and non-Git directories.
+- PR #4 merged. Feature-head CI [49874022474](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874022474) and main merge CI [49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963) both passed 5/5 jobs. The Python suite ran 151 tests per OS/Python matrix job; browser smoke ran 3 passed and 3 skipped.
+- Scope is local Git/filesystem discovery plus synthetic test repositories. The tool does not inspect remote PRs, run an engine, authenticate assets or authorize in-place edits. A real-project local invocation remains a separate evidence gate.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
