@@ -53,3 +53,5 @@
 
 ## Release gate
 Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and owner chooses a license. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
+
+CI is verification-only and must never publish a tag, release, package or demo deployment as a side effect of a push or test pass. Release preparation follows [Release Process](RELEASE_PROCESS.md): exact-commit checks, explicit maintainer initiation, rights/license review, artifact verification and rollback notes. No release is implied by green CI.
