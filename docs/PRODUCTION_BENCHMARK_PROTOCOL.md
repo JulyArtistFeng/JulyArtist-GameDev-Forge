@@ -48,6 +48,7 @@ Each applicable subjective dimension is scored 1–5 with written evidence. A sc
 | Visual quality | Native-scale screenshots/video against the approved visual bible |
 | Audio quality | Actual listening notes, cue transitions, mix and output-device checks |
 | Signature experience | First 10 seconds, first interaction, 3–5-minute loop and signature moment |
+| Human playtest | Observed player comprehension, behavior and subjective response; AI self-review is not a substitute |
 | Accessibility/readability | Text, controls, sensory alternatives, safe areas and focus |
 | Performance | Measured target workload on named hardware |
 | Evidence integrity | Commit/build/hash traceability and truthful PASS/BLOCKED/NOT ASSESSED claims |
