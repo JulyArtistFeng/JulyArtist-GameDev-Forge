@@ -130,6 +130,12 @@ Do not load every Skill for every task. The orchestrator is the only always-on c
 
 ## Optional Agent Team mode
 
+### Mode A — Single orchestrator (default)
+
+One accountable coordinator loads only relevant specialist Skills, owns project state and performs work sequentially. This is the baseline mode when the host does not provide isolated subagents or safe worktrees.
+
+### Mode B — Small specialist team (conditional)
+
 Use multiple agents only when the host exposes genuine subagent isolation and, for concurrent edits, separate worktrees or equivalent file isolation.
 
 - Start with one coordinator. Add only the smallest roles needed: architecture/engineering, art/technical art, audio, QA/reviewer and build/release.
