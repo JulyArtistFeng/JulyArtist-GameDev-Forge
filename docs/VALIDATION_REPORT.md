@@ -97,3 +97,21 @@ This remains repository-level validation. It does not claim any real game's art 
 - Added three benchmark cases: new project to playable slice, existing project takeover, and greybox to presentation-first slice; added a results CSV template.
 - Added regression tests for case completeness, comparison controls and result columns.
 - This validates the benchmark definitions and repository tests only. No actual model/host production benchmark or real game comparison has been run. Comparative claims remain NOT ASSESSED.
+
+
+## 0.5.0-alpha — host capability routing and Lumenfall showcase
+
+- Branch: `upgrade/v0.5.0-super-agent-core`
+- Commit: `2883702cb97e9ebd72c7c48f889f2e87eff30914`
+- GitHub Actions run: [49839989738](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49839989738)
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium browser smoke for Lumenfall.
+- The run passed the full 104-test Python suite, Skill and routing audits, engine adapter audit, project/task/media validation and the browser journey suite.
+- Added host capability routing, a timestamped capability registry contract, validator and positive/negative routing cases. Added the Lumenfall playable browser showcase with keyboard and touch controls, objective loop, signature reveal and ending/retry.
+- The run above predates the subsequent CI-only commit that adds an explicit host-capability registry validation step. That newer commit requires its own run; do not attribute this earlier run to the newer workflow.
+- This is repository and sample-game evidence only. No intended-host model benchmark, human art/audio sign-off, listening review, external player feedback, accessibility user study, physical-device performance or public deployment is claimed.
+
+## CI hardening — host capability registry
+
+- Commit: `f78eca0ff1981a6744fb86d66a010b4d0f41efac`
+- Added an explicit GitHub Actions step to run `validate_host_capabilities.py` against the example registry on every matrix job.
+- Validation status: awaiting the workflow run for this exact commit.

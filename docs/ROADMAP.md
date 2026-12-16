@@ -10,7 +10,7 @@
 **0.4.0-alpha implementation included; exit gate open.**
 - Seven original execution Skills retained.
 - Nine specialists added: game-loop, asset-production, audio-design, game-feel, technical-art, game-ui-ux, architecture-review, test-engineering and independent-review.
-- Root router covers 17 child Skills with 34 positive/negative static cases.
+- Root router covers 18 child Skills with 38 positive/negative static cases.
 - Added intended-host routing evaluation protocol, CSV result template and human-adjudicated scoring tool. No model benchmark has been run yet.
 - game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator added.
 - Player-facing demos require reusable production-intent art/audio; internal greybox remains separate.
@@ -34,7 +34,7 @@
 - Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.
 - Added a conditional small-team protocol; real parallel execution requires isolated contexts and worktrees. Single-agent remains the default.
 - Added three end-to-end benchmark cases and a controlled comparison protocol for new-project slices, existing-project takeover and presentation-first upgrades. No host/model benchmark has yet been run.
-- Added 36 static routing cases across 17 child Skills. Intended-host routing has not yet been run.
+- Added 38 static routing cases across 18 child Skills, including positive and negative host-capability routing cases. Intended-host routing has not yet been run.
 - Exit gate: validate bootstrap on clean and existing projects, run the 36-case suite in fresh intended-host sessions, and demonstrate one real-project milestone with exact runtime, visual/audio and human-review evidence.
 
 ## M2.3 — Host capability routing and runnable showcase
@@ -43,7 +43,7 @@
 - Added `gamedev-host-capabilities/1`, example snapshot and validator; capability states distinguish discovery from runtime and human verification.
 - Added LUMENFALL, a compact original browser game with a complete keyboard-driven objective route, signature reveal, ending/retry and mobile touch controls.
 - Added a Playwright desktop/mobile Chromium browser smoke suite covering the keyboard-driven win route, pause/resume, touch movement, browser errors and unexpected external requests.
-- Exit gate: green CI on the full branch, intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
+- Exit gate: green CI on the full branch (including capability-registry validation), intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
 
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
