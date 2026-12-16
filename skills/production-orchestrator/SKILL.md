@@ -30,13 +30,21 @@ At intake, classify the request:
 - **Existing project:** run `project-audit` read-only before edits.
 - **Existing task/defect:** use its task contract and route directly to the relevant specialist; do not restart the whole lifecycle.
 
+## Required inputs
+
+- A user request defining the intended game or next milestone.
+- The target repository or permission to create a new project.
+- The current approved JulyArtist-GDD-Forge handoff or an explicitly approved user specification.
+- Declared platforms, hardware constraints and any fixed engine/tool decisions.
+- The actual host/tool capability inventory; missing capabilities must be reported rather than assumed.
+
 ## Persistent project state
 
 For a project that spans sessions or multiple milestones, maintain `.gamedev-forge/project.json` using `gamedev-project-state/1`. Bootstrap with `python scripts/init_project.py --root <project> --project-id <id> --name "<name>"`; inspect the dry-run output first and use `--apply` only when writing the new state file is authorized. Validate it with `python scripts/validate_project_state.py <project>/.gamedev-forge/project.json`.
 
 Update project state only when a real decision, task status, gate result, baseline or evidence changes. Keep decisions and lessons append-only. Do not store secrets, credentials, private keys or unnecessary personal data. Project-specific lessons stay in the project. Shared lessons may be proposed only after evidence and review; never silently rewrite global Skills from one project's failure.
 
-## End-to-end production loop
+## Procedure — End-to-end production loop
 
 ### 0. Discover capabilities and establish trust
 

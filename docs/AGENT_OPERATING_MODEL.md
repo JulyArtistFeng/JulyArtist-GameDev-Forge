@@ -20,7 +20,7 @@ One primary agent owns the whole task. It loads the root Skill, maintains projec
 
 Enable only when the host confirms:
 - subagents have separate context and can receive scoped work orders;
-- concurrent edits can be isolated by worktree/branch or an equivalent safe mechanism;
+- concurrent edits can be isolated by separate worktrees/branches or an equivalent safe mechanism;
 - the coordinator can inspect, integrate and test all outputs;
 - the reviewer can be isolated from implementation rationale.
 
