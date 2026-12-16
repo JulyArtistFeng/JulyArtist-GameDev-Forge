@@ -25,7 +25,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A host-capability router that discovers actual tools and installed specialist Skills, inspects exact schemas and validates a cost/privacy-aware capability snapshot.
 - A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
-- 38 static positive/negative routing cases across 18 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
+- 44 static positive/negative routing cases across 21 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
 - A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
@@ -61,6 +61,7 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 | independent-review | Fresh-context reconstruction and adversarial review |
 | visual-review | Matched target/runtime visual inspection, drift triage and recheck |
 | exploratory-playtesting | Structured route exploration, player friction and recovery testing |
+| creative-quality-review | Creative coherence, originality, memorability and scope-aware critique |
 | implementation | Bounded coding against approved design |
 | gameplay-verification | Runtime journey and layered evidence |
 | debugging | Reproduction, root-cause repair and adversarial regression |

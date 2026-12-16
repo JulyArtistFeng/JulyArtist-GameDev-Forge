@@ -159,3 +159,18 @@ This remains repository-level validation. It does not claim any real game's art 
 - Added `exploratory-playtesting` for structured routes, player friction, recovery probes and reproducible findings. The workflow explicitly distinguishes agent exploration from internal and external human playtests.
 - Added four positive/negative routing cases and required Skill metadata. Updated root router, README, roadmap and Skill-audit expected counts.
 - These are workflow instructions and static coverage changes. No real-project visual review, human playtest, external participant study or model-routing benchmark is claimed. CI for the resulting commit is pending.
+
+
+## M2.4 — Visual review and exploratory playtesting
+
+- Added exact-build visual capture comparison tooling, a strict visual-diff report contract, and structured playtest-session schema/validator with privacy and evidence integrity rules.
+- Added agent-exploration fixture records explicitly labeled synthetic; these are validator examples, not real player research.
+- Added visual-review and exploratory-playtesting Skills, positive/negative routing coverage and corresponding tests.
+- Exact branch head `45ebf5dafbe92c95e962d574573b18d15f176708`; Actions run [49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414): **5/5 jobs PASS**, including Ubuntu/Windows × Python 3.12/3.13 and desktop/mobile Chromium smoke. The preceding 872bbfa commit's earlier run failed because the routing test still expected 38 cases; a later commit updated the stale assertion to 42, and this exact later head passed.
+- This validates repository contracts and the Lumenfall browser journey only. No real private game visual review, external human playtest, intended-host model benchmark or target-device performance test is claimed.
+
+## M2.5 — Creative quality review (implementation pending CI)
+
+- Added a scope-aware creative critique Skill and `creative-quality-review/1` evidence record, strict validator, synthetic example and regression tests.
+- Added two routing cases and updated the root router, README and roadmap. This is an AI review workflow, not approved creative canon or proof of market/player appeal.
+- New-head CI is pending; no real-project creative review or human sign-off is claimed.

@@ -294,6 +294,20 @@
       "polarity": "negative",
       "prompt": "A scripted bot completed one route, so write a report claiming external human players loved the game.",
       "rationale": "Agent exploration is not human participant research and cannot support sentiment claims."
+    },
+    {
+      "id": "creative-quality-audit",
+      "skill": "creative-quality-review",
+      "polarity": "positive",
+      "prompt": "Review this approved game and playable slice for identity, originality, coherence, emotional impact, player agency, memorability and restraint. Rank up to three improvements by player value versus effort, and route canon changes for approval.",
+      "rationale": "Evidence-backed creative critique and scope-aware improvement proposals are the creative-quality-review trigger."
+    },
+    {
+      "id": "creative-quality-invent-canon",
+      "skill": "creative-quality-review",
+      "polarity": "negative",
+      "prompt": "Replace the approved story, combat mechanics and progression with your own ideas and mark them as final canon without review.",
+      "rationale": "The creative review Skill may critique and propose but does not own or approve design canon."
     }
   ]
 }

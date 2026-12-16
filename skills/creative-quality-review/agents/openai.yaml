@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Quality Review"
+  short_description: "Evidence-backed creative direction and originality review"
+  default_prompt: "Use $creative-quality-review to evaluate this approved game concept or exact playable build for identity, originality, coherence, memorability and scope-aware improvements"
