@@ -12,6 +12,14 @@
 - All jobs completed compile, unit tests, Skill audit, routing coverage audit, engine adapter audit, read-only project marker probe, dev-task validation, art/audio manifest example validation and JSON parsing.
 - The release-publish job was skipped as expected: this was a pull-request branch, not an authorized release push to `main`.
 
+## Media-manifest hardening commit
+
+- Commit: `6ef0ef1b85fcc01bbcce5b07680630def07d994a`
+- GitHub Actions run: [49777140173](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49777140173)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13.
+- Added normalized relative-path checks, Windows-drive rejection, symlink containment, `asset_key` handling for multiple logical outputs from one source, stricter nested metadata schemas, and mandatory disclosure for approved AI-generated media.
+- Expanded validator tests to cover those cases. This run validates the hardening commit; any later code commit still needs its own checks.
+
 ## Intended checks
 
 - Python compile and full unit suite.
