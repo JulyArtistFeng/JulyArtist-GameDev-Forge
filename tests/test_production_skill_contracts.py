@@ -29,6 +29,12 @@ class ProductionSkillContracts(unittest.TestCase):
         self.assertLess(t.index("gate 2"),t.index("gate 5"))
         self.assertLess(t.index("gate 4"),t.index("gate 5"))
 
+    def test_production_bible_templates_cover_visual_and_audio_identity(self):
+        visual=(ROOT/"examples"/"VISUAL_PRODUCTION_BIBLE_TEMPLATE.md").read_text(encoding="utf-8").lower()
+        audio=(ROOT/"examples"/"AUDIO_PRODUCTION_BIBLE_TEMPLATE.md").read_text(encoding="utf-8").lower()
+        for x in ("camera","silhouette","palette","animation","ui visual language","performance budget"): self.assertIn(x,visual)
+        for x in ("sonic identity","signature motif","cue/state map","adaptive transitions","bus hierarchy","target playback"): self.assertIn(x,audio)
+
     def test_gate_review_template_requires_build_evidence_and_human_signoff(self):
         t=self.doc("ART_AUDIO_GATE_REVIEW_TEMPLATE.md")
         for x in ("source commit","build id","target hardware","visual scorecard","audio scorecard","human reviewer","content scale allowed","not assessed"): self.assertIn(x,t)

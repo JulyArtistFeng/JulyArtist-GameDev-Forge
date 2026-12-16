@@ -31,7 +31,7 @@ Do not begin large asset batches or content expansion while critical creative or
 
 ### Gate 1 — Visual and audio production bibles
 
-Create two concise, actionable bibles. They are implementation references, not replacements for the GDD.
+Create two concise, actionable bibles. They are implementation references, not replacements for the GDD. Start from the [visual production bible template](../examples/VISUAL_PRODUCTION_BIBLE_TEMPLATE.md) and [audio production bible template](../examples/AUDIO_PRODUCTION_BIBLE_TEMPLATE.md), then remove irrelevant fields and fill every applicable decision.
 
 **Visual production bible**
 - One-sentence visual thesis and intended player impression.
