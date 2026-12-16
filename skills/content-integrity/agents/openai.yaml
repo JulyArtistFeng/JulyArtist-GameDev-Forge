@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Integrity"
+  short_description: "Cross-pack content, reference, locale and asset validation"
+  default_prompt: "Use $content-integrity to audit this game's content packs for stable IDs, required references, declared dependency cycles, localization parity and asset integrity"

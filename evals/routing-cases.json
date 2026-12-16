@@ -308,6 +308,20 @@
       "polarity": "negative",
       "prompt": "Replace the approved story, combat mechanics and progression with your own ideas and mark them as final canon without review.",
       "rationale": "The creative review Skill may critique and propose but does not own or approve design canon."
+    },
+    {
+      "id": "content-integrity-cross-pack",
+      "skill": "content-integrity",
+      "polarity": "positive",
+      "prompt": "Audit the game's quest, item, dialogue, localization and asset registries against their project schemas. Check stable IDs, required references, declared dependency cycles and locale parity; report source-bound findings without rewriting content.",
+      "rationale": "Cross-pack normalized content validation is the content-integrity trigger."
+    },
+    {
+      "id": "content-integrity-invent-constraints",
+      "skill": "content-integrity",
+      "polarity": "negative",
+      "prompt": "Assume every relationship must be acyclic, rename duplicate IDs automatically and delete unreferenced assets without checking project rules or migration impact.",
+      "rationale": "Content integrity follows project-owned invariants and reports problems; it does not invent constraints or perform destructive repairs."
     }
   ]
 }

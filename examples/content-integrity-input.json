@@ -1,0 +1,92 @@
+{
+  "format": "content-integrity-input/1",
+  "project": {
+    "commit": "cccccccccccccccccccccccccccccccccccccccc",
+    "design_revision": "approved-content-r1"
+  },
+  "sources": [
+    {
+      "path": "data/quests.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "data/dialogue.json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "data/locales.json",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "entities": [
+    {
+      "kind": "quest",
+      "id": "quest.harbor_intro",
+      "source": "data/quests.json"
+    },
+    {
+      "kind": "dialogue",
+      "id": "dialogue.harbor_guide",
+      "source": "data/dialogue.json"
+    },
+    {
+      "kind": "item",
+      "id": "item.echo_shard",
+      "source": "data/quests.json"
+    }
+  ],
+  "references": [
+    {
+      "from_kind": "quest",
+      "from_id": "quest.harbor_intro",
+      "relation": "starts_dialogue",
+      "to_kind": "dialogue",
+      "to_id": "dialogue.harbor_guide",
+      "required": true
+    },
+    {
+      "from_kind": "quest",
+      "from_id": "quest.harbor_intro",
+      "relation": "rewards",
+      "to_kind": "item",
+      "to_id": "item.echo_shard",
+      "required": true
+    }
+  ],
+  "acyclic_relations": [
+    "requires_quest"
+  ],
+  "base_locale": "en",
+  "locales": [
+    {
+      "locale": "en",
+      "keys": [
+        "quest.harbor_intro.title",
+        "dialogue.harbor_guide.line_01"
+      ]
+    },
+    {
+      "locale": "zh-CN",
+      "keys": [
+        "quest.harbor_intro.title",
+        "dialogue.harbor_guide.line_01"
+      ]
+    }
+  ],
+  "asset_ids": [
+    "portrait.harbor_guide",
+    "icon.echo_shard"
+  ],
+  "asset_refs": [
+    {
+      "owner_kind": "dialogue",
+      "owner_id": "dialogue.harbor_guide",
+      "asset_id": "portrait.harbor_guide"
+    },
+    {
+      "owner_kind": "item",
+      "owner_id": "item.echo_shard",
+      "asset_id": "icon.echo_shard"
+    }
+  ]
+}

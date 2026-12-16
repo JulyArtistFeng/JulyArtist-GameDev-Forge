@@ -62,6 +62,14 @@
 - Added positive/negative routing cases. The exact current branch CI passes the preceding visual/playtest commit; this M2.5 commit still requires its own CI run.
 - Exit gate: fresh-host routing evaluation and a human-adjudicated review of one real project/build. AI rubric output is not a substitute for player feedback or commercial sign-off.
 
+## M2.6 — Cross-pack content integrity
+**Normalized inventory contract, deterministic validator and Skill added; real-project adapter and data-pack gates remain open.**
+- Added `content-integrity` to audit stable IDs, source provenance, required/optional references, explicitly acyclic dependency relations, locale key parity and asset ownership/registry links.
+- Added `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests. Project-specific extractors remain responsible for mapping native game data to the normalized inventory.
+- Rules are project-owned: the validator does not assume every relationship is acyclic, every asset must be used, or every reference is mandatory.
+- Added positive/negative routing cases and updated the root router, README and Skill counts.
+- Exit gate: validate a real project adapter and content pack, demonstrate source-bound findings and verify no unintended ID/save migration. Current synthetic fixture does not establish real-game content integrity.
+
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 

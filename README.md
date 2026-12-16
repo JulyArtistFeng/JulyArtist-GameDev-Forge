@@ -26,7 +26,8 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
 - Creative Quality Review for identity, originality, coherence, emotional impact, player agency, memorability and restraint, with an evidence-bound review record and a strict novelty-versus-scope decision.
-- 44 static positive/negative routing cases across 21 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
+- Content Integrity for normalized cross-pack entity/reference checks, declared dependency cycles, localization key parity and asset registry consistency.
+- 46 static positive/negative routing cases across 22 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
 - A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
@@ -63,6 +64,7 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 | visual-review | Matched target/runtime visual inspection, drift triage and recheck |
 | exploratory-playtesting | Structured route exploration, player friction and recovery testing |
 | creative-quality-review | Creative coherence, originality, memorability and scope-aware critique |
+| content-integrity | Cross-pack IDs, references, localization and asset validation |
 | implementation | Bounded coding against approved design |
 | gameplay-verification | Runtime journey and layered evidence |
 | debugging | Reproduction, root-cause repair and adversarial regression |

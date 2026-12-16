@@ -184,3 +184,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - Latest verified preceding commit: `45ebf5dafbe92c95e962d574573b18d15f176708`; Actions run [49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414): **5/5 jobs PASS**, 121 Python tests per matrix job.
 - M2.5 exact head at time of writing: `556f142de50e90b8c57e6e649eb4ee7db6e10023`. Its own CI has not yet been returned. Do not treat the preceding run as validation of M2.5.
 - No real project was evaluated by this new Skill; the example is synthetic and AI review is not human/player approval.
+
+
+## M2.6 — Cross-pack content integrity (implementation pending CI)
+
+- Added `content-integrity` Skill, normalized `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests.
+- Validator checks source provenance, duplicate typed IDs, required/optional references, only explicitly declared acyclic relations, localization key parity and asset owner/registry links. It does not infer game-specific rules or rewrite content.
+- Added two routing cases and updated the root router, README and roadmap. Exact commit CI remains pending.
+- No real game content adapter or content pack has been validated; example is synthetic.
