@@ -7,20 +7,26 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 ## Current package
 
 - Product: `JulyArtist-GameDev-Forge`
-- Candidate version: `0.4.0-alpha`
+- Candidate version: `0.5.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
-- Status: alpha; the upgrade, media-validator hardening and routing-evaluation tooling commits passed the 4-job CI matrix. PR remains open; merge and release are separate steps.
+- Status: alpha; PR #1 (art/audio-first production) is merged into main. PR #2 (production orchestrator) is open for review; release remains a separate, explicitly authorized step.
 
-## What 0.4.0-alpha adds
+## What 0.5.0-alpha adds
+
+- Latest pre-integration orchestrator CI: 5/5 jobs PASS — four OS/Python matrix jobs and one desktop/mobile Chromium job. The Python matrix ran 105 unit tests per job; browser smoke reported 3 passed and 3 skipped (viewport-filtered cases). See [validation report](docs/VALIDATION_REPORT.md).
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.
 - Architecture review, test engineering and independent review.
 - A player-ready demo gate: gameplay scope may be small, but player-facing demos require reusable production-intent art and audio.
 - Engine-neutral game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and a validator with path, provenance, rights, disclosure, review and hash checks.
-- 32 static positive/negative routing cases across 16 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
-- A focused specialist system covering game-loop orchestration, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
+- A production orchestrator for complete game lifecycles, persistent project state and capability-aware specialist routing.
+- A host-capability router that discovers actual tools and installed specialist Skills, inspects exact schemas and validates a cost/privacy-aware capability snapshot.
+- A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
+- A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
+- 38 static positive/negative routing cases across 18 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
+- A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
 
@@ -40,6 +46,8 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 
 | Skill | Responsibility |
 |---|---|
+| production-orchestrator | End-to-end production coordination, project state and specialist routing |
+| host-capability-routing | Discover actual host tools, installed Skills and safe provider/toolchains |
 | project-audit | Read-only project baseline, engine/version discovery |
 | task-planning | Approved requirements to bounded, dependency-aware tasks |
 | game-loop | Playable milestones, newcomer journeys and iteration |
@@ -57,7 +65,29 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 | performance | Measured target-workload optimization |
 | build-release | Reproducible builds and release preparation |
 
-The root `SKILL.md` is the router. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
+The root `SKILL.md` is the router; `production-orchestrator` is the always-on production coordinator for full-game and multi-discipline requests. `host-capability-routing` discovers the current host's real tools and prerequisite Skills rather than assuming a fixed provider roster. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
+
+## End-to-end production evaluation
+
+The [production benchmark protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md) defines comparable runs for idea-to-slice, existing-project takeover and greybox-to-presentation upgrades. It records build health, design fidelity, runtime journey, visual/audio quality, first impression, performance, time, cost and evidence. No comparative superiority claim is made until real benchmark runs are adjudicated.
+
+## Release safety
+
+GitHub Actions quality workflows run checks only. They do not create tags, GitHub Releases, upload binaries or deploy demos. A release requires an explicit maintainer action following [Release Process](docs/RELEASE_PROCESS.md), including exact-commit verification and a license/rights review.
+
+## Super-agent operating model
+
+The default is one accountable orchestrator that maintains `.gamedev-forge/project.json`, discovers real host/tool capabilities, routes only relevant Skills and verifies each milestone. Multi-agent mode is enabled only when the host provides separate contexts and safe worktree/file isolation; otherwise the same roles run sequentially. See [Agent Operating Model](docs/AGENT_OPERATING_MODEL.md).
+
+## Signature experience and creative impact
+
+Use the [Signature Experience Standard](docs/SIGNATURE_EXPERIENCE_STANDARD.md) to build a memorable first 10 seconds, first meaningful interaction, first 3–5-minute loop and one signature moment. GameDev-Forge may improve presentation and feedback; changes to mechanics or creative canon return to JulyArtist-GDD-Forge.
+
+## First runnable showcase: Lumenfall
+
+The repository includes [LUMENFALL — The Last Tide](showcase/lumenfall/), a compact original browser game with a complete objective loop, three echo fragments, a sky-whale signature moment, a win/retry flow, desktop keyboard controls and mobile touch controls. Its Canvas art and Web Audio score are authored procedurally; the runtime loads no external assets.
+
+See the [showcase README](showcase/lumenfall/README.md) for local play instructions, controls and production notes. A desktop/mobile Chromium Playwright suite is included; only the CI run tied to an exact commit can establish whether it passes. This is a small workflow demonstration, not a commercial-quality claim. Human art/audio approval, listening review, broader player feedback and target-device performance remain NOT ASSESSED. No live hosting or public deployment is claimed.
 
 ## Art and audio before content scale
 
@@ -81,11 +111,12 @@ An adapter's presence does not make its engine mandatory. Fixture runtime does n
 ## Quick start
 
 1. Open the target game repository and read its own instructions first.
-2. Use `project-audit` to identify the actual baseline, tools, entrypoints, save format and tests.
-3. Supply the approved JulyArtist-GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
-4. Use `task-planning` to create the next small execution unit.
-5. Load only the matching engine adapter after confirming project markers and exact tool version.
-6. Implement one unit at a time; run the real player journey and record exact evidence.
+2. Use `production-orchestrator` for a complete game or multi-discipline milestone; it will invoke `project-audit` before edits.
+3. Bootstrap persistent project state with `python scripts/init_project.py --root <project> --project-id <id> --name "<name>"` (dry-run by default). Inspect the preview; add `--apply` only when writing the new state file is authorized.
+4. Supply the approved JulyArtist-GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
+5. Use `task-planning` to create the next small execution unit.
+6. Load only the matching engine adapter after confirming project markers and exact tool version.
+7. Implement one unit at a time; run the real player journey and record exact evidence.
 
 ## Local validation
 
@@ -101,9 +132,14 @@ python scripts/validate_media_manifest.py examples/game-art-manifest.json
 python scripts/validate_media_manifest.py examples/game-audio-manifest.json
 python scripts/probe_project.py <project-root>
 python scripts/validate_dev_task.py examples/dev-task.json
+python scripts/validate_project_state.py examples/project-state.json
+python scripts/validate_host_capabilities.py examples/host-capabilities.json
+npm install --no-save --package-lock=false @playwright/test@1.56.1
+npx playwright install chromium
+npm run test:browser
 ```
 
-GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13. These checks validate repository structure, contracts and declared coverage; they do not replace intended-host model routing or real-game runtime tests.
+GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13, plus a desktop/mobile Chromium smoke job for Lumenfall. These checks validate repository contracts and the sample's browser journey; they do not replace intended-host model routing, human art/audio review, accessibility evaluation or target-device performance tests.
 
 ## Technology policy
 

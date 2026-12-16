@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Production Orchestrator"
+  short_description: "Coordinate a complete game from approved design to verified delivery"
+  default_prompt: "Use $production-orchestrator to inspect the project, maintain its production state, coordinate only necessary specialist Skills, build a memorable presentation-first playable slice, verify the real game and prepare delivery without changing approved design canon."

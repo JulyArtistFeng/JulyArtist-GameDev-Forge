@@ -10,7 +10,7 @@
 **0.4.0-alpha implementation included; exit gate open.**
 - Seven original execution Skills retained.
 - Nine specialists added: game-loop, asset-production, audio-design, game-feel, technical-art, game-ui-ux, architecture-review, test-engineering and independent-review.
-- Root router covers 16 child Skills with 32 positive/negative static cases.
+- Root router covers 16 child Skills with 32 positive/negative static cases in the 0.4.0 baseline.
 - Added intended-host routing evaluation protocol, CSV result template and human-adjudicated scoring tool. No model benchmark has been run yet.
 - game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator added.
 - Player-facing demos require reusable production-intent art/audio; internal greybox remains separate.
@@ -27,17 +27,31 @@
 - Final commercial-intent sign-off requires human review; AI-only self-review remains NOT ASSESSED.
 - Exit gate: one authorized real-project slice passes the visual/audio scorecards on named target hardware with exact build and asset evidence.
 
-## M2.1/M2.2 — Production workflow and orchestration
-**0.5.0-alpha implementation included on the stacked upgrade branch; real-host and real-project gates remain open.**
-- 18 Skills total (root + 17 child Skills), 38 static positive/negative routing cases across 18 child Skills.
-- CI at `7a866e03a3921fa501dc842cb9189905c53fc787`: 5/5 jobs PASS; 105 Python unit tests per matrix job; Lumenfall browser run reported 3 passed and 3 skipped (desktop/mobile Chromium projects).
-- Static coverage and CI validate repository contracts, not real model routing, human quality, full game behavior or target-device performance.
+## M2.2 — Production orchestration and project continuity
+**Repository implementation and CI complete; real-host orchestration gate open.**
+- Added one top-level production orchestrator that sequences the complete lifecycle while preserving JulyArtist-GDD-Forge design authority.
+- Added persistent `gamedev-project-state/1`, dry-run-first bootstrap and gate-dependency validation.
+- Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.
+- Added a conditional small-team protocol; real parallel execution requires isolated contexts and worktrees. Single-agent remains the default.
+- Added three end-to-end benchmark cases and a controlled comparison protocol for new-project slices, existing-project takeover and presentation-first upgrades. No host/model benchmark has yet been run.
+- Added 38 static routing cases across 18 child Skills, including positive and negative host-capability routing cases. Intended-host routing has not yet been run.
+- Exit gate: validate bootstrap on clean and existing projects, run the 38-case suite in fresh intended-host sessions, and demonstrate one real-project milestone with exact runtime, visual/audio and human-review evidence.
+
+## M2.3 — Host capability routing and runnable showcase
+**Repository contracts and browser-verifiable sample implemented; intended-host/provider and human-quality gates open.**
+- Added `host-capability-routing` to discover actual tools, installed specialist Skills and exact action schemas without assuming providers.
+- Added `gamedev-host-capabilities/1`, example snapshot and validator; capability states distinguish discovery from runtime and human verification.
+- Added LUMENFALL, a compact original browser game with a complete keyboard-driven objective route, signature reveal, ending/retry and mobile touch controls.
+- Added a Playwright desktop/mobile Chromium browser smoke suite covering the keyboard-driven win route, pause/resume, touch movement, browser errors and unexpected external requests.
+- Exit gate: green CI on the full branch (including capability-registry validation), intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
 
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 
 ## M4 — Agent coordination and real-project validation
-**Single orchestrator implemented; true multi-agent execution remains conditional and unverified.** Add only a small coordinator and optional roles after Skills pass real projects. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
+**Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
 ## Release gate
-Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
+Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and original repository license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
+
+CI is verification-only and must never publish a tag, release, package or demo deployment as a side effect of a push or test pass. Release preparation follows [Release Process](RELEASE_PROCESS.md): exact-commit checks, explicit maintainer initiation, rights/license review, artifact verification and rollback notes. No release is implied by green CI.
