@@ -11,9 +11,10 @@
 - Seven original execution Skills retained.
 - Nine specialists added: game-loop, asset-production, audio-design, game-feel, technical-art, game-ui-ux, architecture-review, test-engineering and independent-review.
 - Root router covers 16 child Skills with 32 positive/negative static cases.
+- Added intended-host routing evaluation protocol, CSV result template and human-adjudicated scoring tool. No model benchmark has been run yet.
 - game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator added.
 - Player-facing demos require reusable production-intent art/audio; internal greybox remains separate.
-- Exit gate: green repository checks, repeated intended-host routing in fresh sessions, independent review and at least one authorized real-project journey with visual/audio evidence.
+- Exit gate: green repository checks, repeated intended-host routing in fresh sessions against declared thresholds, independent review and at least one authorized real-project journey with visual/audio evidence.
 
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.

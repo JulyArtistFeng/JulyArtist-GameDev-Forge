@@ -34,7 +34,9 @@
 
 The media validator checks structure, normalized relative paths, source-file containment, hashes and approval-state prerequisites. It does not authenticate sources, judge visual/audio quality or determine legal rights. Candidate examples are deliberately unapproved and reference no included production media.
 
-No intended-host model-routing benchmark, separate independent reviewer run, full private game-project run, human playtest, listening review, target-device test or commercial game build is claimed by this report. Those remain open.
+An intended-host routing evaluation protocol, CSV template and scorer are now included under `evals/`; no actual host/model benchmark has been run or passed. The scorer distinguishes data validation from a thresholded PASS.
+
+No separate independent reviewer run, full private game-project run, human playtest, listening review, target-device test or commercial game build is claimed by this report. Those remain open.
 
 ## Prior evidence
 

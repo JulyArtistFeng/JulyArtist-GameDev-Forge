@@ -19,7 +19,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Architecture review, test engineering and independent review.
 - A player-ready demo gate: gameplay scope may be small, but player-facing demos require reusable production-intent art and audio.
 - Engine-neutral game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and a validator with path, provenance, rights, disclosure, review and hash checks.
-- 32 static positive/negative routing cases across 16 child Skills.
+- 32 static positive/negative routing cases across 16 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
 - Nine new specialists while retaining the seven original execution Skills and existing engine adapters.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
