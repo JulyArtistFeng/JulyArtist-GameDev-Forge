@@ -10,7 +10,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Candidate version: `0.5.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
-- Status: alpha; the 0.4.0 production pipeline and 0.5.0 orchestrator branches each passed the 4-job CI matrix. PRs #1 and #2 remain open and stacked; merge and release are separate steps.
+- Status: alpha; PRs #1 and #2 remain open and stacked. CI is verification-only; merge and release are separate, explicitly authorized steps.
 
 ## What 0.5.0-alpha adds
 
@@ -70,6 +70,10 @@ The root `SKILL.md` is the router; `production-orchestrator` is the always-on pr
 ## End-to-end production evaluation
 
 The [production benchmark protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md) defines comparable runs for idea-to-slice, existing-project takeover and greybox-to-presentation upgrades. It records build health, design fidelity, runtime journey, visual/audio quality, first impression, performance, time, cost and evidence. No comparative superiority claim is made until real benchmark runs are adjudicated.
+
+## Release safety
+
+GitHub Actions quality workflows run checks only. They do not create tags, GitHub Releases, upload binaries or deploy demos. A release requires an explicit maintainer action following [Release Process](docs/RELEASE_PROCESS.md), including exact-commit verification and a license/rights review.
 
 ## Super-agent operating model
 
