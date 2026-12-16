@@ -4,8 +4,7 @@
   "private": true,
   "description": "Pinned browser-test dependency for the GameDev-Forge Lumenfall showcase.",
   "scripts": {
-    "test:browser": "playwright test",
-    "posttest:browser": "python scripts/lumenfall_evidence.py"
+    "test:browser": "python scripts/lumenfall_recheck.py --run"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"

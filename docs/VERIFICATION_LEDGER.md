@@ -22,3 +22,15 @@ In GitHub Actions, a successful `npm run test:browser` runs a post-test check. I
 The check compares the three served files with Git, packages those bytes as a deterministic ZIP, and records the Playwright JSON report against each named criterion. Find the evidence directory in the existing **lumenfall-playwright-diagnostics** artifact. Use the commit and build digest printed by the browser job for the command above, with `evidence/task.json` as the task. Pull request jobs can test GitHub's temporary merge commit. Use the checkout SHA from that run.
 
 The ZIP is a snapshot of the served files taken after the test. No release is published. Local runs still produce the JSON report but skip the Actions-specific bundle. Mobile coverage is Chromium emulation only.
+
+## Investigate a failed route
+
+Run `npm run test:browser` with Python 3.12+ and the pinned Playwright installation. On Actions, the runner writes `diagnosis.json` beside the raw JSON report even if Playwright fails after producing the report. Look up the route, spec line, viewport, attempt outcomes and attachment names. Use the matching trace or screenshot for investigation. No report means there is no diagnosis. A nonzero test exit still fails CI.
+
+After a scoped fix, rerun CI. Extract the evidence directories from the failed and successful diagnostics into separate folders. Run the following from the repository.
+
+```sh
+python scripts/lumenfall_recheck.py old/evidence new/evidence
+```
+
+A successful comparison reports the recovered routes. It requires an observed failure or timeout, a later run on a different commit, unchanged browser spec, configuration and package manifest, first-attempt passes on all required routes, and a matching new ledger. A blocked comparison exits 2. Changed tests need independent review. Compare trusted CI artifacts only. This check cannot authenticate artifacts, prove ancestry or determine the root cause.
