@@ -21,6 +21,7 @@
 **Workflow specified; real-project quality validation pending.**
 - Visual and audio production bibles are required before asset/cue batch production.
 - Golden samples must be approved in the actual game before content families scale.
+- Reusable visual and audio production bible templates and a build-bound gate review template are provided.
 - A small presentation-first playable slice must pass matched visual review and real listening review.
 - Reusable asset/import and music/SFX/mix pipelines, budgets and manifests must be locked before content expansion.
 - Final commercial-intent sign-off requires human review; AI-only self-review remains NOT ASSESSED.
