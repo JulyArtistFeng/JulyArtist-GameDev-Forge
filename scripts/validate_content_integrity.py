@@ -1,5 +1,5 @@
 """Validate normalized content-integrity-input/1 inventories deterministically."""
-import argparse, json, re
+import argparse, hashlib, json, re
 from pathlib import Path
 
 def insist(ok,msg):
@@ -14,7 +14,30 @@ def safe_path(value):
     p=Path(value)
     insist(not p.is_absolute() and "\\" not in value and all(part not in ("",".","..") for part in value.split("/")),"source.path must be a normalized relative POSIX path")
 
-def validate(data):
+def verify_source_files(source_map, source_root):
+    root = Path(source_root).resolve(strict=True)
+    insist(root.is_dir(), "source root must be a directory")
+    verified = 0
+    total_bytes = 0
+    for relative, expected_hash in source_map.items():
+        candidate = root.joinpath(*relative.split("/"))
+        resolved = candidate.resolve(strict=True)
+        try:
+            resolved.relative_to(root)
+        except ValueError as error:
+            raise ValueError("source path escapes source root: " + relative) from error
+        insist(resolved.is_file(), "source path is not a regular file: " + relative)
+        digest = hashlib.sha256()
+        with resolved.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+                total_bytes += len(chunk)
+        insist(digest.hexdigest() == expected_hash, "source SHA-256 mismatch: " + relative)
+        verified += 1
+    return {"status": "VERIFIED", "files_verified": verified, "bytes_hashed": total_bytes}
+
+
+def validate(data, source_root=None):
     exact_obj(data,("format","project","sources","entities","references","acyclic_relations","base_locale","locales","asset_ids","asset_refs"),"inventory")
     insist(data["format"]=="content-integrity-input/1","unknown content inventory format")
     project=data["project"]; exact_obj(project,("commit","design_revision"),"project")
@@ -26,6 +49,7 @@ def validate(data):
         exact_obj(source,("path","sha256"),"source"); safe_path(source["path"])
         insist(type(source["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}",source["sha256"]),"invalid source SHA-256")
         insist(source["path"] not in source_map,"duplicate source path"); source_map[source["path"]]=source["sha256"]
+    source_verification = verify_source_files(source_map, source_root) if source_root is not None else {"status": "NOT_REQUESTED", "files_verified": 0, "bytes_hashed": 0}
     entities=data["entities"]; insist(type(entities) is list,"entities must be a list")
     entity_keys=set()
     for entity in entities:
@@ -88,11 +112,11 @@ def validate(data):
         if owner not in entity_keys: findings.append({"severity":"error","code":"missing_asset_owner","subject":str(owner),"message":"asset owner entity does not exist"})
         if ref["asset_id"] not in asset_ids: findings.append({"severity":"error","code":"missing_asset","subject":str(owner),"message":"asset ID "+ref["asset_id"]+" is not in the asset registry"})
     errors=sum(f["severity"]=="error" for f in findings); warnings=sum(f["severity"]=="warning" for f in findings)
-    return {"result":"FAIL" if errors else "PASS","format":"content-integrity-report/1","project":project,"counts":{"sources":len(sources),"entities":len(entities),"references":len(refs),"locales":len(locales),"assets":len(asset_ids),"asset_refs":len(asset_refs)},"errors":errors,"warnings":warnings,"findings":findings,"scope":"normalized inventory consistency only; does not prove runtime reachability, narrative quality, balance, or source-file authenticity"}
+    return {"result":"FAIL" if errors else "PASS","format":"content-integrity-report/1","project":project,"counts":{"sources":len(sources),"entities":len(entities),"references":len(refs),"locales":len(locales),"assets":len(asset_ids),"asset_refs":len(asset_refs)},"errors":errors,"warnings":warnings,"findings":findings,"source_verification":source_verification,"scope":"normalized inventory consistency; source bytes are checked only when --source-root is supplied; does not prove runtime reachability, narrative quality or balance"}
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("file",type=Path); args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("file",type=Path); parser.add_argument("--source-root",type=Path,help="project root used to verify listed source file SHA-256 values"); args=parser.parse_args()
     try:
-        result=validate(json.loads(args.file.read_text(encoding="utf-8-sig"))); print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result["result"]=="PASS" else 1
+        result=validate(json.loads(args.file.read_text(encoding="utf-8-sig")),source_root=args.source_root); print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result["result"]=="PASS" else 1
     except (OSError,ValueError,TypeError,KeyError) as error: parser.exit(2,"CHECK: "+str(error)+"\n")
 if __name__=="__main__": raise SystemExit(main())
