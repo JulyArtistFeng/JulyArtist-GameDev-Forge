@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=json.loads((ROOT/"evals/routing-cases.json").read_text(encoding="utf-8"))
 class RoutingScenarioTests(unittest.TestCase):
  def test_all_skills_have_both_polarities(self):
-  r=audit_cases(copy.deepcopy(BASE)); self.assertEqual(r["result"],"PASS"); self.assertEqual(r["cases"],32); self.assertEqual(r["skills_covered"],16)
+  r=audit_cases(copy.deepcopy(BASE)); self.assertEqual(r["result"],"PASS"); self.assertEqual(r["cases"],36); self.assertEqual(r["skills_covered"],17)
  def test_missing_negative_rejected(self):
   d=copy.deepcopy(BASE); d["cases"]=[c for c in d["cases"] if c["id"]!="audit-write-gdd"]
   with self.assertRaises(ValueError): audit_cases(d)

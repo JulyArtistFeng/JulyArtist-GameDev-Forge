@@ -38,6 +38,8 @@ jobs:
         run: python scripts/probe_project.py .
       - name: Validate example development task
         run: python scripts/validate_dev_task.py examples/dev-task.json
+      - name: Validate persistent project state
+        run: python scripts/validate_project_state.py examples/project-state.json
       - name: Validate art and audio manifests
         run: |
           python scripts/validate_media_manifest.py examples/game-art-manifest.json
@@ -46,7 +48,7 @@ jobs:
         run: python -c "import json,pathlib; files=list(pathlib.Path('.').rglob('*.json')); [json.loads(p.read_text(encoding='utf-8')) for p in files if '.git' not in p.parts and '__pycache__' not in p.parts]; print(f'Validated {len(files)} JSON files')"
 
   publish_release:
-    name: Publish v0.4.0-alpha after quality gates
+    name: Publish v0.5.0-alpha after quality gates
     needs: python-quality
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.4.0-alpha]')
     runs-on: ubuntu-latest
@@ -86,7 +88,9 @@ jobs:
                   '- Player-facing demo gate: small gameplay scope is acceptable; disposable placeholder art/audio is not.',
                   '',
                   '- 32 static positive/negative routing cases across 16 Skills.',
-                  'This is an alpha Skill package. Static routing cases are not a model-routing benchmark.',\n                  'No full commercial game, human playtest, listening review, target-device performance or store release is claimed.',\n                  'The package does not install a personal Skill automatically. No distribution license has been selected.',
+                  'This is an alpha Skill package. Static routing cases are not a model-routing benchmark.',
+                  'CI validates repository contracts only; it does not prove a commercial game has passed visual/audio review, human playtesting, target-device testing or store release.',
+                  'The package does not install a personal Skill automatically. No distribution license has been selected.',
                   '',
                   `Validated commit: ${context.sha}`,
                   `CI: https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`,

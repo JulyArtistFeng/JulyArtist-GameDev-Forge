@@ -7,20 +7,23 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 ## Current package
 
 - Product: `JulyArtist-GameDev-Forge`
-- Candidate version: `0.4.0-alpha`
+- Candidate version: `0.5.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
 - Status: alpha; the upgrade, media-validator hardening and routing-evaluation tooling commits passed the 4-job CI matrix. PR remains open; merge and release are separate steps.
 
-## What 0.4.0-alpha adds
+## What 0.5.0-alpha adds
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.
 - Architecture review, test engineering and independent review.
 - A player-ready demo gate: gameplay scope may be small, but player-facing demos require reusable production-intent art and audio.
 - Engine-neutral game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and a validator with path, provenance, rights, disclosure, review and hash checks.
-- 32 static positive/negative routing cases across 16 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
-- A focused specialist system covering game-loop orchestration, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
+- A production orchestrator for complete game lifecycles, persistent project state and capability-aware specialist routing.
+- A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
+- A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
+- 36 static positive/negative routing cases across 17 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
+- A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
 
@@ -40,6 +43,7 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 
 | Skill | Responsibility |
 |---|---|
+| production-orchestrator | End-to-end production coordination, project state and specialist routing |
 | project-audit | Read-only project baseline, engine/version discovery |
 | task-planning | Approved requirements to bounded, dependency-aware tasks |
 | game-loop | Playable milestones, newcomer journeys and iteration |
@@ -57,7 +61,15 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 | performance | Measured target-workload optimization |
 | build-release | Reproducible builds and release preparation |
 
-The root `SKILL.md` is the router. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
+The root `SKILL.md` is the router; `production-orchestrator` is the always-on production coordinator for full-game and multi-discipline requests. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
+
+## Super-agent operating model
+
+The default is one accountable orchestrator that maintains `.gamedev-forge/project.json`, discovers real host/tool capabilities, routes only relevant Skills and verifies each milestone. Multi-agent mode is enabled only when the host provides separate contexts and safe worktree/file isolation; otherwise the same roles run sequentially. See [Agent Operating Model](docs/AGENT_OPERATING_MODEL.md).
+
+## Signature experience and creative impact
+
+Use the [Signature Experience Standard](docs/SIGNATURE_EXPERIENCE_STANDARD.md) to build a memorable first 10 seconds, first meaningful interaction, first 3–5-minute loop and one signature moment. GameDev-Forge may improve presentation and feedback; changes to mechanics or creative canon return to JulyArtist-GDD-Forge.
 
 ## Art and audio before content scale
 
@@ -81,11 +93,12 @@ An adapter's presence does not make its engine mandatory. Fixture runtime does n
 ## Quick start
 
 1. Open the target game repository and read its own instructions first.
-2. Use `project-audit` to identify the actual baseline, tools, entrypoints, save format and tests.
-3. Supply the approved JulyArtist-GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
-4. Use `task-planning` to create the next small execution unit.
-5. Load only the matching engine adapter after confirming project markers and exact tool version.
-6. Implement one unit at a time; run the real player journey and record exact evidence.
+2. Use `production-orchestrator` for a complete game or multi-discipline milestone; it will invoke `project-audit` before edits.
+3. Bootstrap persistent project state with `python scripts/init_project.py --root <project> --project-id <id> --name "<name>"` (dry-run by default). Inspect the preview; add `--apply` only when writing the new state file is authorized.
+4. Supply the approved JulyArtist-GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
+5. Use `task-planning` to create the next small execution unit.
+6. Load only the matching engine adapter after confirming project markers and exact tool version.
+7. Implement one unit at a time; run the real player journey and record exact evidence.
 
 ## Local validation
 
@@ -101,6 +114,7 @@ python scripts/validate_media_manifest.py examples/game-art-manifest.json
 python scripts/validate_media_manifest.py examples/game-audio-manifest.json
 python scripts/probe_project.py <project-root>
 python scripts/validate_dev_task.py examples/dev-task.json
+python scripts/validate_project_state.py examples/project-state.json
 ```
 
 GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13. These checks validate repository structure, contracts and declared coverage; they do not replace intended-host model routing or real-game runtime tests.

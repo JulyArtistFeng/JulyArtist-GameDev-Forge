@@ -27,11 +27,20 @@
 - Final commercial-intent sign-off requires human review; AI-only self-review remains NOT ASSESSED.
 - Exit gate: one authorized real-project slice passes the visual/audio scorecards on named target hardware with exact build and asset evidence.
 
+## M2.2 — Production orchestration and project continuity
+**0.5.0-alpha implementation candidate; real-host orchestration gate open.**
+- Added one top-level production orchestrator that sequences the complete lifecycle while preserving JulyArtist-GDD-Forge design authority.
+- Added persistent `gamedev-project-state/1`, dry-run-first bootstrap and gate-dependency validation.
+- Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.
+- Added a conditional small-team protocol; real parallel execution requires isolated contexts and worktrees. Single-agent remains the default.
+- Added 36 static routing cases across 17 child Skills. Intended-host routing has not yet been run.
+- Exit gate: validate bootstrap on clean and existing projects, run the 36-case suite in fresh intended-host sessions, and demonstrate one real-project milestone with exact runtime, visual/audio and human-review evidence.
+
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 
 ## M4 — Agent coordination and real-project validation
-**Deliberately deferred.** Add only a small coordinator and optional roles after Skills pass real projects. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
+**Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
 ## Release gate
 Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and owner chooses a license. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.

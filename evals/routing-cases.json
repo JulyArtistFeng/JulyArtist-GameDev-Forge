@@ -224,6 +224,34 @@
       "polarity": "negative",
       "prompt": "Review your own code in the same context and call it independent blind review.",
       "rationale": "independent-review is not the correct route for this request."
+    },
+    {
+      "id": "orchestrator-new-game",
+      "skill": "production-orchestrator",
+      "polarity": "positive",
+      "prompt": "Take this approved game design and turn it into a complete game. Inspect the project, plan milestones, coordinate code, art, audio and QA, keep project state across sessions and deliver a verified build.",
+      "rationale": "A complete multi-discipline game lifecycle requires the production orchestrator."
+    },
+    {
+      "id": "orchestrator-project-takeover",
+      "skill": "production-orchestrator",
+      "polarity": "positive",
+      "prompt": "Take over this existing game repository and own the remaining production from its current baseline through the next playable milestone, including art/audio gates, integration and evidence.",
+      "rationale": "A project takeover with several production disciplines is an orchestrator task."
+    },
+    {
+      "id": "orchestrator-single-bug",
+      "skill": "production-orchestrator",
+      "polarity": "negative",
+      "prompt": "A single quest reward is duplicated. Reproduce the defect, fix the root cause and add one regression test; do not plan the whole game.",
+      "rationale": "A single bounded defect should route directly to debugging, not the full production orchestrator."
+    },
+    {
+      "id": "orchestrator-write-gdd",
+      "skill": "production-orchestrator",
+      "polarity": "negative",
+      "prompt": "Invent the game's entire world, story, combat mechanics and progression from scratch and declare them approved canon.",
+      "rationale": "Game design and creative canon remain with JulyArtist-GDD-Forge/user."
     }
   ]
 }

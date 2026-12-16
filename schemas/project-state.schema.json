@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gamedev-forge:schema:project-state:1",
+  "title": "JulyArtist-GameDev-Forge persistent project state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "project",
+    "design",
+    "engine",
+    "platforms",
+    "current_stage",
+    "gates",
+    "production",
+    "work",
+    "references",
+    "learning",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "format": {
+      "const": "gamedev-project-state/1"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "repository",
+        "baseline_commit"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "format",
+        "revision",
+        "manifest_path",
+        "manifest_sha256",
+        "unit_ids"
+      ],
+      "properties": {
+        "authority": {
+          "enum": [
+            "GDD-Forge",
+            "user-approved-spec",
+            "none"
+          ]
+        },
+        "format": {
+          "enum": [
+            "gdd-handoff/1",
+            "user-spec/1",
+            "none"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/hashOrNull"
+        },
+        "unit_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "engine": {
+      "$ref": "#/$defs/engine"
+    },
+    "platforms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "current_stage": {
+      "enum": [
+        "intake",
+        "audit",
+        "architecture",
+        "visual_audio",
+        "golden_samples",
+        "playable_slice",
+        "pipeline_lock",
+        "content_scale",
+        "alpha",
+        "beta",
+        "release"
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 9,
+      "items": {
+        "$ref": "#/$defs/gate"
+      }
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_bible_path",
+        "audio_bible_path",
+        "style_contract_path",
+        "art_manifest_path",
+        "audio_manifest_path"
+      ],
+      "properties": {
+        "visual_bible_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_bible_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "style_contract_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "art_manifest_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_manifest_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_task_ids",
+        "blocked_task_ids",
+        "completed_task_ids"
+      ],
+      "properties": {
+        "active_task_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "blocked_task_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "completed_task_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisions_path",
+        "evidence_root",
+        "project_lessons_path"
+      ],
+      "properties": {
+        "decisions_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_lessons_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "shared_write_policy"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "project_only",
+            "shared_verified"
+          ]
+        },
+        "shared_write_policy": {
+          "const": "proposal_only"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "hashOrNull": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hash"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "name",
+        "version"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "undecided",
+            "proposed",
+            "approved"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "evidence_refs",
+        "blockers",
+        "decision_by",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "intake",
+            "project-audit",
+            "architecture",
+            "visual-audio-bible",
+            "golden-samples",
+            "playable-slice",
+            "pipeline-lock",
+            "content-scale",
+            "release"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "blocked",
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

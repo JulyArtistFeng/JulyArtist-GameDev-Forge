@@ -4,7 +4,7 @@ from scripts.audit_skills import audit
 ROOT=Path(__file__).resolve().parents[1]
 class SkillAuditTests(unittest.TestCase):
  def test_current_skill_set_routes(self):
-  r=audit(ROOT); self.assertEqual(r["result"],"PASS"); self.assertEqual(r["skills"],17); self.assertEqual(r["routes"],16); self.assertEqual(r["codex_metadata"],17)
+  r=audit(ROOT); self.assertEqual(r["result"],"PASS"); self.assertEqual(r["skills"],18); self.assertEqual(r["routes"],17); self.assertEqual(r["codex_metadata"],18)
  def test_audit_accepts_copy(self):
   with tempfile.TemporaryDirectory() as d:
    shutil.copytree(ROOT,d,dirs_exist_ok=True); self.assertEqual(audit(d)["result"],"PASS")
