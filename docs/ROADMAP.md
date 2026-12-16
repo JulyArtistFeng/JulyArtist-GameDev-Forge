@@ -42,7 +42,7 @@
 - Added `host-capability-routing` to discover actual tools, installed specialist Skills and exact action schemas without assuming providers.
 - Added `gamedev-host-capabilities/1`, example snapshot and validator; capability states distinguish discovery from runtime and human verification.
 - Added LUMENFALL, a compact original browser game with a complete keyboard-driven objective route, signature reveal, ending/retry and mobile touch controls.
-- Added deterministic simulation tests and real Chromium browser tests, including a keyboard-driven win route and mobile interaction.
+- Added a Playwright desktop/mobile Chromium browser smoke suite covering the keyboard-driven win route, pause/resume, touch movement, browser errors and unexpected external requests.
 - Exit gate: green CI on the full branch, intended-host routing evaluation, human art/audio/listening review, external player feedback and a separately authorized public demo deployment.
 
 ## M3 — Engine adapters and automation

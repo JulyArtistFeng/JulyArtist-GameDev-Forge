@@ -47,9 +47,35 @@ jobs:
       - name: Parse JSON artifacts
         run: python -c "import json,pathlib; files=list(pathlib.Path('.').rglob('*.json')); [json.loads(p.read_text(encoding='utf-8')) for p in files if '.git' not in p.parts and '__pycache__' not in p.parts]; print(f'Validated {len(files)} JSON files')"
 
+  browser-game-smoke:
+    name: Lumenfall browser smoke (desktop + mobile Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned Playwright test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser journey tests
+        run: npm run test:browser
+      - name: Upload browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumenfall-playwright-diagnostics
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+
   publish_release:
-    name: Publish v0.5.0-alpha after quality gates
-    needs: python-quality
+    name: Publish v0.4.0-alpha after quality gates
+    needs: [python-quality, browser-game-smoke]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.4.0-alpha]')
     runs-on: ubuntu-latest
     permissions:

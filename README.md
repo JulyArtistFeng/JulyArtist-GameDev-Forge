@@ -81,11 +81,9 @@ Use the [Signature Experience Standard](docs/SIGNATURE_EXPERIENCE_STANDARD.md) t
 
 ## First runnable showcase: Lumenfall
 
-The repository now includes [LUMENFALL — The Last Tide](showcase/lumenfall/), a compact original browser game with a complete objective loop, three echo fragments, a sky-whale signature moment, a win/retry flow, desktop keyboard controls and mobile touch controls. It has no external runtime dependencies; its Canvas art and Web Audio score are authored procedurally.
+The repository includes [LUMENFALL — The Last Tide](showcase/lumenfall/), a compact original browser game with a complete objective loop, three echo fragments, a sky-whale signature moment, a win/retry flow, desktop keyboard controls and mobile touch controls. Its Canvas art and Web Audio score are authored procedurally; the runtime loads no external assets.
 
-![Lumenfall signature moment](showcase/lumenfall/evidence/showcase-overview.webp)
-
-See the [showcase README](showcase/lumenfall/README.md) for local play instructions, controls, provenance and browser-test commands. This is a real browser-verified vertical slice, not a full commercial game. Human art/audio approval, listening review, broader player feedback and target-device performance remain NOT ASSESSED. No live hosting or public deployment is claimed.
+See the [showcase README](showcase/lumenfall/README.md) for local play instructions, controls and production notes. A desktop/mobile Chromium Playwright suite is included; only the CI run tied to an exact commit can establish whether it passes. This is a small workflow demonstration, not a commercial-quality claim. Human art/audio approval, listening review, broader player feedback and target-device performance remain NOT ASSESSED. No live hosting or public deployment is claimed.
 
 ## Art and audio before content scale
 
@@ -132,9 +130,12 @@ python scripts/probe_project.py <project-root>
 python scripts/validate_dev_task.py examples/dev-task.json
 python scripts/validate_project_state.py examples/project-state.json
 python scripts/validate_host_capabilities.py examples/host-capabilities.json
+npm install --no-save --package-lock=false @playwright/test@1.56.1
+npx playwright install chromium
+npm run test:browser
 ```
 
-GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13, plus a separate browser-game smoke job for Lumenfall. These checks validate repository structure, contracts and declared coverage; they do not replace intended-host model routing or real-game runtime tests.
+GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13, plus a desktop/mobile Chromium smoke job for Lumenfall. These checks validate repository contracts and the sample's browser journey; they do not replace intended-host model routing, human art/audio review, accessibility evaluation or target-device performance tests.
 
 ## Technology policy
 
