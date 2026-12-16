@@ -46,7 +46,7 @@ For a new commercial-intent project, a major visual/audio refresh or a new playe
 For demos shown to players, gameplay scope may be minimal but presentation cannot be postponed. Follow `docs/PLAYER_READY_DEMO_GATE.md`: coherent production-intent art and audio, reusable source assets, a complete small player journey, readable controls and real evidence. Internal greybox is allowed only when explicitly labelled INTERNAL / GREYBOX. Track media in `game-art-manifest/1` and `game-audio-manifest/1`; candidate examples are not approved assets.
 
 ## Default execution loop
-1. Baseline exact repository/commit, engine/version, platform, dirty state and design units.
+1. Run `python scripts/audit_project_baseline.py <project-root>`; record exact repository/commit/branch, staged/unstaged/untracked state, active Git operations and existing worktrees. Never edit in place; create an isolated task worktree only when the report permits it. Then confirm engine/version, platform and design units.
 2. Visual/audio target: read whole design and amendments; follow `docs/VISUAL_TARGETS.md`; review full-screen targets and media direction before implementation.
 3. Scope one observable outcome, files/systems, exclusions, dependencies, risk and rollback.
 4. Plan the smallest independently verifiable task.
