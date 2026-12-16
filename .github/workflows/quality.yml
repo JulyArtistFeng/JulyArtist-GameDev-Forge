@@ -1,5 +1,7 @@
 name: quality
 
+# CI is verification only. Releases require a separate, explicitly authorized action.
+
 on:
   push:
     branches: [main]
@@ -75,77 +77,3 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
-
-  publish_release:
-    name: Publish v0.4.0-alpha after quality gates
-    needs: [python-quality, browser-game-smoke]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.4.0-alpha]')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Publish exact validated commit
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const tag = 'v0.4.0-alpha';
-            const repo = context.repo;
-            async function publishOnce() {
-              const head = await github.rest.git.getRef({...repo, ref: 'heads/main'});
-              if (head.data.object.sha !== context.sha) {
-                throw new Error('Main moved after this run; refusing to release a stale head.');
-              }
-              try {
-                const ref = await github.rest.git.getRef({...repo, ref: `tags/${tag}`});
-                if (ref.data.object.type !== 'commit' || ref.data.object.sha !== context.sha) {
-                  throw new Error('Existing release tag points elsewhere; it will not be overwritten.');
-                }
-              } catch (error) {
-                if (error.status !== 404) throw error;
-              }
-              let release;
-              try {
-                release = (await github.rest.repos.getReleaseByTag({...repo, tag})).data;
-              } catch (error) {
-                if (error.status !== 404) throw error;
-                const body = [
-                  '## JulyArtist-GameDev-Forge v0.4.0-alpha',
-                  '',
-                  '- 16 focused child Skills for approved-design implementation, production and verification.',
-                  '- Game Loop for small playable milestones, ordinary-control journeys and bounded iteration.',
-                  '- Asset and audio workflows with provenance, review states and engine-neutral manifests.',
-                  '- Player-facing demo gate: small gameplay scope is acceptable; disposable placeholder art/audio is not.',
-                  '',
-                  '- 32 static positive/negative routing cases across 16 Skills.',
-                  'This is an alpha Skill package. Static routing cases are not a model-routing benchmark.',
-                  'CI validates repository contracts only; it does not prove a commercial game has passed visual/audio review, human playtesting, target-device testing or store release.',
-                  'The package does not install a personal Skill automatically. No distribution license has been selected.',
-                  '',
-                  `Validated commit: ${context.sha}`,
-                  `CI: https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`,
-                  'See docs/VALIDATION_REPORT.md and docs/ROADMAP.md for evidence and remaining gates.'
-                ].join('\n');
-                release = (await github.rest.repos.createRelease({
-                  ...repo, tag_name: tag, target_commitish: context.sha,
-                  name: 'JulyArtist-GameDev-Forge v0.4.0-alpha', body, draft: false,
-                  prerelease: true, make_latest: 'false'
-                })).data;
-              }
-              return release;
-            }
-            let release;
-            for (let attempt = 0; attempt < 3; attempt++) {
-              try {
-                // After a lost response, check the current branch, tag and release again.
-                release = await publishOnce();
-                break;
-              } catch (error) {
-                const retry = error.message === 'fetch failed' ||
-                  [408, 500, 502, 503, 504].includes(error.status);
-                if (!retry || attempt === 2) throw error;
-                core.warning('Temporary error publishing release. Checking repository state again.');
-                await new Promise(resolve => setTimeout(resolve, 3000 * (attempt + 1)));
-              }
-            }
-            core.info(`Published release: ${release.html_url}`);
-            await core.summary.addLink('JulyArtist-GameDev-Forge v0.4.0-alpha', release.html_url).write();
