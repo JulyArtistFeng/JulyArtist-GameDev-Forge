@@ -10,7 +10,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Candidate version: `0.4.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: GDD-Forge `gdd-handoff/1`
-- Status: alpha; initial upgrade and media-validator hardening commits both passed the 4-job CI matrix. PR remains open; merge and release are separate steps.
+- Status: alpha; the upgrade, media-validator hardening and routing-evaluation tooling commits passed the 4-job CI matrix. PR remains open; merge and release are separate steps.
 
 ## What 0.4.0-alpha adds
 

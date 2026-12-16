@@ -20,6 +20,14 @@
 - Added normalized relative-path checks, Windows-drive rejection, symlink containment, `asset_key` handling for multiple logical outputs from one source, stricter nested metadata schemas, and mandatory disclosure for approved AI-generated media.
 - Expanded validator tests to cover those cases. This run validates the hardening commit; any later code commit still needs its own checks.
 
+## Intended-host routing evaluation tooling
+
+- Commit: `4f906fb23c32941ccc0106edd1f333e24f77841a`
+- GitHub Actions run: [49781778767](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49781778767)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13; the suite ran 75 unit tests per job.
+- Added a fresh-session host evaluation protocol, result CSV template and scorer for positive recall, negative specificity, route accuracy, boundary violations, unsupported claims and evidence coverage.
+- The scorer distinguishes `VALIDATED_DATA_ONLY` from a thresholded `PASS`. No intended-host model evaluation was run as part of this commit.
+
 ## Intended checks
 
 - Python compile and full unit suite.
