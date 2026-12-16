@@ -70,6 +70,13 @@
 - Added positive/negative routing cases and updated the root router, README and Skill counts.
 - Exit gate: validate a real project adapter and content pack, demonstrate source-bound findings and verify no unintended ID/save migration. Current synthetic fixture does not establish real-game content integrity.
 
+## M2.6.1 — Source-byte provenance verification
+**Merged and exact-head/main CI verified; project-specific source adapter validation remains open.**
+- Added optional source-root byte verification to content integrity: actual SHA-256 checks, root containment, symlink escape rejection, missing/non-file rejection and explicit VERIFIED/NOT_REQUESTED reporting.
+- Added regression coverage for valid source bytes, hash mismatch, missing source and symlink escape.
+- PR #3 merged into main. Feature and main CI both passed; see `docs/VALIDATION_REPORT.md`.
+- Exit gate: use a project-specific extractor against a real content pack and preserve its existing source-of-truth validators. Do not claim a real project pack was verified by the synthetic fixture.
+
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.
 

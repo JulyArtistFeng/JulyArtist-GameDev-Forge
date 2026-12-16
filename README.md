@@ -14,7 +14,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 
 ## What 0.5.0-alpha adds
 
-- Latest verified executable PR head before merge (`e0d7825`): [CI 49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. Python suite: 141 tests per matrix job; browser smoke: 3 passed, 3 skipped (viewport-filtered). The merge commit itself is tracked separately and must receive its own CI run.
+- Latest main after M2.6.1: [CI 49870645812](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870645812), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. The source-byte verifier also passed its PR CI [49870183473](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870183473), with 145 Python tests per matrix job.
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.

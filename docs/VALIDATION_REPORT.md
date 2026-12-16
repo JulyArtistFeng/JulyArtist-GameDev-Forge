@@ -231,3 +231,13 @@ This remains repository-level validation. It does not claim any real game's art 
 - The report distinguishes VERIFIED from NOT_REQUESTED; metadata-only inventory checks cannot be mistaken for source-byte verification.
 - Added tests for correct hashes, mismatches, missing files and symlink escape. The synthetic example remains structural-only unless a matching source tree is supplied.
 - Isolated on improve/content-integrity-source-verification; its own CI and PR review are required before integration.
+
+
+## Latest main validation after M2.6.1
+
+- PR #2 merged production orchestration and M2.4–M2.6 capabilities. PR #3 merged optional source-byte verification.
+- Main commit: `ab9e58424bae955b3b8b1ad66c0135a27f859636`.
+- Exact main CI: [49870645812](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870645812), **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 and Lumenfall desktop/mobile Chromium.
+- Feature-branch CI for PR #3: [49870183473](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870183473), **5/5 jobs PASS**, 145 Python tests per matrix job; browser 3 passed/3 skipped.
+- M2.6.1 source-byte verification is now in main. A report with source-root omitted remains explicitly `NOT_REQUESTED`; actual file bytes are only authenticated when a project root is supplied.
+- Real-project adapters, human creative approval, external player sessions, target-device validation and intended-host model benchmark remain open gates.
