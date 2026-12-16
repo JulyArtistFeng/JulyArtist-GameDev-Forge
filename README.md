@@ -12,7 +12,7 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 
 ## Product boundary
 
-- **GDD-Forge** owns game design: creative intent, mechanics, world, narrative, GDD, design QA, scope, and the approved design handoff.
+- **JulyArtist-GDD-Forge** owns game design: creative intent, mechanics, world, narrative, GDD, design QA, scope, and the approved design handoff.
 - **JulyArtist-GameDev-Forge** owns implementation execution: project inspection, engineering task planning, coding, automated and runtime verification, debugging, performance, build, and release preparation.
 - The interface is GDD-Forge's existing `gdd-handoff/1` contract. JulyArtist-GameDev-Forge consumes it; it does not silently rewrite it.
 - Design conflicts are reported to the design owner or user. They are not resolved by changing approved design during implementation.
@@ -85,6 +85,8 @@ The read-only project probe identifies known project markers and conservatively 
 
 The research ledger records inspected repositories, commits, observed licenses, selected methods and rejection rationale. No third-party source code, Skill text, agent persona, prompt collection, art, audio, fonts, models or weights are included. See `docs/RESEARCH_LEDGER.md` and `docs/RIGHTS_AND_PROVENANCE.md`.
 
-## License and visibility
+## License
 
-The repository is public because its owner created it that way. **No distribution license has been selected.** Public visibility is not a license grant: absent a license, the default copyright rules apply. Do not assume permission to reuse, redistribute, modify or incorporate this package into another product. See `LICENSE_STATUS.md`.
+JulyArtist-GameDev-Forge is released under the **MIT License**. Copyright (c) 2026 JulyArtistFeng. You may use, copy, modify, merge, publish, distribute, sublicense, and sell copies of the original project materials, subject to the conditions in the [LICENSE](LICENSE) file.
+
+The MIT grant applies to the original materials in this repository. It does not relicense third-party projects or materials merely linked or referenced here; their respective licenses and terms continue to apply. Project names and third-party trademarks are not granted by this license.
