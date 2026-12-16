@@ -8,7 +8,7 @@ Applies to demos, preview builds or vertical slices presented to players, extern
 
 Gameplay scope may be deliberately small. Presentation quality may not be postponed when a build is offered as a player experience. Player-facing demos use production-intent visual and audio assets matching the approved direction and expected to remain reusable in the full game. No knowingly disposable art, generic temporary music or unfinished presentation with a promise to polish later.
 
-Follow `docs/ART_AUDIO_FIRST_PRODUCTION.md`. The required order is production brief → visual/audio bibles → golden samples → presentation-first playable slice → reusable pipeline lock → content scale.
+Follow `docs/ART_AUDIO_FIRST_PRODUCTION.md` and record the decision with `docs/ART_AUDIO_GATE_REVIEW_TEMPLATE.md`. The required order is production brief → visual/audio bibles → golden samples → presentation-first playable slice → reusable pipeline lock → content scale.
 
 ## Minimum acceptance
 

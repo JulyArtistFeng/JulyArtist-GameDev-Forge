@@ -61,7 +61,7 @@ The root `SKILL.md` is the router. Individual Skills are under `skills/` and can
 
 ## Art and audio before content scale
 
-Commercial-intent projects follow the [art-and-audio-first production pipeline](docs/ART_AUDIO_FIRST_PRODUCTION.md): establish visual/audio bibles, approve golden samples, build a small presentation-first playable slice, lock reusable production pipelines, and only then expand content. Internal greybox work may test mechanics but cannot pass this gate.
+Commercial-intent projects follow the [art-and-audio-first production pipeline](docs/ART_AUDIO_FIRST_PRODUCTION.md): establish visual/audio bibles, approve golden samples, build a small presentation-first playable slice, lock reusable production pipelines, and only then expand content. Record the decision with the [art/audio gate review template](docs/ART_AUDIO_GATE_REVIEW_TEMPLATE.md). Internal greybox work may test mechanics but cannot pass this gate.
 
 ## Player-facing demo quality
 

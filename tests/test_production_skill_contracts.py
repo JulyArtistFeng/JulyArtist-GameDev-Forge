@@ -29,6 +29,10 @@ class ProductionSkillContracts(unittest.TestCase):
         self.assertLess(t.index("gate 2"),t.index("gate 5"))
         self.assertLess(t.index("gate 4"),t.index("gate 5"))
 
+    def test_gate_review_template_requires_build_evidence_and_human_signoff(self):
+        t=self.doc("ART_AUDIO_GATE_REVIEW_TEMPLATE.md")
+        for x in ("source commit","build id","target hardware","visual scorecard","audio scorecard","human reviewer","content scale allowed","not assessed"): self.assertIn(x,t)
+
     def test_player_gate_distinguishes_internal_greybox_from_content_scale(self):
         t=self.doc("PLAYER_READY_DEMO_GATE.md")
         for x in ("content-scale gate","internal greybox","human reviewer","not assessed"): self.assertIn(x,t)

@@ -154,7 +154,7 @@ For a player-facing slice, every critical dimension must score at least 4 and ha
 
 ## Evidence and sign-off
 
-Bind all evidence to the exact design revision, source commit and playable build:
+Use the copyable [art/audio gate review template](ART_AUDIO_GATE_REVIEW_TEMPLATE.md). Bind all evidence to the exact design revision, source commit and playable build:
 - approved bibles and visual targets;
 - golden-sample source files and manifest hashes;
 - matched in-game screenshots/video at declared viewport and scale;
