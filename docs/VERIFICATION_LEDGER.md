@@ -14,3 +14,11 @@ python scripts/verify_task_evidence.py task.json evidence/ --commit "$COMMIT" --
 The JSON ledger binds the raw task digest, expected commit and build digest to per-criterion coverage and per-record errors. Exit 0 means all declared files matched and all criteria reference passing records. Exit 1 means blocked coverage, missing or changed bytes, or a nonpassing record. Exit 2 means invalid arguments, task or root. The command never changes task status.
 
 A matching checksum cannot authenticate the author, prove the build came from the commit, or prove a test ran. Inspect the logs and actual player journey separately. Use an isolated snapshot without concurrent writers. This reader does not sandbox hostile filesystems.
+
+## Recheck the Lumenfall run
+
+In GitHub Actions, a successful `npm run test:browser` runs a post-test check. It requires the desktop journey, desktop pause/resume and emulated mobile touch cases to pass on their intended projects in a single attempt. A required skip, retry or duplicate fails the job. Viewport exclusions do not count as passes.
+
+The check compares the three served files with Git, packages those bytes as a deterministic ZIP, and records the Playwright JSON report against each named criterion. Find the evidence directory in the existing **lumenfall-playwright-diagnostics** artifact. Use the commit and build digest printed by the browser job for the command above, with `evidence/task.json` as the task. Pull request jobs can test GitHub's temporary merge commit. Use the checkout SHA from that run.
+
+The ZIP is a snapshot of the served files taken after the test. No release is published. Local runs still produce the JSON report but skip the Actions-specific bundle. Mobile coverage is Chromium emulation only.

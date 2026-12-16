@@ -254,3 +254,7 @@ This remains repository-level validation. It does not claim any real game's art 
 - Browser smoke: **3 passed, 3 skipped** (viewport-filtered); skipped tests are not counted as passes.
 - New audit tests use temporary synthetic Git repositories. They cover clean/dirty trees, staged/unstaged/untracked changes, an active rebase marker, existing worktrees, non-Git folders and read-only behavior.
 - The audit does not inspect remote PRs/CI or run an engine.
+
+## M3.2 — Task evidence integrity
+
+[PR #5](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/5) passed [branch CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49881879145) and [merge CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49882328206) on `f4df00ce3a4f741b43597b1311dfa54128a31861`. Both completed all five jobs. Each Windows and Ubuntu Python 3.12/3.13 job ran 163 tests. Chromium reported three passes and three viewport exclusions. M3.2 ledger tests used synthetic data.

@@ -93,6 +93,9 @@
 - [Verify task evidence](VERIFICATION_LEDGER.md) against the expected commit and build digest. Check artifact and input bytes for every record and report coverage per acceptance criterion.
 - Require a separate runtime review before gameplay sign-off. Synthetic checks cover file integrity only.
 
+## M3.3 — Lumenfall browser evidence
+- Bind the three named Chromium routes to the tested checkout. Verify the exact browser files and retain a [replayable ledger](VERIFICATION_LEDGER.md) in CI diagnostics.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
