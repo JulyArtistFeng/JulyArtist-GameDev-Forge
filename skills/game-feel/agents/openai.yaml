@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Feel"
+  short_description: "Tune responsive and satisfying interactions"
+  default_prompt: "Use $game-feel to identify the weak moment in a working interaction, tune its feedback, and replay ordinary and edge-case inputs."

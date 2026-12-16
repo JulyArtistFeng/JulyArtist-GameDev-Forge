@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Asset Production"
+  short_description: "Create consistent, validated and traceable game art"
+  default_prompt: "Use $asset-production to produce a coherent family of assets from the approved visual direction, validate them at game scale, and record provenance and review status."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Independent Game Review"
+  short_description: "Blindly review requirements, changes and evidence"
+  default_prompt: "Use $independent-review from a fresh isolated context to reconstruct approved requirements, challenge the exact change, and report verified findings without editing."

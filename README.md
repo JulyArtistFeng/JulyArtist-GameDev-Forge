@@ -1,90 +1,69 @@
 # JulyArtist-GameDev-Forge
 
-**AI game-development execution skills — not another GDD generator.**
+**AI game-development execution and production skills — not another GDD generator.**
 
-JulyArtist-GameDev-Forge is a modular, engine-neutral skill system for turning an approved game design and a verified project baseline into bounded implementation tasks, working code, meaningful tests, reproducible builds, and honest delivery evidence.
+A modular, engine-neutral Skill system for turning approved design and a verified project baseline into implemented, playable and evidenced game milestones. GDD-Forge remains the design authority; GameDev-Forge owns implementation, production workflow and verification.
 
-## Visual targets before implementation
+## 0.4.0-alpha capabilities
+- Game Loop: playable milestones, ordinary-control playtests, bounded iteration and clean handoff.
+- Asset production, audio design, game feel, technical art and game UI/UX.
+- Architecture review, test engineering and independent review.
+- Player-ready demo gate: small gameplay scope is acceptable; disposable art and placeholder music are not acceptable in player-facing demos.
+- game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator.
+- 32 static positive/negative routing cases across 16 child Skills.
+- Seven original execution Skills, GDD handoff and engine-neutral policy retained.
 
-先通读设计，生成并检视真实的画面参考图。识别正式容量、角色位置、图标和文字尺度。开发后用相同视口与玩家操作复查，返工后再次运行。两套工具共用 [画面交接与复查格式](docs/VISUAL_TARGETS.md)。
-
-Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review and before game feature work. Carry the selected frames, layout tolerances and data limits into the first task. Recheck in the running build. See the [validation limits](docs/VISUAL_VALIDATION.md).
+Alpha only: no claim that a model has passed intended-host routing or that a complete commercial game has passed visual, audio, device or human playtesting.
 
 ## Product boundary
-
-- **GDD-Forge** owns game design: creative intent, mechanics, world, narrative, GDD, design QA, scope, and the approved design handoff.
-- **JulyArtist-GameDev-Forge** owns implementation execution: project inspection, engineering task planning, coding, automated and runtime verification, debugging, performance, build, and release preparation.
-- The interface is GDD-Forge's existing `gdd-handoff/1` contract. JulyArtist-GameDev-Forge consumes it; it does not silently rewrite it.
-- Design conflicts are reported to the design owner or user. They are not resolved by changing approved design during implementation.
-- The root Skill identifier remains `gamedev-forge` for stable routing. Contract identifiers such as `gamedev-dev-task/1` are also stable machine interfaces; they are not the product's display name.
-
-## Current package status
-
-- Product: `JulyArtist-GameDev-Forge`
-- Version: `0.3.0-alpha`
-- M0: independent product boundary established; repository created by the owner.
-- M1: initial competitor research and method-only distillation recorded.
-- M2: seven engine-neutral execution Skills, task contract, route-coverage checks, and a model-routing evaluation protocol are included. Intended-host model evaluation and real-project evidence remain open.
-- M3: a read-only Godot/Unity/Unreal project-marker probe and pinned Godot 4.7.2 fixture workflow are included. Fixture smoke passes on Ubuntu and Windows; full-project, macOS, visual/audio and device validation remain unverified. Unity and Unreal adapters remain future work.
-- M4: multi-agent orchestration remains deliberately deferred until the Skills and adapters prove useful in real execution.
-
-This is an alpha package, not a claim that every workflow has been validated on a complete commercial game. Read `docs/ROADMAP.md`, `docs/DEFINITION_OF_DONE.md`, `docs/ENGINE_ADAPTER_CONTRACT.md`, and `docs/VALIDATION_REPORT.md`.
+- **GDD-Forge** owns creative direction, mechanics, world, narrative, progression, scope, design QA and approved handoff.
+- **JulyArtist-GameDev-Forge** owns project inspection, architecture review, implementation, art/audio production workflow, engine integration, automated/runtime verification, debugging, performance, builds and release preparation.
+- Shared contract: GDD-Forge `gdd-handoff/1`. Preserve IDs, hashes, dependencies, acceptance and recovery. Do not rewrite design canon during implementation.
 
 ## Included Skills
-
 | Skill | Responsibility |
 |---|---|
-| `project-audit` | Read-only project baseline, engine/version discovery, implementation inventory, and blockers. |
-| `task-planning` | Convert approved requirements into bounded, dependency-aware implementation tasks. |
-| `implementation` | Implement one scoped task while preserving the existing architecture and approved design. |
-| `gameplay-verification` | Test requirements through appropriate static, automated, runtime, visual, device, and human evidence. |
-| `debugging` | Reproduce, localize, repair root causes, and adversarially validate fixes. |
-| `performance` | Measure target-device performance and compare optimizations under repeatable conditions. |
-| `build-release` | Produce, identify, test, and prepare reproducible builds without publishing without authorization. |
+| project-audit | Read-only project baseline, engine/version discovery |
+| task-planning | Approved requirements to bounded tasks |
+| game-loop | Playable milestones, newcomer journeys, iteration |
+| asset-production | Coherent art, normalization, provenance, in-game review |
+| audio-design | Music, SFX, ambience, buses, adaptive transitions, listening |
+| game-feel | Timing, motion, camera and action feedback |
+| technical-art | Shaders, lighting, particles and rendering budgets |
+| game-ui-ux | HUD, menus, navigation, focus, responsive UI and accessibility |
+| architecture-review | Read-only architecture, state ownership, blast radius |
+| test-engineering | Behavior tests, invariants, regression and runner validation |
+| independent-review | Fresh-context reconstruction and adversarial review |
+| implementation | Bounded coding against approved design |
+| gameplay-verification | Runtime journey and layered evidence |
+| debugging | Reproduction, root-cause repair and adversarial regression |
+| performance | Measured target-workload optimization |
+| build-release | Reproducible builds and release preparation |
 
-## Optional engine adapters
+## Player-facing demo quality
+Read [Player-ready demo gate](docs/PLAYER_READY_DEMO_GATE.md). A demo shown to players must have coherent production-intent art and audio reusable in the full game, plus a complete small journey and honest evidence. Internal greybox is allowed only when labelled INTERNAL / GREYBOX.
 
-The core Skills do not assume an engine. Adapter instructions are loaded only after the project has been identified from repository evidence and its engine/version are confirmed.
+See [media manifests](docs/MEDIA_MANIFESTS.md). Candidate examples are deliberately unapproved. The validator checks structure, hashes and declared review gates; it cannot judge artistic merit, sound quality or legal rights.
 
-- `adapters/godot/` — first adapter, prioritized because a Godot project is part of the current development workflow. It provides version-aware import, headless smoke, test-runner integration, export and evidence guidance.
-- Unity and Unreal are not bundled as partially tested placeholders. They will be added when a real project or validated fixture justifies them.
+## Engine adapters
+Core is engine-, language-, platform-, model- and vendor-neutral. Adapters load only after project markers and exact tool version are confirmed. Godot is the first fixture-verified adapter. Unity and Unreal remain deferred pending real project demand and version-matched validation.
 
-An adapter's presence does not mean its engine is mandatory. A documented command is not evidence that it ran successfully. The adapter audit explicitly records runtime verification status.
-
-## Quick start
-
-1. Open the target game repository and read its own instructions first.
-2. Use `project-audit` to identify the real baseline. Do not infer an engine from the user's preferred engine or from another project.
-3. Supply the approved GDD-Forge `gdd-handoff/1` package, or another explicitly approved specification.
-4. Use `task-planning` to create the next small execution unit.
-5. If an engine-specific workflow is required, load only the matching adapter after confirming the engine and exact version.
-6. Implement and verify one unit at a time. Record actual evidence and unresolved gaps.
-
-The root `SKILL.md` is the router. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill also includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
-
-## Local validation
-
-Run the standard-library checks from the repository root:
-
+## Validation
 ```sh
-python -m unittest discover -s tests -p "test_*.py"
+python -m compileall -q scripts tests
+python -m unittest discover -s tests -p "test_*.py" -v
 python scripts/audit_skills.py
 python scripts/audit_scenarios.py
 python scripts/audit_adapters.py
-python scripts/probe_project.py <project-root>
+python scripts/validate_media_manifest.py examples/game-art-manifest.json
+python scripts/validate_media_manifest.py examples/game-audio-manifest.json
+python scripts/probe_project.py .
 python scripts/validate_dev_task.py examples/dev-task.json
 ```
-
-GitHub Actions runs the same checks on Linux and Windows with Python 3.12 and 3.13. These checks validate repository structure, contracts and declared coverage; they do not replace model-based routing evaluation or engine runtime tests.
-
-## Technology policy
-
-The read-only project probe identifies known project markers and conservatively distinguishes exact pins from compatibility hints or association IDs. The core is engine-, language-, platform-, model-, and vendor-neutral. Engine-specific guidance belongs in optional adapters under `adapters/`, with exact version detection and version-matched official references. Never auto-upgrade an engine or silently change a project's engine, language, platform, renderer, build system or dependencies.
+GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13. Static coverage is not a model-routing benchmark. Fixture runtime is not full-game validation. See validation report, roadmap and definition of done.
 
 ## Research and rights
+See [research ledger](docs/RESEARCH_LEDGER.md) and [rights policy](docs/RIGHTS_AND_PROVENANCE.md). Methods are adapted in original wording and structure; no upstream Skills, prompts, agents, art or audio are copied. Stars are discovery snapshots, not proof of quality.
 
-The research ledger records inspected repositories, commits, observed licenses, selected methods and rejection rationale. No third-party source code, Skill text, agent persona, prompt collection, art, audio, fonts, models or weights are included. See `docs/RESEARCH_LEDGER.md` and `docs/RIGHTS_AND_PROVENANCE.md`.
-
-## License and visibility
-
-The repository is public because its owner created it that way. **No distribution license has been selected.** Public visibility is not a license grant: absent a license, the default copyright rules apply. Do not assume permission to reuse, redistribute, modify or incorporate this package into another product. See `LICENSE_STATUS.md`.
+## License
+No distribution license has been selected. Public visibility does not grant reuse rights. See LICENSE_STATUS.md.

@@ -1,64 +1,56 @@
 ---
 name: gamedev-forge
-description: "Execute approved game designs in an existing or new game project: inspect the project, create and verify reference screens before visual implementation, plan bounded implementation tasks, code, test, debug, profile, build and prepare delivery. Use when the user asks to implement, fix, verify, optimize or package a game. Do not use as a replacement for GDD-Forge or to invent or silently change approved game design."
+description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for GDD-Forge or permission to change approved design."
 ---
 
-# JulyArtist-GameDev-Forge 0.3.0-alpha
+# JulyArtist-GameDev-Forge 0.4.0-alpha
 
-JulyArtist-GameDev-Forge turns approved design and a real project baseline into verified implementation work. It is an execution skill system, not a game engine, a code generator that ignores project context, or a second GDD authoring system.
+Turn approved design and a verified project baseline into a playable, polished and evidenced game. This is an execution/production system, not a GDD generator.
 
-## Authority and boundary
-
-1. Read repository instructions, current branch/status, project metadata, build entrypoints, tests, save format, asset pipeline, and relevant approved design before editing.
-2. Treat the user's explicit constraints and approved design handoff as design authority. Existing code is evidence of what is implemented, not permission to redefine the design.
-3. Accept the GDD-Forge `gdd-handoff/1` contract where present. Preserve its unit IDs, file paths, hashes, dependencies, acceptance, recovery, and target roots. Do not rewrite the source handoff.
-4. If implementation reveals a design ambiguity or a better-but-different player experience, record a deviation and return the decision to the user/GDD-Forge. Do not silently change canon, scope, platform, engine, or balance intent.
-5. Never assume an engine, language, platform, device, model, agent runtime, or tool. Detect the actual project and version from repository evidence. Keep the core technology-neutral.
-
-## Engine adapter policy
-
-1. Detect the engine from the actual project markers and corroborate it with project configuration and installed tool output.
-2. Detect the exact editor/toolchain version. If the version is missing, conflicting or unsupported by the adapter, stop before version-sensitive edits and report the uncertainty.
-3. Load only the matching adapter under `adapters/`. Adapters are optional references; they do not make an engine mandatory and must not override project-local instructions.
-4. Treat adapter commands as candidate procedures, not proof. Confirm flags against the installed binary and version-matched official documentation before execution.
-5. Record engine version, executable identity, command, exit code, logs and output hashes. If the engine is unavailable, mark engine validation BLOCKED/NOT ASSESSED; do not simulate a pass.
+## Authority
+1. Read project instructions, branch/status, build entrypoints, tests, saves, asset pipeline and approved design.
+2. Treat user decisions and GDD-Forge `gdd-handoff/1` as design authority. Preserve IDs, hashes, dependencies, acceptance and recovery.
+3. Code is evidence of implementation, not permission to redefine design. Return ambiguity and player-facing deviations to GDD-Forge/user.
+4. Keep core engine/model/platform/vendor neutral. Detect actual project and exact tool version; load only the matching adapter.
 
 ## Route by task
+- Unknown project/takeover: `skills/project-audit/SKILL.md`.
+- Convert approved requirements to tasks: `skills/task-planning/SKILL.md`.
+- Full playable milestone or iterative polish: `skills/game-loop/SKILL.md`.
+- Create/normalize game art: `skills/asset-production/SKILL.md`.
+- Music, SFX, ambience, routing or mix: `skills/audio-design/SKILL.md`.
+- Weak interaction feedback: `skills/game-feel/SKILL.md`.
+- Shaders, lighting, particles or rendering effects: `skills/technical-art/SKILL.md`.
+- HUD, menus, navigation, touch/controller UI: `skills/game-ui-ux/SKILL.md`.
+- Architecture or structural-risk review: `skills/architecture-review/SKILL.md`.
+- Tests, invariants or regression coverage: `skills/test-engineering/SKILL.md`.
+- Fresh-context/independent review: `skills/independent-review/SKILL.md`.
+- Bounded code change: `skills/implementation/SKILL.md`.
+- Verify player behavior/milestone: `skills/gameplay-verification/SKILL.md`.
+- Reproduce/fix defect: `skills/debugging/SKILL.md`.
+- Frame time, memory, load or thermal budget: `skills/performance/SKILL.md`.
+- Export, package or release candidate: `skills/build-release/SKILL.md`.
 
-- New takeover, unknown repository, unclear baseline: read `skills/project-audit/SKILL.md`.
-- Convert approved requirements into executable work: read `skills/task-planning/SKILL.md`.
-- Implement a bounded task: read `skills/implementation/SKILL.md`.
-- Verify behavior or a milestone: read `skills/gameplay-verification/SKILL.md`.
-- Reproducible defect or failed regression: read `skills/debugging/SKILL.md`.
-- Frame time, memory, load time, thermal or performance budget: read `skills/performance/SKILL.md`.
-- Export, package, installer, build pipeline or release candidate: read `skills/build-release/SKILL.md`.
+Load only relevant specialists, adapters and references. GDD-Forge retains design authority.
 
-Load only the relevant Skill, the matching engine adapter when needed, and directly needed references. Do not read the whole library for a small task.
+## Player-facing demo rule
+For demos shown to players, gameplay scope may be minimal but presentation cannot be postponed. Follow `docs/PLAYER_READY_DEMO_GATE.md`: coherent production-intent art and audio, reusable source assets, a complete small player journey, readable controls and real evidence. Internal greybox is allowed only when explicitly labelled INTERNAL / GREYBOX. Track media in `game-art-manifest/1` and `game-audio-manifest/1`; candidate examples are not approved assets.
 
 ## Default execution loop
+1. Baseline exact repository/commit, engine/version, platform, dirty state and design units.
+2. Visual/audio target: read whole design and amendments; follow `docs/VISUAL_TARGETS.md`; review full-screen targets and media direction before implementation.
+3. Scope one observable outcome, files/systems, exclusions, dependencies, risk and rollback.
+4. Plan the smallest independently verifiable task.
+5. Implement: reproduce first where practical, change root cause, preserve saves and approved design.
+6. Verify automated checks plus actual player journey; inspect visual/audio evidence and target device when required.
+7. Iterate: record hypothesis, change, build, route, observation and keep/revert decision. Stop when acceptance passes and further changes have low value.
+8. Report exact diff/build, commands run, evidence, PASS/FAIL/BLOCKED/NOT ASSESSED, deviations and next step.
 
-**Before coding features or a visual overhaul**, inspect the whole design and amendments, then follow [visual targets](docs/VISUAL_TARGETS.md). Reuse selected views if current. Generate and inspect missing full-screen images yourself for the actual route, including exploration, operation screens, the main encounter and outcome as applicable. Account for end-state occupancy, expansion, projected actor positions and sizes, icon ink, type and hit bounds. Check the target against the design and the user's priorities, correct mismatches and carry it into task acceptance. Do not require routine user approval. Respect text-only and technical-only requests. Compare the same states in the actual build and repair drift before delivery.
-
-1. **Baseline:** identify the exact repository, commit, engine/version, target platform, working-tree changes, and relevant design units. Preserve uncommitted user work.
-2. **Scope:** define one observable player-facing or engineering outcome, in-scope files/systems, exclusions, dependencies, risk, and rollback point.
-3. **Plan:** write the smallest task whose completion can be independently verified. Reuse the project's issue/task format rather than creating duplicate planning systems.
-4. **Implement:** inspect the existing implementation, change the root cause, preserve local conventions, and avoid unrelated refactors.
-5. **Verify:** run the tests and runtime journey that distinguish correct behavior from plausible wrong implementations. Add regression coverage for repaired defects.
-6. **Report:** identify the exact diff/build, commands actually run, evidence, PASS/FAIL/BLOCKED/NOT ASSESSED status, design deviations, and remaining work.
-
-## Evidence rules
-
-- A file existing, a menu appearing, a test being present, or a command being listed is not proof that the behavior works.
-- Do not mark a check PASS unless it actually ran against the identified revision/build and its result was inspected.
-- Distinguish static checks, unit tests, integration tests, headless smoke, actual runtime play, visual/audio review, target-device tests, and human playtests.
-- Missing tools or hardware produce an explicit NOT ASSESSED/BLOCKED result, not a guessed pass.
-- A fix must pass the original reproduction and relevant neighboring healthy cases. High-risk fixes also receive adversarial validation.
-- A build is not a release. Publishing, store submission, account changes, destructive migrations, or external deployment require explicit authorization.
-
-## Completion
-
-A task is complete only when its acceptance criteria are met, relevant evidence is attached to the exact revision, no unresolved blocking deviation is hidden, and the report distinguishes what was implemented from what was verified. A milestone is not complete merely because its documents or task list are complete.
+## Evidence
+A file, screenshot, menu, test declaration or listed command is not proof by itself. Distinguish static, unit, integration, headless, runtime, visual/audio, device and human evidence. Never claim playtest, listening, performance or device validation that did not occur. A headless run cannot prove rendering or sound. A build is not a release.
 
 ## Agent policy
+Skills-first. Do not create a large fixed agent roster. Independent review requires a fresh isolated context. Add orchestration only after Skill-level workflows are proven and measured.
 
-This release is Skills-first. Do not spawn a permanent multi-agent studio, create a large fixed agent roster, or assume the host supports subagents. Agent orchestration is a later milestone and must be justified by successful Skill-level workflows and measured integration benefit.
+## Completion
+A task is complete only when acceptance is met, evidence belongs to the exact revision/build, no blocking deviation is hidden and untested dimensions remain visible. External publishing, destructive migrations and deployments require explicit authorization.

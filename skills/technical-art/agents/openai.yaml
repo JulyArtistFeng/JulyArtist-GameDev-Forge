@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Art"
+  short_description: "Implement shaders, lighting and effects within device budgets"
+  default_prompt: "Use $technical-art to translate an approved visual target into an effect, compare matched captures, and measure target-device cost."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Loop"
+  short_description: "Build, playtest and improve a playable game milestone"
+  default_prompt: "Use $game-loop to build an approved game milestone, play the real player journey, iterate against observed issues, and report the exact build and evidence."

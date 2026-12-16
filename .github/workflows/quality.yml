@@ -38,13 +38,17 @@ jobs:
         run: python scripts/probe_project.py .
       - name: Validate example development task
         run: python scripts/validate_dev_task.py examples/dev-task.json
+      - name: Validate art and audio manifests
+        run: |
+          python scripts/validate_media_manifest.py examples/game-art-manifest.json
+          python scripts/validate_media_manifest.py examples/game-audio-manifest.json
       - name: Parse JSON artifacts
         run: python -c "import json,pathlib; files=list(pathlib.Path('.').rglob('*.json')); [json.loads(p.read_text(encoding='utf-8')) for p in files if '.git' not in p.parts and '__pycache__' not in p.parts]; print(f'Validated {len(files)} JSON files')"
 
   publish_release:
-    name: Publish v0.3.0-alpha after quality gates
+    name: Publish v0.4.0-alpha after quality gates
     needs: python-quality
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.3.0-alpha]')
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.4.0-alpha]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -53,7 +57,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const tag = 'v0.3.0-alpha';
+            const tag = 'v0.4.0-alpha';
             const repo = context.repo;
             async function publishOnce() {
               const head = await github.rest.git.getRef({...repo, ref: 'heads/main'});
@@ -74,7 +78,7 @@ jobs:
               } catch (error) {
                 if (error.status !== 404) throw error;
                 const body = [
-                  '## JulyArtist-GameDev-Forge v0.3.0-alpha',
+                  '## JulyArtist-GameDev-Forge v0.4.0-alpha',
                   '',
                   '- Consume or complete the target views before feature coding.',
                   '- Measure actor, icon and glyph proportions alongside actual data limits.',
@@ -90,7 +94,7 @@ jobs:
                 ].join('\n');
                 release = (await github.rest.repos.createRelease({
                   ...repo, tag_name: tag, target_commitish: context.sha,
-                  name: 'JulyArtist-GameDev-Forge v0.3.0-alpha', body, draft: false,
+                  name: 'JulyArtist-GameDev-Forge v0.4.0-alpha', body, draft: false,
                   prerelease: true, make_latest: 'false'
                 })).data;
               }
@@ -111,4 +115,4 @@ jobs:
               }
             }
             core.info(`Published release: ${release.html_url}`);
-            await core.summary.addLink('JulyArtist-GameDev-Forge v0.3.0-alpha', release.html_url).write();
+            await core.summary.addLink('JulyArtist-GameDev-Forge v0.4.0-alpha', release.html_url).write();
