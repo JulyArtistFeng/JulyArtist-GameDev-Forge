@@ -53,7 +53,7 @@
 
 Only include states that exist in the approved design. Intentional silence is a valid authored choice.
 
-## 5. Adaptive music and transitions
+## 5. Adaptive transitions and music
 
 | From state | To state | Transition method | Timing / bar rule | Priority / interruption | Recovery behavior |
 |---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Only include states that exist in the approved design. Intentional silence is a 
 - Spatialization / distance / occlusion rules:
 - Dialogue/voice priority and ducking:
 
-## 7. Bus and runtime architecture
+## 7. Bus hierarchy and runtime architecture
 
 | Bus | Sources | Volume control | Ducking / sidechain | Pause/focus behavior |
 |---|---|---|---|---|
