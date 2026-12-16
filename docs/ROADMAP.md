@@ -14,7 +14,17 @@
 - Added intended-host routing evaluation protocol, CSV result template and human-adjudicated scoring tool. No model benchmark has been run yet.
 - game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and validator added.
 - Player-facing demos require reusable production-intent art/audio; internal greybox remains separate.
+- Art/audio-first production gates now define visual/audio bibles, golden samples, presentation-first slice, pipeline lock and the content-scale stop/go decision.
 - Exit gate: green repository checks, repeated intended-host routing in fresh sessions against declared thresholds, independent review and at least one authorized real-project journey with visual/audio evidence.
+
+## M2.1 — Art/audio-first production quality
+**Workflow specified; real-project quality validation pending.**
+- Visual and audio production bibles are required before asset/cue batch production.
+- Golden samples must be approved in the actual game before content families scale.
+- A small presentation-first playable slice must pass matched visual review and real listening review.
+- Reusable asset/import and music/SFX/mix pipelines, budgets and manifests must be locked before content expansion.
+- Final commercial-intent sign-off requires human review; AI-only self-review remains NOT ASSESSED.
+- Exit gate: one authorized real-project slice passes the visual/audio scorecards on named target hardware with exact build and asset evidence.
 
 ## M3 — Engine adapters and automation
 **Godot 4.7.2 fixture smoke verified on Ubuntu/Windows; full-project gate pending.** Core remains engine-neutral. The fixture checks exact binary identity, import, startup, SceneTree harness and negative preflight. Full private game, macOS, physical input, visual/audio, export, device and performance remain NOT ASSESSED until tested. Unity/Unreal deferred until justified.

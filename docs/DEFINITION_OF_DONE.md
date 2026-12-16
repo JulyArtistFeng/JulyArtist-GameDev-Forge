@@ -30,6 +30,10 @@ A task report must bind to the exact project revision and distinguish planned, i
 | Device/build test | Install, launch, lifecycle and performance on named hardware/build | Other devices or store acceptance |
 | Human playtest | Observed player comprehension, behavior and subjective response | Exhaustive correctness |
 
+## Presentation and content readiness
+
+For a commercial-intent game with visual/audio presentation, content expansion and player-facing demo readiness require the gates in `docs/ART_AUDIO_FIRST_PRODUCTION.md` and `docs/PLAYER_READY_DEMO_GATE.md`: approved production bibles, accepted golden samples, a playable slice reviewed in-game and by actual listening, reusable pipelines, rights clearance and human sign-off. A generated asset, manifest PASS or CI PASS alone is insufficient.
+
 ## Release readiness
 
 - All required tasks and design handoff units have an explicit status.
@@ -37,6 +41,7 @@ A task report must bind to the exact project revision and distinguish planned, i
 - Tests and builds refer to the same identified revision where claimed.
 - Save migration, rollback, packaging and platform requirements are tested when in scope.
 - Performance is measured against the agreed target device and budgets.
+- Visual and audio production quality has been reviewed on the declared target build; unresolved or unassessed dimensions remain explicit.
 - External publishing remains blocked without authorization.
 - Any unverified requirement remains visible as a gap.
 

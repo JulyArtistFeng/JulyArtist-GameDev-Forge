@@ -59,9 +59,13 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 
 The root `SKILL.md` is the router. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
 
+## Art and audio before content scale
+
+Commercial-intent projects follow the [art-and-audio-first production pipeline](docs/ART_AUDIO_FIRST_PRODUCTION.md): establish visual/audio bibles, approve golden samples, build a small presentation-first playable slice, lock reusable production pipelines, and only then expand content. Internal greybox work may test mechanics but cannot pass this gate.
+
 ## Player-facing demo quality
 
-Read [Player-ready demo gate](docs/PLAYER_READY_DEMO_GATE.md). A demo shown to players must have coherent production-intent art and audio reusable in the full game, plus a complete small journey and honest evidence. Internal greybox is allowed only when labelled INTERNAL / GREYBOX.
+Read [Art-and-audio-first production pipeline](docs/ART_AUDIO_FIRST_PRODUCTION.md) and [Player-ready demo gate](docs/PLAYER_READY_DEMO_GATE.md). A demo shown to players must have coherent production-intent art and audio reusable in the full game, plus a complete small journey and honest evidence. Internal greybox is allowed only when labelled INTERNAL / GREYBOX.
 
 See [media manifests](docs/MEDIA_MANIFESTS.md). Candidate examples are deliberately unapproved. The validator checks structure, hashes and declared review gates; it cannot judge artistic merit, sound quality or legal rights. Procedural source files may identify separate generated assets with distinct `asset_key` values.
 

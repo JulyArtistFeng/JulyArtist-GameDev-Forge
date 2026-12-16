@@ -1,4 +1,4 @@
 interface:
   display_name: "Game Audio Design"
-  short_description: "Build and validate music, SFX and adaptive audio"
-  default_prompt: "Use $audio-design to design audio states and mix, implement routing and transitions, and verify actual playback and listening evidence."
+  short_description: "Create a sonic identity, musical motifs and a validated game-audio pipeline"
+  default_prompt: "Use $audio-design to create the audio bible and cue/state map, establish a signature motif and representative golden cues, implement adaptive routing, and validate the actual mix through listening."

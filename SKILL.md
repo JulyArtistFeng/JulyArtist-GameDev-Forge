@@ -33,6 +33,9 @@ Turn approved design and a verified project baseline into a playable, polished a
 
 Load only relevant specialists, adapters and references. JulyArtist-GDD-Forge retains design authority.
 
+## Art/audio-first production order
+For a new commercial-intent project, a major visual/audio refresh or a new player-facing vertical slice, follow `docs/ART_AUDIO_FIRST_PRODUCTION.md` before scaling content. Establish the visual and audio production bibles, approve representative golden samples, integrate them into a small playable journey, validate the actual build and lock reusable pipelines. Do not expand asset families, levels, quests or soundtrack volume before Gates 0–4 pass. Internal greybox work may test a mechanic but does not pass the gate. If a game intentionally has no visual or audio layer, record the design reason and use an explicitly approved alternative.
+
 ## Player-facing demo rule
 For demos shown to players, gameplay scope may be minimal but presentation cannot be postponed. Follow `docs/PLAYER_READY_DEMO_GATE.md`: coherent production-intent art and audio, reusable source assets, a complete small player journey, readable controls and real evidence. Internal greybox is allowed only when explicitly labelled INTERNAL / GREYBOX. Track media in `game-art-manifest/1` and `game-audio-manifest/1`; candidate examples are not approved assets.
 
