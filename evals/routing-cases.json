@@ -252,6 +252,20 @@
       "polarity": "negative",
       "prompt": "Invent the game's entire world, story, combat mechanics and progression from scratch and declare them approved canon.",
       "rationale": "Game design and creative canon remain with JulyArtist-GDD-Forge/user."
+    },
+    {
+      "id": "host-routing-discover-current-tools",
+      "skill": "host-capability-routing",
+      "polarity": "positive",
+      "prompt": "Before producing the next game's art and audio, inspect this host's actual tools and installed specialist Skills, read mandatory prerequisites, compare available options on output quality, cost, privacy and engine compatibility, and recommend only a verifiable authorized toolchain.",
+      "rationale": "The task explicitly asks for current-host capability discovery and evidence-based provider/toolchain selection."
+    },
+    {
+      "id": "host-routing-known-bounded-tool",
+      "skill": "host-capability-routing",
+      "polarity": "negative",
+      "prompt": "The exact connected editor action and engine version are already selected and authorized. Implement this small approved inventory UI fix with the existing tool; do not discover providers or compare alternative toolchains.",
+      "rationale": "A known bounded implementation task with an already selected tool should route directly to implementation, not host capability discovery."
     }
   ]
 }
