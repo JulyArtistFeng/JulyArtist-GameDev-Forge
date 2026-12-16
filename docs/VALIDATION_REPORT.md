@@ -243,17 +243,6 @@ This remains repository-level validation. It does not claim any real game's art 
 - Real-project adapters, human creative approval, external player sessions, target-device validation and intended-host model benchmark remain open gates.
 
 
-## M3.1 — Project baseline and worktree safety (implementation branch; CI pending)
-
-- Branch: `m3/project-baseline-worktree-safety`.
-- Adds a read-only baseline auditor and `gamedev-project-baseline/1` schema.
-- Captures exact local Git HEAD, branch/upstream, staged/unstaged/untracked/conflicted paths, active Git operations, worktree inventory, project markers, instructions, CI workflows, test entrypoints and manifests.
-- Dirty trees, conflicts, in-progress operations, unavailable Git or failed worktree inventory block isolated task-worktree creation. The tool never edits in place and never mutates Git state.
-- Adds regression tests for clean/dirty state, active rebase, existing worktrees, read-only behavior and non-Git directories.
-- Remote PR/CI inspection remains a separate connector-backed check. No private project code or paths are copied into this public repository.
-- Exact commit CI and PR review are pending; no validation pass is claimed yet.
-
-
 ## M3.1 — read-only project baseline and worktree safety
 
 - PR: [#4](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/4), merged into main.
@@ -264,4 +253,4 @@ This remains repository-level validation. It does not claim any real game's art 
 - Python suite: **151 tests PASS per each of four OS/Python matrix jobs**.
 - Browser smoke: **3 passed, 3 skipped** (viewport-filtered); skipped tests are not counted as passes.
 - New audit tests use temporary synthetic Git repositories. They cover clean/dirty trees, staged/unstaged/untracked changes, an active rebase marker, existing worktrees, non-Git folders and read-only behavior.
-- The audit does not inspect remote PRs/CI or run an engine. No claim is made that the private Lingyou checkout was locally audited by the new script. The open Lingyou PR #1 remains separate and unmerged.
+- The audit does not inspect remote PRs/CI or run an engine.

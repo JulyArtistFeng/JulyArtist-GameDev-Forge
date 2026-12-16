@@ -1,0 +1,16 @@
+# Verification evidence ledger
+
+Use this check for a single build and a single task. Start with a trusted, frozen evidence directory. Select the tested commit and build SHA-256 independently from the build system. The task baseline may predate the tested revision.
+
+1. Save the build file in the evidence directory. Save UTF-8 `revision.json` at its root with exactly two fields, `commit` (full lowercase Git SHA) and `build_sha256` (lowercase SHA-256 of the build file).
+2. Record a separate nonempty artifact for each observation in the existing dev task. Set its path and SHA-256. Include the build file, revision.json and any other dependencies as path and SHA-256 pairs in each record's `inputs`. Hash the actual bytes, including line endings. Keep all paths relative to the directory. Avoid links.
+3. Reference the evidence IDs from the corresponding acceptance criteria. Any nonpassing record in this submission blocks the check, including unreferenced failures.
+4. Run the following command from the repository with the expected values supplied by your build system.
+
+```sh
+python scripts/verify_task_evidence.py task.json evidence/ --commit "$COMMIT" --build-sha256 "$BUILD_SHA256"
+```
+
+The JSON ledger binds the raw task digest, expected commit and build digest to per-criterion coverage and per-record errors. Exit 0 means all declared files matched and all criteria reference passing records. Exit 1 means blocked coverage, missing or changed bytes, or a nonpassing record. Exit 2 means invalid arguments, task or root. The command never changes task status.
+
+A matching checksum cannot authenticate the author, prove the build came from the commit, or prove a test ran. Inspect the logs and actual player journey separately. Use an isolated snapshot without concurrent writers. This reader does not sandbox hostile filesystems.

@@ -89,6 +89,10 @@
 - PR #4 merged. Feature-head CI [49874022474](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874022474) and main merge CI [49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963) both passed 5/5 jobs. The Python suite ran 151 tests per OS/Python matrix job; browser smoke ran 3 passed and 3 skipped.
 - Scope is local Git/filesystem discovery plus synthetic test repositories. The tool does not inspect remote PRs, run an engine, authenticate assets or authorize in-place edits. A real-project local invocation remains a separate evidence gate.
 
+## M3.2 — Verification evidence ledger
+- [Verify task evidence](VERIFICATION_LEDGER.md) against the expected commit and build digest. Check artifact and input bytes for every record and report coverage per acceptance criterion.
+- Require a separate runtime review before gameplay sign-off. Synthetic checks cover file integrity only.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
@@ -96,12 +100,3 @@
 Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and original repository license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
 
 CI is verification-only and must never publish a tag, release, package or demo deployment as a side effect of a push or test pass. Release preparation follows [Release Process](RELEASE_PROCESS.md): exact-commit checks, explicit maintainer initiation, rights/license review, artifact verification and rollback notes. No release is implied by green CI.
-
-
-## M3.1 — Project baseline and worktree safety
-**Implementation branch created; repository CI pending.**
-- Add a read-only `gamedev-project-baseline/1` report covering exact local HEAD/branch/upstream, staged/unstaged/untracked/conflicted paths, in-progress Git operations, registered worktrees, project markers, instructions, test entrypoints and manifests.
-- Make mutation policy fail closed: dirty trees, conflicts, active merge/rebase/cherry-pick/revert/bisect operations or unavailable Git block worktree creation. The report never authorizes in-place editing.
-- Require a separate task worktree from the exact recorded HEAD for implementation. Remote PRs and CI remain a separate remote audit; local files cannot infer them.
-- Add regression tests for clean/dirty repos, active operations, existing worktrees, read-only behavior and non-Git folders.
-- Exit gate: green cross-platform CI, exact commit evidence, then a fresh read-only baseline audit of an authorized real project. The current private Lingyou PR #1 remains open and must not be merged or rewritten by this protocol.
