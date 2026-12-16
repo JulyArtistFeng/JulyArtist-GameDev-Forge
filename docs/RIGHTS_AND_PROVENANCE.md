@@ -1,5 +1,11 @@
 # Rights, provenance and source handling
 
+## License scope
+
+The original materials in this repository are released under the MIT License. See the root `LICENSE` file for the complete terms and copyright notice.
+
+The MIT grant applies to original JulyArtist-GameDev-Forge materials in this repository. It does not relicense third-party repositories, documents, code, assets or other materials merely linked, named or referenced here. Their own licenses and terms continue to apply. Third-party names and trademarks are not granted by this license.
+
 ## Default rule: methods only
 
 Researching an open-source project does not authorize copying its code, complete Skill text, agent persona files, prompt libraries, templates, examples, images, audio, fonts, models, weights or branding. JulyArtist-GameDev-Forge expresses selected engineering ideas in original instructions, examples and tests.
