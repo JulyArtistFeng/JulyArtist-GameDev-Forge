@@ -33,6 +33,7 @@
 - Added persistent `gamedev-project-state/1`, dry-run-first bootstrap and gate-dependency validation.
 - Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.
 - Added a conditional small-team protocol; real parallel execution requires isolated contexts and worktrees. Single-agent remains the default.
+- Added three end-to-end benchmark cases and a controlled comparison protocol for new-project slices, existing-project takeover and presentation-first upgrades. No host/model benchmark has yet been run.
 - Added 36 static routing cases across 17 child Skills. Intended-host routing has not yet been run.
 - Exit gate: validate bootstrap on clean and existing projects, run the 36-case suite in fresh intended-host sessions, and demonstrate one real-project milestone with exact runtime, visual/audio and human-review evidence.
 

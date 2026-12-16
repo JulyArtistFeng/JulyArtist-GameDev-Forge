@@ -65,6 +65,10 @@ Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review
 
 The root `SKILL.md` is the router; `production-orchestrator` is the always-on production coordinator for full-game and multi-discipline requests. Individual Skills are under `skills/` and can be installed separately in an Agent Skills-compatible host. Each Skill includes optional `agents/openai.yaml` UI metadata for Codex; the instructions remain portable and do not require Codex-specific commands.
 
+## End-to-end production evaluation
+
+The [production benchmark protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md) defines comparable runs for idea-to-slice, existing-project takeover and greybox-to-presentation upgrades. It records build health, design fidelity, runtime journey, visual/audio quality, first impression, performance, time, cost and evidence. No comparative superiority claim is made until real benchmark runs are adjudicated.
+
 ## Super-agent operating model
 
 The default is one accountable orchestrator that maintains `.gamedev-forge/project.json`, discovers real host/tool capabilities, routes only relevant Skills and verifies each milestone. Multi-agent mode is enabled only when the host provides separate contexts and safe worktree/file isolation; otherwise the same roles run sequentially. See [Agent Operating Model](docs/AGENT_OPERATING_MODEL.md).
