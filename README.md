@@ -10,11 +10,11 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Candidate version: `0.5.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
-- Status: alpha; PR #1 (art/audio-first production) is merged into main. PR #2 (production orchestrator) is open for review; release remains a separate, explicitly authorized step.
+- Status: alpha; PR #1 (art/audio-first production) and PR #2 (production orchestrator + M2.4–M2.6 quality system) are merged into main. Release remains a separate, explicitly authorized step.
 
 ## What 0.5.0-alpha adds
 
-- Latest verified pre-M2.5 head (`45ebf5d`): [CI 49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. Python suite: 121 tests per matrix job. The subsequent creative-review and benchmark additions require their own exact-head CI run.
+- Latest verified executable PR head before merge (`e0d7825`): [CI 49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. Python suite: 141 tests per matrix job; browser smoke: 3 passed, 3 skipped (viewport-filtered). The merge commit itself is tracked separately and must receive its own CI run.
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.
@@ -27,7 +27,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
 - Creative Quality Review for identity, originality, coherence, emotional impact, player agency, memorability and restraint, with an evidence-bound review record and a strict novelty-versus-scope decision.
 - Content Integrity for normalized cross-pack entity/reference checks, declared dependency cycles, localization key parity and asset registry consistency.
-- 46 static positive/negative routing cases across 22 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
+- 46 static positive/negative routing cases across 22 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer. Static coverage is not a model-routing benchmark.
 - A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.

@@ -214,3 +214,12 @@ This remains repository-level validation. It does not claim any real game's art 
 - Static routing inventory: **46 cases covering 22 child Skills**; root plus children = 23 Skills.
 - This exact commit is the verified PR head at the time of this report. PR #2 remains open; merge status is tracked separately.
 - Repository CI does not certify real-project visual/audio quality, model-routing accuracy, external player sentiment or target-device performance.
+
+
+## PR #2 merged into main
+
+- PR: [#2 — complete-game production orchestrator and QA system](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/2).
+- Merge commit on main: `37cc7e83004429e38ebec311b7c824f06bb60e9d`.
+- The exact executable head `e0d782536d3dee994f6113813afd95321da848d0` passed Actions [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), 5/5 jobs, 141 Python tests per matrix job and browser smoke 3 passed/3 skipped.
+- The final PR-head commit before merge only updated this validation report; the merge commit has its own CI identity and must be checked independently. No claim is made that the merge commit CI passed until that run is observed.
+- Main now contains 22 child Skills (23 including the root), 46 static routing cases, the production orchestrator, visual review, exploratory playtesting, creative quality review and content integrity.

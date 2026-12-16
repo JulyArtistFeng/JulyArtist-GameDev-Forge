@@ -54,16 +54,16 @@
 - Exit gate: fresh-host routing evaluation, one authorized real-project visual review with exact-build captures, and one honestly labeled exploratory session with replayable findings. Human art approval and external participant evidence remain separate.
 
 ## M2.5 — Creative quality and originality review
-**Creative-review workflow and structured evidence contract added; real-project and human-quality gates remain open.**
+**Repository implementation and exact-head CI verified; real-project and human-quality gates remain open.**
 - Added `creative-quality-review` to assess identity, originality, coherence, emotional impact, player agency, memorability and restraint against approved intent.
 - Added a strict `creative-quality-review/1` record, example, validator and regression tests; limits recommendations to three and requires value/effort/risk, identity fit, simplification trade-off and validation method.
 - Added explicit novelty-tax guidance: new systems must justify player value against production, testing, localization, performance and maintenance cost.
 - Creative review cannot author or approve canon. Design changes return to JulyArtist-GDD-Forge/user; implementation-only polish must preserve approved behavior.
-- Added positive/negative routing cases. The exact current branch CI passes the preceding visual/playtest commit; this M2.5 commit still requires its own CI run.
+- Added positive/negative routing cases. The combined M2.4–M2.6 exact executable head passed the full 5-job CI matrix; see the exact-head evidence in `docs/VALIDATION_REPORT.md`.
 - Exit gate: fresh-host routing evaluation and a human-adjudicated review of one real project/build. AI rubric output is not a substitute for player feedback or commercial sign-off.
 
 ## M2.6 — Cross-pack content integrity
-**Normalized inventory contract, deterministic validator and Skill added; real-project adapter and data-pack gates remain open.**
+**Normalized inventory contract, deterministic validator and Skill added; exact-head CI verified; real-project adapter and data-pack gates remain open.**
 - Added `content-integrity` to audit stable IDs, source provenance, required/optional references, explicitly acyclic dependency relations, locale key parity and asset ownership/registry links.
 - Added `content-integrity-input/1` schema, synthetic example, deterministic validator and regression tests. Project-specific extractors remain responsible for mapping native game data to the normalized inventory.
 - Rules are project-owned: the validator does not assume every relationship is acyclic, every asset must be used, or every reference is mandatory.
