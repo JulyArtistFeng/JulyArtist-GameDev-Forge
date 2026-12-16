@@ -40,7 +40,7 @@
 - Which transformations must remain recognizable:
 - Motif use to avoid:
 
-## 4. Cue and state map
+## 4. Cue/state map
 
 | Game state / event | Music cue | Ambience | Critical SFX / voice | Entry / exit condition |
 |---|---|---|---|---|
