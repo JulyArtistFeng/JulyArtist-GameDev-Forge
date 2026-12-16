@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI and UX"
+  short_description: "Implement readable and accessible game interfaces"
+  default_prompt: "Use $game-ui-ux to implement approved screen states and navigation, validate data capacity, and test supported input modes."

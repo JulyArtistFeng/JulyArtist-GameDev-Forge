@@ -12,7 +12,7 @@ Establish what is actually present and runnable before planning changes. This is
 ## Required inputs
 
 - Target repository/path and requested scope.
-- Any approved GDD-Forge handoff or user-approved specification.
+- Any approved JulyArtist-GDD-Forge handoff or user-approved specification.
 - Available shell, engine, build and test tools.
 
 ## Procedure

@@ -29,7 +29,7 @@ Read the complete applicable design and amendments before planning visual work. 
 
 ## Escalation
 
-If acceptance depends on changing player intent, mechanics, narrative, progression, content scope or other design canon, record a design question and route it back to the user/GDD-Forge. Continue only independent implementation work.
+If acceptance depends on changing player intent, mechanics, narrative, progression, content scope or other design canon, record a design question and route it back to the user/JulyArtist-GDD-Forge. Continue only independent implementation work.
 
 ## Output
 

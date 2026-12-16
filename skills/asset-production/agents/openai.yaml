@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Asset Production"
+  short_description: "Build a coherent art bible, golden samples and reusable asset pipeline"
+  default_prompt: "Use $asset-production to translate approved visual direction into a production bible, approve golden samples before batches, validate asset families in the running game, and record rights and review evidence."

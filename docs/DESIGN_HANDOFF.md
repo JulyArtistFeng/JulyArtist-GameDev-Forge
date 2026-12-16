@@ -1,8 +1,8 @@
-# GDD-Forge handoff adapter
+# JulyArtist-GDD-Forge handoff adapter
 
 ## Input contract
 
-The current design-side input is `gdd-handoff/1`, documented in GDD-Forge `references/66-production-handoff.md` and demonstrated by `examples/handoff/handoff.json`.
+The current design-side input is `gdd-handoff/1`, documented in JulyArtist-GDD-Forge `references/66-production-handoff.md` and demonstrated by `examples/handoff/handoff.json`.
 
 A unit includes:
 
@@ -17,7 +17,7 @@ The handoff checker validates declared paths, hashes, ownership, dependency grap
 
 ## Consumption procedure
 
-1. Read the manifest and run the GDD-Forge checker when available. If it is unavailable, report the missing validator; do not silently substitute a different format.
+1. Read the manifest and run the JulyArtist-GDD-Forge checker when available. If it is unavailable, report the missing validator; do not silently substitute a different format.
 2. Verify the exact handoff revision and all referenced file hashes before planning implementation.
 3. Preserve unit IDs and source paths. Map each implementation task to one or more handoff units; do not duplicate or rename the design requirements.
 4. Treat a null evidence receipt, stale artifact, unresolved dependency, or BLOCK target as an implementation blocker for the affected scope. Unrelated independent units may proceed.
@@ -35,6 +35,6 @@ For each source unit, report:
 - tests and runtime journey actually executed;
 - evidence files and hashes;
 - observed deviation, risk, and recovery path;
-- whether a design decision must return to GDD-Forge/user.
+- whether a design decision must return to JulyArtist-GDD-Forge/user.
 
 A code change that deliberately changes player behavior is a design deviation, not an implementation detail. It must be approved before it becomes the new baseline.

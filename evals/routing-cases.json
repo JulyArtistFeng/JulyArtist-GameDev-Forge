@@ -1,19 +1,229 @@
 {
   "format": "gamedev-forge-routing-cases/1",
   "cases": [
-    {"id":"audit-unknown-project","skill":"project-audit","polarity":"positive","prompt":"I inherited this game repository. Identify its actual engine version, build entrypoint, tests, save format and current implementation state before anyone edits it.","rationale":"Unknown baseline and read-only inventory are the project-audit trigger."},
-    {"id":"audit-write-gdd","skill":"project-audit","polarity":"negative","prompt":"Invent a new game concept and write the full GDD, story and progression from scratch.","rationale":"GDD authorship belongs to GDD-Forge, not the read-only engineering audit."},
-    {"id":"plan-approved-feature","skill":"task-planning","polarity":"positive","prompt":"The approved handoff contains a movement requirement. Break it into small implementation tasks with dependencies, acceptance checks and rollback points.","rationale":"Converting approved design into executable work is task-planning."},
-    {"id":"plan-invent-mechanics","skill":"task-planning","polarity":"negative","prompt":"The combat system is not designed yet. Decide the new combat rules and write the player-facing mechanics.","rationale":"This is a design decision and must return to GDD-Forge or the user."},
-    {"id":"implement-bounded-task","skill":"implementation","polarity":"positive","prompt":"Implement the approved inventory weight rule in the existing project, preserve current architecture and update the focused tests.","rationale":"A bounded approved behavior is ready for implementation."},
-    {"id":"implement-engine-migration","skill":"implementation","polarity":"negative","prompt":"Silently migrate this project to a different engine because it seems easier, without changing the approved platform decision.","rationale":"An engine migration is a consequential stack decision and is not authorized by a bounded implementation task."},
-    {"id":"verify-player-journey","skill":"gameplay-verification","polarity":"positive","prompt":"The inventory feature is implemented. Run its tests and verify pickup, full inventory, save/load and the actual player journey in the built game.","rationale":"Post-implementation acceptance requires layered tests and runtime evidence."},
-    {"id":"verify-design-quality-only","skill":"gameplay-verification","polarity":"negative","prompt":"Read this GDD and decide whether its story and mechanics are exciting, without running or inspecting a game build.","rationale":"This is a design-quality review, not implementation verification."},
-    {"id":"debug-duplicate-reward","skill":"debugging","polarity":"positive","prompt":"A reward sometimes grants twice after scene re-entry. Reproduce it, locate the first state divergence, fix the root cause and add regression tests.","rationale":"A reproducible state defect requires root-cause debugging and adversarial repair validation."},
-    {"id":"debug-speculative-cleanup","skill":"debugging","polarity":"negative","prompt":"There is no reported bug. Refactor several unrelated systems because their code looks old.","rationale":"Debugging requires an observable defect; speculative cleanup is not a debugging trigger."},
-    {"id":"profile-target-device","skill":"performance","polarity":"positive","prompt":"The mobile build stutters in a repeatable boss encounter. Profile the release-like build on the target phone and compare frame-time and memory before optimizing.","rationale":"A measured target workload and performance symptom are present."},
-    {"id":"performance-from-anecdote","skill":"performance","polarity":"negative","prompt":"Assume the game must run at 120 FPS on every device and rewrite the renderer without a target device or baseline measurement.","rationale":"The target and baseline are undefined; this asks for ungrounded optimization."},
-    {"id":"prepare-reproducible-build","skill":"build-release","polarity":"positive","prompt":"Create a clean release candidate, record source/build identity, package it, install it on the named target and verify startup, save/load and the required journey.","rationale":"Build and release preparation with artifact identity and installation checks is the trigger."},
-    {"id":"change-story-before-release","skill":"build-release","polarity":"negative","prompt":"Change the ending and rewrite the final dialogue before the release build.","rationale":"Narrative changes are design work; build-release does not own story canon."}
+    {
+      "id": "audit-unknown-project",
+      "skill": "project-audit",
+      "polarity": "positive",
+      "prompt": "I inherited this game repository. Identify its actual engine version, build entrypoint, tests, save format and current implementation state before anyone edits it.",
+      "rationale": "Unknown baseline and read-only inventory are the project-audit trigger."
+    },
+    {
+      "id": "audit-write-gdd",
+      "skill": "project-audit",
+      "polarity": "negative",
+      "prompt": "Invent a new game concept and write the full GDD, story and progression from scratch.",
+      "rationale": "GDD authorship belongs to JulyArtist-GDD-Forge, not the read-only engineering audit."
+    },
+    {
+      "id": "plan-approved-feature",
+      "skill": "task-planning",
+      "polarity": "positive",
+      "prompt": "The approved handoff contains a movement requirement. Break it into small implementation tasks with dependencies, acceptance checks and rollback points.",
+      "rationale": "Converting approved design into executable work is task-planning."
+    },
+    {
+      "id": "plan-invent-mechanics",
+      "skill": "task-planning",
+      "polarity": "negative",
+      "prompt": "The combat system is not designed yet. Decide the new combat rules and write the player-facing mechanics.",
+      "rationale": "This is a design decision and must return to JulyArtist-GDD-Forge or the user."
+    },
+    {
+      "id": "implement-bounded-task",
+      "skill": "implementation",
+      "polarity": "positive",
+      "prompt": "Implement the approved inventory weight rule in the existing project, preserve current architecture and update the focused tests.",
+      "rationale": "A bounded approved behavior is ready for implementation."
+    },
+    {
+      "id": "implement-engine-migration",
+      "skill": "implementation",
+      "polarity": "negative",
+      "prompt": "Silently migrate this project to a different engine because it seems easier, without changing the approved platform decision.",
+      "rationale": "An engine migration is a consequential stack decision and is not authorized by a bounded implementation task."
+    },
+    {
+      "id": "verify-player-journey",
+      "skill": "gameplay-verification",
+      "polarity": "positive",
+      "prompt": "The inventory feature is implemented. Run its tests and verify pickup, full inventory, save/load and the actual player journey in the built game.",
+      "rationale": "Post-implementation acceptance requires layered tests and runtime evidence."
+    },
+    {
+      "id": "verify-design-quality-only",
+      "skill": "gameplay-verification",
+      "polarity": "negative",
+      "prompt": "Read this GDD and decide whether its story and mechanics are exciting, without running or inspecting a game build.",
+      "rationale": "This is a design-quality review, not implementation verification."
+    },
+    {
+      "id": "debug-duplicate-reward",
+      "skill": "debugging",
+      "polarity": "positive",
+      "prompt": "A reward sometimes grants twice after scene re-entry. Reproduce it, locate the first state divergence, fix the root cause and add regression tests.",
+      "rationale": "A reproducible state defect requires root-cause debugging and adversarial repair validation."
+    },
+    {
+      "id": "debug-speculative-cleanup",
+      "skill": "debugging",
+      "polarity": "negative",
+      "prompt": "There is no reported bug. Refactor several unrelated systems because their code looks old.",
+      "rationale": "Debugging requires an observable defect; speculative cleanup is not a debugging trigger."
+    },
+    {
+      "id": "profile-target-device",
+      "skill": "performance",
+      "polarity": "positive",
+      "prompt": "The mobile build stutters in a repeatable boss encounter. Profile the release-like build on the target phone and compare frame-time and memory before optimizing.",
+      "rationale": "A measured target workload and performance symptom are present."
+    },
+    {
+      "id": "performance-from-anecdote",
+      "skill": "performance",
+      "polarity": "negative",
+      "prompt": "Assume the game must run at 120 FPS on every device and rewrite the renderer without a target device or baseline measurement.",
+      "rationale": "The target and baseline are undefined; this asks for ungrounded optimization."
+    },
+    {
+      "id": "prepare-reproducible-build",
+      "skill": "build-release",
+      "polarity": "positive",
+      "prompt": "Create a clean release candidate, record source/build identity, package it, install it on the named target and verify startup, save/load and the required journey.",
+      "rationale": "Build and release preparation with artifact identity and installation checks is the trigger."
+    },
+    {
+      "id": "change-story-before-release",
+      "skill": "build-release",
+      "polarity": "negative",
+      "prompt": "Change the ending and rewrite the final dialogue before the release build.",
+      "rationale": "Narrative changes are design work; build-release does not own story canon."
+    },
+    {
+      "id": "game-loop-positive",
+      "skill": "game-loop",
+      "polarity": "positive",
+      "prompt": "Build an approved vertical slice, play the normal route, improve one observed issue and report the exact build.",
+      "rationale": "game-loop specialist trigger matches the requested production task."
+    },
+    {
+      "id": "game-loop-negative",
+      "skill": "game-loop",
+      "polarity": "negative",
+      "prompt": "Write a new GDD and invent combat rules instead of implementing approved design.",
+      "rationale": "game-loop is not the correct route for this request."
+    },
+    {
+      "id": "asset-production-positive",
+      "skill": "asset-production",
+      "polarity": "positive",
+      "prompt": "Create consistent sprites from approved art direction, record provenance and inspect in-game.",
+      "rationale": "asset-production specialist trigger matches the requested production task."
+    },
+    {
+      "id": "asset-production-negative",
+      "skill": "asset-production",
+      "polarity": "negative",
+      "prompt": "Redesign art direction and use random unlicensed images as production art.",
+      "rationale": "asset-production is not the correct route for this request."
+    },
+    {
+      "id": "audio-design-positive",
+      "skill": "audio-design",
+      "polarity": "positive",
+      "prompt": "Implement exploration/boss music transitions, route SFX through buses and listen to the mix.",
+      "rationale": "audio-design specialist trigger matches the requested production task."
+    },
+    {
+      "id": "audio-design-negative",
+      "skill": "audio-design",
+      "polarity": "negative",
+      "prompt": "Fix a missing AudioStreamPlayer node path without changing audio design.",
+      "rationale": "audio-design is not the correct route for this request."
+    },
+    {
+      "id": "game-feel-positive",
+      "skill": "game-feel",
+      "polarity": "positive",
+      "prompt": "The attack works but feels weak. Tune impact timing, camera response and hit cues; replay edge inputs.",
+      "rationale": "game-feel specialist trigger matches the requested production task."
+    },
+    {
+      "id": "game-feel-negative",
+      "skill": "game-feel",
+      "polarity": "negative",
+      "prompt": "Change weapon damage and hit timing without design approval.",
+      "rationale": "game-feel is not the correct route for this request."
+    },
+    {
+      "id": "technical-art-positive",
+      "skill": "technical-art",
+      "polarity": "positive",
+      "prompt": "Implement approved water shimmer, compare captures and profile target device.",
+      "rationale": "technical-art specialist trigger matches the requested production task."
+    },
+    {
+      "id": "technical-art-negative",
+      "skill": "technical-art",
+      "polarity": "negative",
+      "prompt": "Generate new character concept art and choose a new palette.",
+      "rationale": "technical-art is not the correct route for this request."
+    },
+    {
+      "id": "game-ui-ux-positive",
+      "skill": "game-ui-ux",
+      "polarity": "positive",
+      "prompt": "Implement inventory UI with max capacity, controller focus, touch targets and localization checks.",
+      "rationale": "game-ui-ux specialist trigger matches the requested production task."
+    },
+    {
+      "id": "game-ui-ux-negative",
+      "skill": "game-ui-ux",
+      "polarity": "negative",
+      "prompt": "Change item weight and progression rules to simplify UI.",
+      "rationale": "game-ui-ux is not the correct route for this request."
+    },
+    {
+      "id": "architecture-review-positive",
+      "skill": "architecture-review",
+      "polarity": "positive",
+      "prompt": "Review save-system state ownership, migration risks and dependencies without editing.",
+      "rationale": "architecture-review specialist trigger matches the requested production task."
+    },
+    {
+      "id": "architecture-review-negative",
+      "skill": "architecture-review",
+      "polarity": "negative",
+      "prompt": "Implement a new save system and modify production files.",
+      "rationale": "architecture-review is not the correct route for this request."
+    },
+    {
+      "id": "test-engineering-positive",
+      "skill": "test-engineering",
+      "polarity": "positive",
+      "prompt": "Add a duplicate quest reward regression test, prove fail-before and validate the runner.",
+      "rationale": "test-engineering specialist trigger matches the requested production task."
+    },
+    {
+      "id": "test-engineering-negative",
+      "skill": "test-engineering",
+      "polarity": "negative",
+      "prompt": "Judge story fun from a GDD without running tests or game.",
+      "rationale": "test-engineering is not the correct route for this request."
+    },
+    {
+      "id": "independent-review-positive",
+      "skill": "independent-review",
+      "polarity": "positive",
+      "prompt": "In a fresh isolated session, reconstruct handoff requirements and review the exact diff without editing.",
+      "rationale": "independent-review specialist trigger matches the requested production task."
+    },
+    {
+      "id": "independent-review-negative",
+      "skill": "independent-review",
+      "polarity": "negative",
+      "prompt": "Review your own code in the same context and call it independent blind review.",
+      "rationale": "independent-review is not the correct route for this request."
+    }
   ]
 }

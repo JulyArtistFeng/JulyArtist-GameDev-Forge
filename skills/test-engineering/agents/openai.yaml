@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Test Engineering"
+  short_description: "Build behavior-focused tests and regression coverage"
+  default_prompt: "Use $test-engineering to turn approved behavior into focused tests, verify failing-before/passing-after where practical, and report coverage limits."

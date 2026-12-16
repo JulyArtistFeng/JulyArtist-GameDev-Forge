@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Architecture Review"
+  short_description: "Review state ownership, dependencies and change risk"
+  default_prompt: "Use $architecture-review to inspect architecture, trace state ownership and blast radius, compare viable designs, and return read-only findings."

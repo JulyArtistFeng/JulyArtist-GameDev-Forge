@@ -1,0 +1,21 @@
+{
+  "format": "game-art-manifest/1",
+  "project_id": "sample-game",
+  "design_revision": "approved-art-direction-r1",
+  "assets": [{
+    "id": "hero-idle",
+    "category": "character",
+    "path": "art/characters/hero-idle.png",
+    "sha256": null,
+    "source": {"kind": "generated", "ai_generated": true, "tool": "configured image-generation tool"},
+    "license": {"status": "review_required", "basis": "Rights and disclosure review pending", "attribution": null, "source_url": null},
+    "dimensions_px": [128, 128],
+    "frames": 1,
+    "pivot": [0.5, 0.9],
+    "placeholder": false,
+    "production_state": "candidate",
+    "visual_review": "not_assessed",
+    "ai_disclosure": "review_required",
+    "import_profile": "pixel-art-nearest"
+  }]
+}

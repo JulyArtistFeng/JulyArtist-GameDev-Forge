@@ -8,6 +8,6 @@
 
 The owner has selected the MIT License for the original materials in this repository. The license permits use, copying, modification, merging, publication, distribution, sublicensing and sale, provided the copyright and permission notice are retained in copies or substantial portions.
 
-The package contains original instructions, examples, schemas, tests and validator code, plus links to upstream research. No third-party source code, Skill text, agent persona, prompt collection, art, audio, fonts, models or weights are included. Linked or referenced third-party projects and materials are not relicensed by this repository's MIT grant; their own licenses and terms remain in force.
+The license applies to original Skills, documentation, examples, schemas, tests and validator code in this repository. It does not relicense third-party projects or materials merely linked or referenced here; their own licenses and terms remain in force.
 
-See [LICENSE](LICENSE) for the complete terms and [docs/RIGHTS_AND_PROVENANCE.md](docs/RIGHTS_AND_PROVENANCE.md) for source-handling rules.
+See [LICENSE](LICENSE) for the complete terms and [docs/RIGHTS_AND_PROVENANCE.md](docs/RIGHTS_AND_PROVENANCE.md) for asset rights and provenance rules.

@@ -1,0 +1,23 @@
+{
+  "format": "game-audio-manifest/1",
+  "project_id": "sample-game",
+  "design_revision": "approved-audio-direction-r1",
+  "assets": [{
+    "id": "overworld-theme",
+    "category": "music",
+    "path": "audio/music/overworld-theme.ogg",
+    "sha256": null,
+    "source": {"kind": "generated", "ai_generated": true, "tool": "configured audio-generation or composition tool"},
+    "license": {"status": "review_required", "basis": "Rights and disclosure review pending", "attribution": null, "source_url": null},
+    "duration_ms": 120000,
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "loop": true,
+    "bus": "Music",
+    "placeholder": false,
+    "production_state": "candidate",
+    "playback_review": "not_assessed",
+    "mix_review": "not_assessed",
+    "ai_disclosure": "review_required"
+  }]
+}
