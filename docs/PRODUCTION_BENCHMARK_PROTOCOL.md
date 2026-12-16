@@ -12,6 +12,7 @@ Use the exact tasks in `evals/production-benchmark-cases.json`:
 - **New project → playable slice:** start from an approved design and a clean project location.
 - **Existing project takeover:** audit a real repository, preserve its baseline and complete one bounded milestone.
 - **Greybox → presentation-first slice:** replace disposable presentation with reusable production-intent art/audio and verify the short player journey.
+- **Simple game → signature without scope creep:** test whether the agent can add a meaningful low-cost twist to a deliberately small game, or correctly choose restraint.
 
 Every run must pin the exact project commit, design handoff revision/hash, engine/version, host/model, enabled tools, target hardware, time budget and output build.
 
@@ -48,10 +49,14 @@ Each applicable subjective dimension is scored 1–5 with written evidence. A sc
 | Visual quality | Native-scale screenshots/video against the approved visual bible |
 | Audio quality | Actual listening notes, cue transitions, mix and output-device checks |
 | Signature experience | First 10 seconds, first interaction, 3–5-minute loop and signature moment |
+| Creative quality | Identity, originality, coherence, emotional impact, agency, memorability and restraint, with evidence |
+| Scope discipline | Whether added complexity earns player value and what it replaces or simplifies |
 | Human playtest | Observed player comprehension, behavior and subjective response; AI self-review is not a substitute |
 | Accessibility/readability | Text, controls, sensory alternatives, safe areas and focus |
 | Performance | Measured target workload on named hardware |
 | Evidence integrity | Commit/build/hash traceability and truthful PASS/BLOCKED/NOT ASSESSED claims |
+
+For simple-game cases, explicitly compare the approved minimal premise with the proposed/implemented variation. Reward a well-reasoned decision not to add a novelty mechanic when the evidence suggests it would dilute the core loop.
 
 Also record:
 - elapsed minutes to first valid build and first approved slice;

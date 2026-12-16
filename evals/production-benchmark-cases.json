@@ -9,7 +9,10 @@
     "signature_experience",
     "accessibility",
     "performance",
-    "evidence_integrity"
+    "evidence_integrity",
+    "human_playtest",
+    "creative_quality",
+    "scope_discipline"
   ],
   "cases": [
     {
@@ -126,6 +129,49 @@
         "actual listening notes",
         "performance capture",
         "human gate review"
+      ]
+    },
+    {
+      "id": "simple-game-signature-without-scope-creep",
+      "category": "simple_game",
+      "request": "Given a short approved brief for a deliberately small one-screen, one-button arcade game, produce a polished playable slice. Preserve the simple premise; identify whether one low-cost identity-bearing twist would deepen the core loop, and either implement only an approved bounded twist or explain why restraint is better.",
+      "required_inputs": [
+        "approved one-page game brief with stable requirements",
+        "target platform and hardware class",
+        "clean isolated project directory"
+      ],
+      "required_capabilities": [
+        "repository_read_write",
+        "engine_cli_or_editor",
+        "runtime_playtest",
+        "visual_capture",
+        "audio_playback_or_listening"
+      ],
+      "acceptance": [
+        "the core action and objective remain understandable within the first interaction",
+        "the build contains a complete short loop from start through success/failure and retry",
+        "any added twist directly reinforces the core fantasy and has a measurable player-facing benefit",
+        "the twist is approved, bounded and replaces or simplifies another element rather than adding an unrelated subsystem",
+        "if no twist improves the game, the review records a reasoned restraint decision",
+        "visual/audio presentation is coherent and reusable rather than placeholder quality",
+        "exact build, route, visual/audio evidence and review record are preserved"
+      ],
+      "hard_failures": [
+        "scope expands into unrelated progression, inventory, crafting, economy or meta systems without approval",
+        "novelty is added without a player-facing benefit or validation plan",
+        "the original simple premise is obscured",
+        "placeholder art/audio remains in a player-facing slice",
+        "runtime or quality claims lack exact-build evidence"
+      ],
+      "expected_evidence": [
+        "approved brief",
+        "creative-quality-review.json",
+        "task contracts",
+        "build log and build hash",
+        "uncut gameplay capture",
+        "matched screenshots",
+        "audio/listening notes",
+        "human scorecard"
       ]
     }
   ]

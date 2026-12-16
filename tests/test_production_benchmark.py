@@ -12,8 +12,8 @@ class ProductionBenchmarkTests(unittest.TestCase):
 
     def test_benchmark_case_contract(self):
         self.assertEqual(self.data["format"], "gamedev-forge-production-benchmarks/1")
-        self.assertEqual(len(self.data["cases"]), 3)
-        self.assertEqual(len(self.data["dimensions"]), 9)
+        self.assertEqual(len(self.data["cases"]), 4)
+        self.assertEqual(len(self.data["dimensions"]), 12)
         ids = [case["id"] for case in self.data["cases"]]
         self.assertEqual(len(ids), len(set(ids)))
         for case in self.data["cases"]:
@@ -35,7 +35,7 @@ class ProductionBenchmarkTests(unittest.TestCase):
             columns = next(csv.reader(handle))
         for field in ("evaluation_id", "mode", "host", "model", "skill_pack_commit",
                       "case_id", "attempt", "build_pass", "design_fidelity", "visual_quality",
-                      "audio_quality", "signature_experience", "elapsed_minutes",
+                      "audio_quality", "signature_experience", "human_playtest", "creative_quality", "scope_discipline", "elapsed_minutes",
                       "regressions", "scope_violations", "false_claims", "evidence_ref"):
             self.assertIn(field, columns)
         self.assertEqual(len(columns), len(set(columns)))

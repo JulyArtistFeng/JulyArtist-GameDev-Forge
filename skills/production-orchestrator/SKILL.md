@@ -75,7 +75,8 @@ Update project state only when a real decision, task status, gate result, baseli
 - Establish visual/audio production bibles and a locked, testable style contract appropriate to the selected art medium.
 - Identify the first 10-second impression, first meaningful interaction, first 3–5-minute loop and one signature moment.
 - Use a small set of distinctive visual, animation, UI, music and sound cues that reinforce one another. Do not confuse visual noise or expensive effects with quality.
-- If the core hook or gameplay novelty requires a design change, send a proposal to JulyArtist-GDD-Forge rather than implementing it as canon.
+- Load `creative-quality-review` when the concept or slice risks generic execution, lacks a memorable hook, or needs a novelty-versus-scope decision. Score identity, originality, coherence, emotional impact, agency, memorability and restraint against approved intent.
+- If the core hook or gameplay novelty requires a design change, send a proposal to JulyArtist-GDD-Forge rather than implementing it as canon. Prefer a meaningful low-cost twist or a reasoned decision to preserve simplicity; never add novelty for its own sake.
 
 ### 4. Approve golden samples
 
