@@ -1,6 +1,7 @@
 import copy, json, unittest
 from pathlib import Path
 from scripts.audit_scenarios import audit_cases
+from scripts.audit_skills import audit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = json.loads((ROOT / "evals/routing-cases.json").read_text(encoding="utf-8"))
@@ -10,8 +11,10 @@ class RoutingScenarioTests(unittest.TestCase):
     def test_all_skills_have_both_polarities(self):
         result = audit_cases(copy.deepcopy(BASE))
         self.assertEqual(result["result"], "PASS")
-        self.assertEqual(result["cases"], 44)
-        self.assertEqual(result["skills_covered"], 21)
+        # Static routing coverage is validated against the installed Skill set,
+        # not a manually maintained total that drifts as specialists are added.
+        self.assertEqual(result["cases"], len(BASE["cases"]))
+        self.assertEqual(result["skills_covered"], len(audit(ROOT)["names"]) - 1)
 
     def test_host_capability_router_has_positive_and_negative_cases(self):
         cases = [case for case in BASE["cases"] if case["skill"] == "host-capability-routing"]

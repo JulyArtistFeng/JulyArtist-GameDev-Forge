@@ -192,3 +192,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - Validator checks source provenance, duplicate typed IDs, required/optional references, only explicitly declared acyclic relations, localization key parity and asset owner/registry links. It does not infer game-specific rules or rewrite content.
 - Added two routing cases and updated the root router, README and roadmap. Exact commit CI remains pending.
 - No real game content adapter or content pack has been validated; example is synthetic.
+
+
+## M2.6 CI correction — dynamic Skill and routing counts
+
+- Exact failing run: [Actions 49864122093](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49864122093), commit `54651ba448a3a4bd5d822f0c2d3f994bf1f2ac46`.
+- Browser smoke passed. All four Python matrix jobs failed only on two stale hard-coded assertions: expected 44 routing cases instead of 46, and expected 22 total Skills instead of 23 (root + 22 child Skills). The underlying validators and remaining 139 unit tests passed.
+- Correction: derive expected Skill, route, metadata, case and covered-Skill counts from the audited inventory and routing fixture. This prevents future legitimate Skill additions from breaking unrelated matrix tests solely due to stale totals.
+- The correction commit and its own CI run must be verified before the PR is green. No model routing benchmark, real-project audit or human review is implied by this correction.
