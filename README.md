@@ -14,7 +14,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 
 ## What 0.5.0-alpha adds
 
-- Latest orchestrator CI: 4/4 jobs PASS; 95 tests per job across Ubuntu/Windows and Python 3.12/3.13. See [validation report](docs/VALIDATION_REPORT.md).
+- Latest orchestrator CI: 4/4 jobs PASS; 98 tests per job across Ubuntu/Windows and Python 3.12/3.13. See [validation report](docs/VALIDATION_REPORT.md).
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.

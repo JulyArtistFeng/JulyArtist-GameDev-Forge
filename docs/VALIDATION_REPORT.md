@@ -86,3 +86,14 @@ This remains repository-level validation. It does not claim any real game's art 
 - Added the signature-experience standard and a showcase/adoption plan.
 - Router audit: 18 total Skills (root + 17 children); 36 static positive/negative cases across 17 child Skills.
 - CI validates repository contracts and bootstrap behavior only. It does **not** validate intended-host routing, true subagent execution, a full game, human playtest, art/audio sign-off or target-device performance. Those remain open gates.
+
+
+## 0.5.0-alpha — end-to-end production benchmark
+
+- Commit: `4688356748e5a238389a124151b5464d2f47b20e`
+- GitHub Actions run: [49814620424](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49814620424)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13; **98 unit tests per job**.
+- Added a controlled comparison protocol for direct single-agent execution, the production orchestrator and a conditional specialist team.
+- Added three benchmark cases: new project to playable slice, existing project takeover, and greybox to presentation-first slice; added a results CSV template.
+- Added regression tests for case completeness, comparison controls and result columns.
+- This validates the benchmark definitions and repository tests only. No actual model/host production benchmark or real game comparison has been run. Comparative claims remain NOT ASSESSED.
