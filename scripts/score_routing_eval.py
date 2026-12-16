@@ -157,6 +157,16 @@ def score(results_path, cases_path, require_full_coverage=False, min_attempts=1,
             "evidence_coverage": evidence_count / total,
             "min_attempts_per_observed_case": min_observed_attempts,
             "missing_case_ids": sorted(set(cases) - unique_cases),
+            "misrouted_observations": [
+                {
+                    "case_id": row["case_id"],
+                    "attempt": row["attempt"],
+                    "polarity": row["polarity"],
+                    "expected_skill": row["expected_skill"],
+                    "observed_skills": row["observed"],
+                }
+                for row in group if not row["route_correct"]
+            ],
         }
         summaries.append(summary)
 

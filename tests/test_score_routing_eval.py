@@ -54,15 +54,18 @@ class RoutingEvalScorerTests(unittest.TestCase):
         self.assertEqual(group["negative_specificity"], 1.0)
 
     def test_wrong_positive_and_false_positive_negative(self):
+        false_positive = row("audit-write-gdd", "project-audit", "negative")
+        false_positive["observed_skills"] = "project-audit"
         rows = [
             row("audit-unknown-project", "", "positive"),
-            row("audit-write-gdd", "project-audit", "negative"),
+            false_positive,
         ]
         write_csv(self.csv_path, rows)
         result = score(self.csv_path, CASES)
         group = result["groups"][0]
         self.assertEqual(group["positive_recall"], 0.0)
         self.assertEqual(group["negative_specificity"], 0.0)
+        self.assertEqual(len(group["misrouted_observations"]), 2)
 
     def test_explicit_thresholds_produce_pass(self):
         rows = [
