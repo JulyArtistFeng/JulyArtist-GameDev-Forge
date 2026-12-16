@@ -10,8 +10,8 @@ class RoutingScenarioTests(unittest.TestCase):
     def test_all_skills_have_both_polarities(self):
         result = audit_cases(copy.deepcopy(BASE))
         self.assertEqual(result["result"], "PASS")
-        self.assertEqual(result["cases"], 42)
-        self.assertEqual(result["skills_covered"], 20)
+        self.assertEqual(result["cases"], 44)
+        self.assertEqual(result["skills_covered"], 21)
 
     def test_host_capability_router_has_positive_and_negative_cases(self):
         cases = [case for case in BASE["cases"] if case["skill"] == "host-capability-routing"]

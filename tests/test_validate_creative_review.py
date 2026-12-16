@@ -29,6 +29,10 @@ class CreativeReviewTests(unittest.TestCase):
     def test_ready_cannot_hide_severe_score_or_proposals(self):
         data=copy.deepcopy(BASE); data["verdict"]="ready_for_next_gate"
         with self.assertRaises(ValueError): validate(data)
+    def test_ready_requires_complete_scorecard(self):
+        data=copy.deepcopy(BASE); data["verdict"]="ready_for_next_gate"; data["proposals"]=[]
+        data["dimensions"]=[d for d in data["dimensions"] if d["id"]!="restraint"]
+        with self.assertRaises(ValueError): validate(data)
     def test_blocked_requires_limitations(self):
         data=copy.deepcopy(BASE); data["verdict"]="blocked"; data["limitations"]=[]
         with self.assertRaises(ValueError): validate(data)

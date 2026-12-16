@@ -12,9 +12,9 @@ class SkillAuditTests(unittest.TestCase):
     def test_current_skill_set_routes(self):
         result = audit(ROOT)
         self.assertEqual(result["result"], "PASS")
-        self.assertEqual(result["skills"], 21)  # root + 20 child Skills
-        self.assertEqual(result["routes"], 20)
-        self.assertEqual(result["codex_metadata"], 21)
+        self.assertEqual(result["skills"], 22)  # root + 21 child Skills
+        self.assertEqual(result["routes"], 21)
+        self.assertEqual(result["codex_metadata"], 22)
 
     def test_audit_accepts_copy(self):
         with tempfile.TemporaryDirectory() as directory:

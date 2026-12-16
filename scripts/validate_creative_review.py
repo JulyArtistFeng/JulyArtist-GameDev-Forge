@@ -72,6 +72,7 @@ def validate(data):
     verdict=data["verdict"]
     insist(verdict in VERDICTS,"unknown verdict")
     if verdict=="ready_for_next_gate":
+        insist(seen==DIMENSIONS,"ready verdict requires all seven creative dimensions")
         insist(not data["proposals"] and not any(d["score"]<=2 for d in dimensions),"ready verdict conflicts with unresolved proposals or severe dimension scores")
     insist(type(data["limitations"]) is list and all(type(x) is str and x.strip() for x in data["limitations"]),"limitations must be a text list")
     if verdict=="blocked": insist(data["limitations"],"blocked verdict must state missing evidence or blockers")
