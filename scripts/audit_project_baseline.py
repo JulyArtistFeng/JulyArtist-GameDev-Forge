@@ -6,7 +6,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from scripts.probe_project import probe
+if __package__:
+    from .probe_project import probe
+else:
+    from probe_project import probe
 
 FORMAT = "gamedev-project-baseline/1"
 INSTRUCTIONS = (

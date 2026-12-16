@@ -20,7 +20,8 @@ For visual changes, compare the [selected targets](../../docs/VISUAL_TARGETS.md)
 5. Run the actual commands. Capture exit codes, logs and outputs. Inspect failures; do not treat skipped, empty or timed-out tests as pass.
 6. For player-facing work, launch from the real entrypoint and exercise the route. Capture screenshots/video/audio only when the tool actually produced them. Check UI readability, controls, animation, sound and transitions in the relevant build.
 7. For cross-cutting changes, audit the affected behavior family rather than assuming one representative case covers every sibling.
-8. Report per-criterion verdict and evidence. If a layer cannot run because a tool/device is missing, mark it BLOCKED or NOT ASSESSED.
+8. For build-backed dev tasks, run the [verification ledger](../../docs/VERIFICATION_LEDGER.md) before sign-off. Preserve blocked checks. File integrity alone cannot demonstrate behavior.
+9. Report per-criterion verdict and evidence. If a layer cannot run because a tool/device is missing, mark it BLOCKED or NOT ASSESSED.
 
 ## Verdicts
 

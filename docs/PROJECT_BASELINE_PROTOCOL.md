@@ -8,11 +8,13 @@ Before an existing project is changed, establish the exact local Git baseline, d
 
 Run from the installed GameDev-Forge package:
 
-\`\`\`sh
+```sh
 python scripts/audit_project_baseline.py <project-root>
-\`\`\`
+```
 
-The command prints a \`gamedev-project-baseline/1\` JSON report. Save it as project evidence only when the project owner has authorized writing to that evidence location. The script itself never writes a report file.
+Exit zero means the report was generated. Before creating a worktree, the caller must check that `safety.verdict` equals `SAFE_TO_CREATE_WORKTREE`. A blocked verdict still exits zero.
+
+The command prints a `gamedev-project-baseline/1` JSON report. Save it as project evidence only when the project owner has authorized writing to that evidence location. The script itself never writes a report file.
 
 The report records:
 - selected project root and conservative engine-marker result;
@@ -25,15 +27,15 @@ The report records:
 
 ## Mutation policy
 
-- \`SAFE_TO_CREATE_WORKTREE\` means only that the current repository has a clean committed baseline, no detected Git operation, no unresolved conflict and a readable worktree inventory. It is not permission to edit the original worktree.
+- `SAFE_TO_CREATE_WORKTREE` means only that the current repository has a clean committed baseline, no detected Git operation, no unresolved conflict and a readable worktree inventory. It is not permission to edit the original worktree.
 - Check that the destination path does not already exist and the new branch name is unique before creating an isolated task worktree from the exact recorded HEAD.
-- Never use \`--force\` for worktree creation.
+- Never use `--force` for worktree creation.
 - The default branch is never an implementation target. Prefer a new task branch and worktree even when the default branch is clean.
-- \`BLOCKED_DIRTY_WORKTREE\`: preserve staged, unstaged and untracked changes. Do not stash, reset, clean, checkout, switch, rebase, merge or overwrite them. Continue read-only inspection; request a safe snapshot or owner decision before any mutation.
-- \`BLOCKED_OPERATION_IN_PROGRESS\`: do not interrupt or complete the merge/rebase/cherry-pick/revert/bisect operation automatically.
-- \`BLOCKED_CONFLICTS\`: do not resolve conflicts by choosing a side automatically.
-- \`BLOCKED_NO_GIT\` or \`BLOCKED_GIT_UNAVAILABLE\`: do not claim an exact revision or safe rollback. Establish a versioned copy under owner-approved conditions before editing.
-- \`can_edit_in_place\` is always false. This audit is not an edit authorization.
+- `BLOCKED_DIRTY_WORKTREE`: preserve staged, unstaged and untracked changes. Do not stash, reset, clean, checkout, switch, rebase, merge or overwrite them. Continue read-only inspection; request a safe snapshot or owner decision before any mutation.
+- `BLOCKED_OPERATION_IN_PROGRESS`: do not interrupt or complete the merge/rebase/cherry-pick/revert/bisect operation automatically.
+- `BLOCKED_CONFLICTS`: do not resolve conflicts by choosing a side automatically.
+- `BLOCKED_NO_GIT` or `BLOCKED_GIT_UNAVAILABLE`: do not claim an exact revision or safe rollback. Establish a versioned copy under owner-approved conditions before editing.
+- `can_edit_in_place` is always false. This audit is not an edit authorization.
 
 ## Remote work and pull requests
 
