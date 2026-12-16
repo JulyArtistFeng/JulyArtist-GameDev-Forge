@@ -4,7 +4,13 @@
 
 Present JulyArtist-GameDev-Forge as an engine-neutral game-production orchestrator that turns an approved design and a real project into a memorable, playable, verified game. Do not position it as a collection of prompts or promise AAA quality, instant full-game generation or guaranteed revenue.
 
-## The first public proof
+## First proof project: LUMENFALL — The Last Tide
+
+A compact original browser-playable vertical slice now exists at `showcase/lumenfall/`. It includes a complete objective loop, keyboard and touch controls, enemy pressure, dash/light-pulse verbs, a signature sky-whale reveal, beacon activation and ending/retry. It uses authored Canvas illustration and procedural Web Audio; no external runtime assets are loaded.
+
+The sample has been exercised in Chromium with a real keyboard-driven route that collected all three echoes and activated the beacon without losing a lantern heart. Automated browser checks cover title/start, movement, pause/resume, the full objective/ending flow, mobile interaction and external-request absence. This is evidence for this small browser sample only. Human art/audio approval, listening review, wider player response and target-device performance remain NOT ASSESSED. No live hosting or public deployment is claimed.
+
+## The next public proof
 
 The highest-value adoption asset is one original, playable, 3–5-minute showcase game created through the documented workflow. It should demonstrate:
 - a recognizable visual identity and consistent source assets;

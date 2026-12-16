@@ -49,8 +49,9 @@ Update project state only when a real decision, task status, gate result, baseli
 ### 0. Discover capabilities and establish trust
 
 - Read project instructions, exact repository/commit/dirty state, current design handoff and previous project state.
-- Inventory the available host capabilities: file/shell access, version control, engine/editor bridge, screenshots/input, image generation/editing, music/SFX generation, playback/listening, video capture, target devices, model choices and true subagent/worktree support.
-- Record each as AVAILABLE, LIMITED, BLOCKED or NOT ASSESSED, including version, permissions, cost/limits when visible.
+- Invoke `host-capability-routing` to inspect the current host's actual tool registry and installed specialist Skills; read mandatory provider prerequisites before external tool calls.
+- Inventory file/shell access, version control, engine/editor bridge, screenshots/input, image generation/editing, music/SFX generation, playback/listening, video capture, target devices, model choices and genuine subagent/worktree support.
+- Record each as AVAILABLE, LIMITED, BLOCKED or NOT ASSESSED, including exact tool, version, permissions, cost/limits, data handling and evidence when visible. Store a timestamped project snapshot when it will help future sessions; re-check volatile availability every session.
 - Never assume a particular engine, model, media provider, plugin or MCP server. Load only a matching engine adapter after project markers and exact version are confirmed.
 
 ### 1. Audit and define the next outcome
@@ -117,6 +118,7 @@ Update project state only when a real decision, task status, gate result, baseli
 
 ## Specialist routing
 
+- Host tool, installed Skill and provider discovery: `host-capability-routing`
 - Unknown/existing project: `project-audit`
 - Approved requirements to work orders: `task-planning`
 - Full playable milestone and iteration: `game-loop`

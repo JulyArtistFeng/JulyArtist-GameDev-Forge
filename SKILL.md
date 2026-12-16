@@ -15,6 +15,7 @@ Turn approved design and a verified project baseline into a playable, polished a
 
 ## Route by task
 - Complete new game, project takeover or multi-discipline milestone: `skills/production-orchestrator/SKILL.md`.
+- Discover host tools, installed specialist Skills or select a provider/toolchain: `skills/host-capability-routing/SKILL.md`.
 - Unknown project/takeover: `skills/project-audit/SKILL.md`.
 - Convert approved requirements to tasks: `skills/task-planning/SKILL.md`.
 - Full playable milestone or iterative polish: `skills/game-loop/SKILL.md`.

@@ -95,6 +95,12 @@ At project start, discover rather than assume:
 
 For each capability record AVAILABLE, LIMITED, BLOCKED or NOT ASSESSED, its version/limits, authorization and evidence. Route work by demonstrated capability and cost. A tool's presence does not prove the quality of its output.
 
+## Host capability routing
+
+At intake, inspect the current host's actual tool registry and installed Skill catalog with `host-capability-routing`. Read mandatory provider prerequisite Skills and inspect exact tool schemas before invocation. Record a timestamped `gamedev-host-capabilities/1` snapshot when useful. The snapshot distinguishes discovered, schema-inspected, invoked, output-verified, runtime-verified and human-reviewed states; it is not a permanent guarantee that a connector remains available.
+
+Route optional image, audio, video, 3D, UI design, browser QA, engine runtime, device and packaging providers by measured quality, cost, privacy, rights, latency and verification. No fixed provider roster is assumed. Paid batches, external upload of private assets, account connections and public deployment remain inside explicit authorization boundaries. See [Host Capability Routing](HOST_CAPABILITY_ROUTING.md).
+
 ## Quality and performance metrics
 
 Compare the orchestrator with direct single-agent execution on the same project, task, model/tool permissions and time budget. Measure:
