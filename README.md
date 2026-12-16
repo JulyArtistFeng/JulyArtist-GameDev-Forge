@@ -28,7 +28,7 @@ This is an alpha capability release. Static routing coverage is not a model-rout
 
 - **JulyArtist-GDD-Forge** owns creative direction, mechanics, world, narrative, progression, scope, design QA and approved handoff.
 - **JulyArtist-GameDev-Forge** owns project inspection, architecture review, implementation, art/audio production workflow, engine integration, automated/runtime verification, debugging, performance, builds and release preparation.
-- The shared contract is JulyArtist-GDD-Forge `gdd-handoff/1`. Preserve IDs, hashes, dependencies, acceptance and recovery. Do not rewrite design canon during implementation.
+- The shared contract is [JulyArtist-GDD-Forge `gdd-handoff/1`](docs/DESIGN_HANDOFF.md). Preserve IDs, hashes, dependencies, acceptance and recovery. Do not rewrite design canon during implementation.
 
 ## Visual targets before implementation
 
