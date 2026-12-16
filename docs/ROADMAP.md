@@ -28,7 +28,7 @@
 - Exit gate: one authorized real-project slice passes the visual/audio scorecards on named target hardware with exact build and asset evidence.
 
 ## M2.2 — Production orchestration and project continuity
-**0.5.0-alpha implementation candidate; real-host orchestration gate open.**
+**Repository implementation and CI complete; real-host orchestration gate open.**
 - Added one top-level production orchestrator that sequences the complete lifecycle while preserving JulyArtist-GDD-Forge design authority.
 - Added persistent `gamedev-project-state/1`, dry-run-first bootstrap and gate-dependency validation.
 - Added a signature-experience standard for the first impression, first interaction, short core loop and one memorable moment.

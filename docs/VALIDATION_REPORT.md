@@ -1,4 +1,4 @@
-# JulyArtist-GameDev-Forge 0.4.0-alpha validation report
+# JulyArtist-GameDev-Forge validation report
 
 **Status:** the initial upgrade commit passed the repository CI matrix. This evidence is tied to that exact commit; any later commit must be revalidated.
 
@@ -73,3 +73,16 @@ This CI run validates repository contracts and tests only. It does **not** claim
 - The production pipeline and player-ready gate link to the templates and the build-bound review record.
 
 This remains repository-level validation. It does not claim any real game's art or music has passed human review, actual listening or target-device validation.
+
+
+## 0.5.0-alpha — production orchestrator and persistent project state
+
+- Branch: `upgrade/v0.5.0-super-agent-core`
+- Commit: `615d08df6cedcedaf4eec719daf833783b25f552`
+- GitHub Actions run: [49813639385](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49813639385)
+- Result: **4/4 quality jobs PASS** on Ubuntu/Windows × Python 3.12/3.13; **95 unit tests per job**.
+- Added the top-level `production-orchestrator` Skill, explicit single-agent default and conditional isolated-team mode.
+- Added `gamedev-project-state/1`, JSON schema, example, dry-run-first project bootstrap and gate-dependency validator. The validator rejects unsupported PASS decisions, content-scale approval without its prerequisites and release approval before prior gates pass.
+- Added the signature-experience standard and a showcase/adoption plan.
+- Router audit: 18 total Skills (root + 17 children); 36 static positive/negative cases across 17 child Skills.
+- CI validates repository contracts and bootstrap behavior only. It does **not** validate intended-host routing, true subagent execution, a full game, human playtest, art/audio sign-off or target-device performance. Those remain open gates.
