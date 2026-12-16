@@ -241,3 +241,14 @@ This remains repository-level validation. It does not claim any real game's art 
 - Feature-branch CI for PR #3: [49870183473](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49870183473), **5/5 jobs PASS**, 145 Python tests per matrix job; browser 3 passed/3 skipped.
 - M2.6.1 source-byte verification is now in main. A report with source-root omitted remains explicitly `NOT_REQUESTED`; actual file bytes are only authenticated when a project root is supplied.
 - Real-project adapters, human creative approval, external player sessions, target-device validation and intended-host model benchmark remain open gates.
+
+
+## M3.1 — Project baseline and worktree safety (implementation branch; CI pending)
+
+- Branch: `m3/project-baseline-worktree-safety`.
+- Adds a read-only baseline auditor and `gamedev-project-baseline/1` schema.
+- Captures exact local Git HEAD, branch/upstream, staged/unstaged/untracked/conflicted paths, active Git operations, worktree inventory, project markers, instructions, CI workflows, test entrypoints and manifests.
+- Dirty trees, conflicts, in-progress operations, unavailable Git or failed worktree inventory block isolated task-worktree creation. The tool never edits in place and never mutates Git state.
+- Adds regression tests for clean/dirty state, active rebase, existing worktrees, read-only behavior and non-Git directories.
+- Remote PR/CI inspection remains a separate connector-backed check. No private project code or paths are copied into this public repository.
+- Exact commit CI and PR review are pending; no validation pass is claimed yet.

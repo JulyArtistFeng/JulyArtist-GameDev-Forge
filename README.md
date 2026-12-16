@@ -24,6 +24,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A production orchestrator for complete game lifecycles, persistent project state and capability-aware specialist routing.
 - A host-capability router that discovers actual tools and installed specialist Skills, inspects exact schemas and validates a cost/privacy-aware capability snapshot.
 - A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
+- A read-only project-baseline auditor that captures exact Git state, dirty files, in-progress operations, existing worktrees and engine/project markers before edits; defaults to isolated worktree execution.
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
 - Creative Quality Review for identity, originality, coherence, emotional impact, player agency, memorability and restraint, with an evidence-bound review record and a strict novelty-versus-scope decision.
 - Content Integrity for normalized cross-pack entity/reference checks, declared dependency cycles, localization key parity and asset registry consistency.
@@ -80,6 +81,10 @@ The [production benchmark protocol](docs/PRODUCTION_BENCHMARK_PROTOCOL.md) defin
 ## Release safety
 
 GitHub Actions quality workflows run checks only. They do not create tags, GitHub Releases, upload binaries or deploy demos. A release requires an explicit maintainer action following [Release Process](docs/RELEASE_PROCESS.md), including exact-commit verification and a license/rights review.
+
+## Project baseline safety
+
+Before editing an existing repository, run [Project Baseline Protocol](docs/PROJECT_BASELINE_PROTOCOL.md) and `scripts/audit_project_baseline.py`. The audit is read-only, records exact Git/worktree state and never authorizes in-place edits. Dirty worktrees and in-progress Git operations block mutation.
 
 ## Super-agent operating model
 

@@ -48,11 +48,12 @@ Update project state only when a real decision, task status, gate result, baseli
 
 ### 0. Discover capabilities and establish trust
 
-- Read project instructions, exact repository/commit/dirty state, current design handoff and previous project state.
+- Run `python scripts/audit_project_baseline.py <project-root>` as the first local preflight. Read project instructions, exact repository/commit/branch/upstream/dirty state, active Git operations, existing worktrees, current design handoff and previous project state. Separately inspect remote PRs/CI when the host permits; the local report cannot see them.
 - Invoke `host-capability-routing` to inspect the current host's actual tool registry and installed specialist Skills; read mandatory provider prerequisites before external tool calls.
 - Inventory file/shell access, version control, engine/editor bridge, screenshots/input, image generation/editing, music/SFX generation, playback/listening, video capture, target devices, model choices and genuine subagent/worktree support.
 - Record each as AVAILABLE, LIMITED, BLOCKED or NOT ASSESSED, including exact tool, version, permissions, cost/limits, data handling and evidence when visible. Store a timestamped project snapshot when it will help future sessions; re-check volatile availability every session.
 - Never assume a particular engine, model, media provider, plugin or MCP server. Load only a matching engine adapter after project markers and exact version are confirmed.
+- Before implementation, require `SAFE_TO_CREATE_WORKTREE`, verify the destination does not exist and the task branch is unique, then isolate the work in a new worktree from the exact baseline HEAD. `can_edit_in_place` is always false. If the baseline is dirty, conflicted or mid-operation, preserve it and remain read-only until a safe snapshot/owner decision exists.
 
 ### 1. Audit and define the next outcome
 

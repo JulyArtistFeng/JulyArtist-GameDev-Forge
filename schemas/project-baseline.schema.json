@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gamedev-forge:schema:project-baseline:1",
+  "title": "JulyArtist-GameDev-Forge read-only project baseline",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "generated_at_utc", "project_root", "project_probe", "git", "project_files", "safety", "mutated_files", "scope"],
+  "properties": {
+    "format": {"const": "gamedev-project-baseline/1"},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "project_root": {"type": "string", "minLength": 1},
+    "project_probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "engine", "version", "version_status", "markers"],
+      "properties": {
+        "status": {"enum": ["FOUND", "UNKNOWN", "CONFLICT"]},
+        "engine": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "version_status": {"type": "string"},
+        "markers": {"type": "array", "items": {"type": "object", "required": ["engine", "path"], "properties": {"engine": {"type": "string"}, "path": {"type": "string"}}}}
+      }
+    },
+    "git": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["FOUND", "ABSENT", "BLOCKED"]},
+        "reason": {"type": "string"},
+        "repository_root": {"type": ["string", "null"]},
+        "head": {"type": ["string", "null"]},
+        "branch": {"type": ["string", "null"]},
+        "upstream": {"type": ["string", "null"]},
+        "default_branch": {"type": ["boolean", "null"]},
+        "dirty": {"type": ["boolean", "null"]},
+        "counts": {"type": "object", "properties": {"staged": {"type": "integer", "minimum": 0}, "unstaged": {"type": "integer", "minimum": 0}, "untracked": {"type": "integer", "minimum": 0}, "conflicts": {"type": "integer", "minimum": 0}}},
+        "changes": {"type": "array", "items": {"type": "object", "required": ["path", "kind", "staged", "unstaged", "untracked", "conflict"], "properties": {"path": {"type": "string"}, "kind": {"enum": ["ordinary", "renamed", "unmerged", "untracked"]}, "staged": {"type": "boolean"}, "unstaged": {"type": "boolean"}, "untracked": {"type": "boolean"}, "conflict": {"type": "boolean"}}}},
+        "operations": {"type": "array", "items": {"type": "string"}},
+        "worktrees_status": {"enum": ["FOUND", "BLOCKED"]},
+        "worktrees": {"type": "array", "items": {"type": "object", "required": ["path", "head", "branch", "detached", "bare"], "properties": {"path": {"type": ["string", "null"]}, "head": {"type": ["string", "null"]}, "branch": {"type": ["string", "null"]}, "detached": {"type": "boolean"}, "bare": {"type": "boolean"}}}}
+      }
+    },
+    "project_files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instructions", "ci_workflows", "test_entrypoints", "manifest_files", "asset_roots"],
+      "properties": {
+        "instructions": {"type": "array", "items": {"type": "string"}},
+        "ci_workflows": {"type": "array", "items": {"type": "string"}},
+        "test_entrypoints": {"type": "array", "items": {"type": "string"}},
+        "manifest_files": {"type": "array", "items": {"type": "string"}},
+        "asset_roots": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "can_create_worktree", "can_edit_in_place", "recommended_action", "reasons"],
+      "properties": {
+        "verdict": {"enum": ["SAFE_TO_CREATE_WORKTREE", "BLOCKED_NO_GIT", "BLOCKED_GIT_UNAVAILABLE", "BLOCKED_OPERATION_IN_PROGRESS", "BLOCKED_CONFLICTS", "BLOCKED_DIRTY_WORKTREE", "BLOCKED_WORKTREE_INVENTORY", "BLOCKED"]},
+        "can_create_worktree": {"type": "boolean"},
+        "can_edit_in_place": {"const": false},
+        "recommended_action": {"type": "string"},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "mutated_files": {"const": false},
+    "scope": {"type": "string"}
+  }
+}
