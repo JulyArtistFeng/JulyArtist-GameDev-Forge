@@ -10,7 +10,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Candidate version: `0.5.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
-- Status: alpha; PR #1 (art/audio-first production) and PR #2 (production orchestrator + M2.4–M2.6 quality system) are merged into main. Release remains a separate, explicitly authorized step.
+- Status: alpha; PR #1 (art/audio-first production), PR #2 (production orchestrator + M2.4–M2.6 quality system) and PR #3 (M2.6.1 source-byte verification) are merged into main. Release remains a separate, explicitly authorized step.
 
 ## What 0.5.0-alpha adds
 
