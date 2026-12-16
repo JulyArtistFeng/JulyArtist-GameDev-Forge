@@ -49,7 +49,8 @@ jobs:
 
   browser-game-smoke:
     name: Lumenfall browser smoke (desktop + mobile Chromium)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
