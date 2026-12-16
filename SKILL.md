@@ -1,6 +1,6 @@
 ---
 name: gamedev-forge
-description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for GDD-Forge or permission to change approved design."
+description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for JulyArtist-GDD-Forge or permission to change approved design."
 ---
 
 # JulyArtist-GameDev-Forge 0.4.0-alpha
@@ -9,8 +9,8 @@ Turn approved design and a verified project baseline into a playable, polished a
 
 ## Authority
 1. Read project instructions, branch/status, build entrypoints, tests, saves, asset pipeline and approved design.
-2. Treat user decisions and GDD-Forge `gdd-handoff/1` as design authority. Preserve IDs, hashes, dependencies, acceptance and recovery.
-3. Code is evidence of implementation, not permission to redefine design. Return ambiguity and player-facing deviations to GDD-Forge/user.
+2. Treat user decisions and JulyArtist-GDD-Forge `gdd-handoff/1` as design authority. Preserve IDs, hashes, dependencies, acceptance and recovery.
+3. Code is evidence of implementation, not permission to redefine design. Return ambiguity and player-facing deviations to JulyArtist-GDD-Forge/user.
 4. Keep core engine/model/platform/vendor neutral. Detect actual project and exact tool version; load only the matching adapter.
 
 ## Route by task
@@ -31,7 +31,7 @@ Turn approved design and a verified project baseline into a playable, polished a
 - Frame time, memory, load or thermal budget: `skills/performance/SKILL.md`.
 - Export, package or release candidate: `skills/build-release/SKILL.md`.
 
-Load only relevant specialists, adapters and references. GDD-Forge retains design authority.
+Load only relevant specialists, adapters and references. JulyArtist-GDD-Forge retains design authority.
 
 ## Player-facing demo rule
 For demos shown to players, gameplay scope may be minimal but presentation cannot be postponed. Follow `docs/PLAYER_READY_DEMO_GATE.md`: coherent production-intent art and audio, reusable source assets, a complete small player journey, readable controls and real evidence. Internal greybox is allowed only when explicitly labelled INTERNAL / GREYBOX. Track media in `game-art-manifest/1` and `game-audio-manifest/1`; candidate examples are not approved assets.

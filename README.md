@@ -2,14 +2,14 @@
 
 **AI game-development execution and production Skills — not another GDD generator.**
 
-A modular, engine-neutral Skill system for turning an approved design and verified project baseline into implemented, playable and evidenced game milestones. GDD-Forge remains the design authority; GameDev-Forge owns implementation, production workflow and verification.
+A modular, engine-neutral Skill system for turning an approved design and verified project baseline into implemented, playable and evidenced game milestones. JulyArtist-GDD-Forge remains the design authority; GameDev-Forge owns implementation, production workflow and verification.
 
 ## Current package
 
 - Product: `JulyArtist-GameDev-Forge`
 - Candidate version: `0.4.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
-- Design interface: GDD-Forge `gdd-handoff/1`
+- Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
 - Status: alpha; the upgrade, media-validator hardening and routing-evaluation tooling commits passed the 4-job CI matrix. PR remains open; merge and release are separate steps.
 
 ## What 0.4.0-alpha adds
@@ -20,15 +20,15 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A player-ready demo gate: gameplay scope may be small, but player-facing demos require reusable production-intent art and audio.
 - Engine-neutral game-art-manifest/1 and game-audio-manifest/1 schemas, candidate examples and a validator with path, provenance, rights, disclosure, review and hash checks.
 - 32 static positive/negative routing cases across 16 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
-- Nine new specialists while retaining the seven original execution Skills and existing engine adapters.
+- A focused specialist system covering game-loop orchestration, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
 This is an alpha capability release. Static routing coverage is not a model-routing benchmark. CI success does not prove a commercial game has passed visual, audio, device or human playtesting.
 
 ## Product boundary
 
-- **GDD-Forge** owns creative direction, mechanics, world, narrative, progression, scope, design QA and approved handoff.
+- **JulyArtist-GDD-Forge** owns creative direction, mechanics, world, narrative, progression, scope, design QA and approved handoff.
 - **JulyArtist-GameDev-Forge** owns project inspection, architecture review, implementation, art/audio production workflow, engine integration, automated/runtime verification, debugging, performance, builds and release preparation.
-- The shared contract is GDD-Forge `gdd-handoff/1`. Preserve IDs, hashes, dependencies, acceptance and recovery. Do not rewrite design canon during implementation.
+- The shared contract is JulyArtist-GDD-Forge `gdd-handoff/1`. Preserve IDs, hashes, dependencies, acceptance and recovery. Do not rewrite design canon during implementation.
 
 ## Visual targets before implementation
 
@@ -78,7 +78,7 @@ An adapter's presence does not make its engine mandatory. Fixture runtime does n
 
 1. Open the target game repository and read its own instructions first.
 2. Use `project-audit` to identify the actual baseline, tools, entrypoints, save format and tests.
-3. Supply the approved GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
+3. Supply the approved JulyArtist-GDD-Forge `gdd-handoff/1` package or another explicitly approved specification.
 4. Use `task-planning` to create the next small execution unit.
 5. Load only the matching engine adapter after confirming project markers and exact tool version.
 6. Implement one unit at a time; run the real player journey and record exact evidence.
@@ -107,8 +107,6 @@ The core is engine-, language-, platform-, model- and vendor-neutral. Engine-spe
 
 ## Research, rights and package status
 
-See [research ledger](docs/RESEARCH_LEDGER.md), [rights and provenance policy](docs/RIGHTS_AND_PROVENANCE.md), [roadmap](docs/ROADMAP.md), [definition of done](docs/DEFINITION_OF_DONE.md), [engine adapter contract](docs/ENGINE_ADAPTER_CONTRACT.md), [validation report](docs/VALIDATION_REPORT.md) and [visual validation](docs/VISUAL_VALIDATION.md).
-
-Methods are adapted in original wording and structure; no upstream Skills, prompts, agents, art or audio are copied. Star counts are discovery snapshots, not quality scores.
+See [asset rights and provenance policy](docs/RIGHTS_AND_PROVENANCE.md), [roadmap](docs/ROADMAP.md), [definition of done](docs/DEFINITION_OF_DONE.md), [engine adapter contract](docs/ENGINE_ADAPTER_CONTRACT.md), [validation report](docs/VALIDATION_REPORT.md) and [visual validation](docs/VISUAL_VALIDATION.md).
 
 No distribution license has been selected. Public visibility is not a license grant. See [LICENSE_STATUS.md](LICENSE_STATUS.md).

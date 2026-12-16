@@ -30,7 +30,7 @@ Turn approved visual direction into consistent, reusable, technically valid prod
 Updated manifest, normalized assets, import settings, preview sheet, in-game captures, provenance/rights and per-asset status.
 
 ## Boundaries
-- GDD-Forge/user owns creative direction. Escalate missing decisions.
+- JulyArtist-GDD-Forge/user owns creative direction. Escalate missing decisions.
 - Do not include unlicensed art, protected characters, fonts or asset packs.
 - A concept image, contact sheet or unimported sprite is not a finished game asset.
 - Never present temporary greybox art as production art or a player-ready demo.

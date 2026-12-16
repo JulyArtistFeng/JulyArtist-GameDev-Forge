@@ -9,13 +9,13 @@ description: "Coordinates an approved game implementation through playable build
 Turn an approved design and a real project into a game a player can launch, understand, enjoy and replay. This workflow owns implementation sequencing and experience iteration, not game-design authority.
 
 ## Required inputs
-- A verified project baseline and current approved design handoff, preferably GDD-Forge gdd-handoff/1.
+- A verified project baseline and current approved design handoff, preferably JulyArtist-GDD-Forge gdd-handoff/1.
 - Target platforms, available build/runtime tools and device constraints.
 - A bounded milestone or iteration budget. If none is given, state a small default budget.
 - A player-facing quality target.
 
 ## Procedure
-1. Confirm the handoff, project revision, engine/version and launch path. Return missing mechanics, art direction, narrative or scope decisions to GDD-Forge/user.
+1. Confirm the handoff, project revision, engine/version and launch path. Return missing mechanics, art direction, narrative or scope decisions to JulyArtist-GDD-Forge/user.
 2. Read the complete applicable design and amendments. Select a representative player journey, not merely a menu or isolated code path.
 3. Build the smallest meaningful playable slice. Gameplay scope may be small, but a demo shown to players must preserve approved presentation quality: production-intent art and audio, coherent and reusable; disposable placeholders are internal-only.
 4. Load only relevant specialists: asset-production, audio-design, game-feel, game-ui-ux, technical-art, implementation, test-engineering and gameplay-verification.

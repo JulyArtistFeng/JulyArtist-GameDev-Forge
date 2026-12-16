@@ -13,7 +13,7 @@
       "skill": "project-audit",
       "polarity": "negative",
       "prompt": "Invent a new game concept and write the full GDD, story and progression from scratch.",
-      "rationale": "GDD authorship belongs to GDD-Forge, not the read-only engineering audit."
+      "rationale": "GDD authorship belongs to JulyArtist-GDD-Forge, not the read-only engineering audit."
     },
     {
       "id": "plan-approved-feature",
@@ -27,7 +27,7 @@
       "skill": "task-planning",
       "polarity": "negative",
       "prompt": "The combat system is not designed yet. Decide the new combat rules and write the player-facing mechanics.",
-      "rationale": "This is a design decision and must return to GDD-Forge or the user."
+      "rationale": "This is a design decision and must return to JulyArtist-GDD-Forge or the user."
     },
     {
       "id": "implement-bounded-task",

@@ -20,7 +20,7 @@ Find omissions, regressions and design-to-implementation drift that the implemen
 4. Inspect diff read-only. Trace high-risk paths through state, persistence, lifecycle, recovery, input, visuals and audio as relevant.
 5. Challenge plausible wrong implementations with tests/repros. A finding is verified only when an observed command/result or code path supports it; unexecuted concerns remain risks.
 6. Check evidence belongs to exact revision/build and test runner can fail.
-7. Report severity, requirement ID, file/symbol, evidence, impact and smallest remedy. Separate verified findings, risks and questions for GDD-Forge/user.
+7. Report severity, requirement ID, file/symbol, evidence, impact and smallest remedy. Separate verified findings, risks and questions for JulyArtist-GDD-Forge/user.
 8. Do not modify implementation. Return findings for a separate fix and rerun.
 
 ## Independence
@@ -34,4 +34,4 @@ Review setup/independence, reconstructed requirement map, findings, risks, omitt
 ## Boundaries
 - Read-only: never commit, push, merge or fix findings.
 - Do not invent test output or player feedback.
-- Do not approve design deviations reserved for user/GDD-Forge.
+- Do not approve design deviations reserved for user/JulyArtist-GDD-Forge.

@@ -1,10 +1,10 @@
 # Roadmap and milestone gates
 
 ## M0 — Product boundary
-**Complete.** GDD-Forge owns design and gdd-handoff/1. GameDev-Forge owns implementation/verification. Package remains unlicensed pending owner choice.
+**Complete.** JulyArtist-GDD-Forge owns design and gdd-handoff/1. GameDev-Forge owns implementation/verification. Package remains unlicensed pending owner choice.
 
-## M1 — Research and selective distillation
-**Initial research and 2026-12-16 refresh recorded; ongoing.** Current targeted research includes awesome-gamedev-agent-skills, PStack, game-dev-skills, Agentic Gamedev Skills and Claude-Code-Game-Studios. The ledger records commits, observed licenses, selected methods, rejected practices and original adaptations. Methods only; no wholesale upstream copying.
+## M1 — Product requirements and quality system
+**Complete for the current alpha scope.** The repository maintains its own product requirements, focused Skills, executable contracts, regression tests, quality gates and evidence-based validation. Continue improving these against real project outcomes.
 
 ## M2 — Core execution and production Skills
 **0.4.0-alpha implementation included; exit gate open.**

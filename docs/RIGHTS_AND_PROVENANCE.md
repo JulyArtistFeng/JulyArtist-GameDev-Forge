@@ -1,31 +1,33 @@
-# Rights, provenance and source handling
+# Asset rights and provenance
 
-## Default rule: methods only
+## Purpose
 
-Researching an open-source project does not authorize copying its code, complete Skill text, agent persona files, prompt libraries, templates, examples, images, audio, fonts, models, weights or branding. JulyArtist-GameDev-Forge expresses selected engineering ideas in original instructions, examples and tests.
+Track the origin, permissions and review status of game-project assets created, commissioned, generated, purchased or supplied by the project owner. This policy applies to art, animation, audio, music, fonts, models, textures, source files and other shipped media.
 
-## Required source record
+## Required asset record
 
-For each source used in research, record:
+For every shipped or candidate asset, record as applicable:
 
-- canonical repository URL and exact commit SHA;
-- retrieval date and relevant files/sections inspected;
-- observed repository license and whether the repository is archived;
-- capability claim versus independently verified behavior;
-- the transferable method selected;
-- what was deliberately rejected;
-- the original JulyArtist-GameDev-Forge adaptation and its own test.
+- stable asset ID and exact source/output paths;
+- creator, supplier or generation method;
+- source URL or purchase/commission reference where applicable;
+- license, permission, attribution and redistribution requirements;
+- edits, derivatives and dependencies;
+- AI-generation disclosure where required by platform or law;
+- current file hash and the exact build that contains it;
+- review state, reviewer and evidence.
 
-Star counts are time-stamped discovery signals only. They do not establish quality, maintenance, compatibility or performance.
+## Approval rules
 
-## If code reuse is ever proposed
+- Unknown or incomplete permissions remain `review_required`.
+- A public URL, free download, generated output or successful import does not establish commercial rights.
+- Preserve required notices and attribution.
+- Do not ship protected characters, unlicensed music, recordings, fonts, models or asset packs.
+- Separate technical validation from artistic review and legal-rights review. Passing one does not imply the others.
+- Keep source files and reproducible generation parameters where permitted and practical.
 
-Do not silently copy it. First inspect the exact file, license at the relevant commit, notices, dependencies and compatibility. Record provenance and preserve required notices. If license status is missing, ambiguous or incompatible, write an original implementation instead. This initial package contains no third-party code.
+## Product and dependency boundaries
 
-## Vendor and engine neutrality
+The core must not require one model provider, IDE, agent runtime, engine, language, package manager or proprietary command. Optional adapters are selected from the target project's evidence and tested against the stated version.
 
-The core must not require one model provider, IDE, agent runtime, engine, language, package manager or proprietary command. Optional adapters may document exact versioned commands and dependencies. They must be selected from the target project's evidence and tested in that environment.
-
-## Private user-owned references
-
-`complete-game-production` is a private user-owned predecessor and is not an external dependency. Its repository is left unchanged. GDD-Forge is a separate public design-side product; JulyArtist-GameDev-Forge consumes its handoff contract but does not merge repositories.
+JulyArtist-GDD-Forge is the design-side product. JulyArtist-GameDev-Forge consumes its approved `gdd-handoff/1` contract while retaining separate repositories and responsibilities.
