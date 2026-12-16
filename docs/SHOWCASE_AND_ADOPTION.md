@@ -6,9 +6,9 @@ Present JulyArtist-GameDev-Forge as an engine-neutral game-production orchestrat
 
 ## First proof project: LUMENFALL — The Last Tide
 
-A compact original browser-playable vertical slice now exists at `showcase/lumenfall/`. It includes a complete objective loop, keyboard and touch controls, enemy pressure, dash/light-pulse verbs, a signature sky-whale reveal, beacon activation and ending/retry. It uses authored Canvas illustration and procedural Web Audio; no external runtime assets are loaded.
+A compact original browser-playable sample is included at `showcase/lumenfall/`. It demonstrates a complete objective loop, keyboard and touch controls, dash/light-pulse verbs, drifting hazards, three echo fragments, a beacon interaction, a signature sky-whale reveal, and ending/retry. It uses authored Canvas illustration and procedural Web Audio; no external runtime assets are loaded.
 
-The sample has been exercised in Chromium with a real keyboard-driven route that collected all three echoes and activated the beacon without losing a lantern heart. Automated browser checks cover title/start, movement, pause/resume, the full objective/ending flow, mobile interaction and external-request absence. This is evidence for this small browser sample only. Human art/audio approval, listening review, wider player response and target-device performance remain NOT ASSESSED. No live hosting or public deployment is claimed.
+The repository includes a Playwright smoke suite for the desktop journey, pause/resume, mobile touch movement, browser errors and unexpected external requests. The exact CI result must be linked to the commit that ran it. A test definition is not proof of a passing run, and a browser smoke pass is not a human art/audio review.
 
 ## The next public proof
 
