@@ -109,8 +109,8 @@ GitHub Actions checks Ubuntu/Windows and Python 3.12/3.13. These checks validate
 
 The core is engine-, language-, platform-, model- and vendor-neutral. Engine-specific guidance belongs in optional adapters under `adapters/`, with exact version detection and version-matched official references. Never auto-upgrade an engine or silently change a project's engine, language, platform, renderer, build system or dependencies.
 
-## Research, rights and package status
+## Rights and license
 
 See [asset rights and provenance policy](docs/RIGHTS_AND_PROVENANCE.md), [roadmap](docs/ROADMAP.md), [definition of done](docs/DEFINITION_OF_DONE.md), [engine adapter contract](docs/ENGINE_ADAPTER_CONTRACT.md), [validation report](docs/VALIDATION_REPORT.md) and [visual validation](docs/VISUAL_VALIDATION.md).
 
-No distribution license has been selected. Public visibility is not a license grant. See [LICENSE_STATUS.md](LICENSE_STATUS.md).
+The original materials in this repository are released under the **MIT License**. The license applies only to original JulyArtist-GameDev-Forge materials; linked or referenced third-party projects and materials retain their own licenses and terms. See [LICENSE](LICENSE) and [LICENSE_STATUS.md](LICENSE_STATUS.md).

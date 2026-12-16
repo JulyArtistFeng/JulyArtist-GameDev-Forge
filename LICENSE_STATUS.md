@@ -1,5 +1,13 @@
 # License status
 
-The owner created this repository with public visibility. No distribution license has been selected and no `LICENSE` file is present. Public visibility is not permission to reuse, modify, redistribute, sublicense or incorporate the package into another product; the default copyright rules apply.
+**Selected license:** MIT License  
+**Repository visibility:** Public  
+**Copyright holder:** JulyArtistFeng  
+**Copyright year:** 2026  
+**License file:** `LICENSE` (repository root)
 
-The repository contains its own Skills, documentation, examples, schemas, tests and validator code. Do not add a license until the owner explicitly chooses one after reviewing the package's intended use and distribution model.
+The owner has selected the MIT License for the original materials in this repository. The license permits use, copying, modification, merging, publication, distribution, sublicensing and sale, provided the copyright and permission notice are retained in copies or substantial portions.
+
+The license applies to original Skills, documentation, examples, schemas, tests and validator code in this repository. It does not relicense third-party projects or materials merely linked or referenced here; their own licenses and terms remain in force.
+
+See [LICENSE](LICENSE) for the complete terms and [docs/RIGHTS_AND_PROVENANCE.md](docs/RIGHTS_AND_PROVENANCE.md) for asset rights and provenance rules.

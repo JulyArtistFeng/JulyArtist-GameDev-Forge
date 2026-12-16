@@ -1,5 +1,11 @@
 # Asset rights and provenance
 
+## License scope
+
+The original materials in this repository are released under the MIT License. See the root `LICENSE` file for the complete terms and copyright notice.
+
+The MIT grant applies to original JulyArtist-GameDev-Forge materials in this repository. It does not relicense third-party repositories, documents, code, assets or other materials merely linked, named or referenced here. Their own licenses and terms continue to apply. Third-party names and trademarks are not granted by this license.
+
 ## Purpose
 
 Track the origin, permissions and review status of game-project assets created, commissioned, generated, purchased or supplied by the project owner. This policy applies to art, animation, audio, music, fonts, models, textures, source files and other shipped media.
