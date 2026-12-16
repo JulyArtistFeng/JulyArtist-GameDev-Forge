@@ -73,3 +73,15 @@ This CI run validates repository contracts and tests only. It does **not** claim
 - The production pipeline and player-ready gate link to the templates and the build-bound review record.
 
 This remains repository-level validation. It does not claim any real game's art or music has passed human review, actual listening or target-device validation.
+
+
+## 0.5.0-alpha — latest branch-head verification
+
+- Exact branch-head commit: `7a866e03a3921fa501dc842cb9189905c53fc787`.
+- GitHub Actions run: [49843517630](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843517630).
+- Result: **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus Lumenfall desktop/mobile Chromium smoke.
+- Python suite: **105 tests PASS** in each Python matrix job. Skill audit, 38-case static routing coverage audit, adapter audit, project probe, task/state/capability/media manifest validators and JSON parsing passed.
+- Browser smoke: **3 passed, 3 skipped**. The 3 skipped cases are project-filtered tests for the opposite viewport; desktop and mobile each ran the relevant journey. Do not describe this as six executed passing tests.
+- Browser artifact: [Lumenfall Playwright diagnostics](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49843517630/artifacts/17020203928).
+- This is repository CI and a browser showcase only. Intended-host routing, human art/audio sign-off, listening review, independent external player feedback, physical target-device performance and a commercial game build remain NOT ASSESSED.
+- Release safety: CI is verification-only; no tag, GitHub Release or deployment is created by a quality pass.
