@@ -41,7 +41,7 @@ Score each applicable dimension from 1–5 and cite concrete evidence. Scores ar
 
 Use 1 = absent/contradictory, 2 = weak, 3 = functional but familiar, 4 = distinctive and effective, 5 = exceptional with clear evidence. Do not award a 5 from aspiration or concept prose alone. Do not average away a severe weakness in identity, coherence, agency or readability.
 
-## Review loop
+## Procedure — Review loop
 
 1. Read the complete approved design and amendments; identify the intended player, emotional promise, signature experience, non-negotiables and explicit exclusions.
 2. Inspect references only to understand the design lineage. Separate genre conventions, inspiration and the project's own contribution. Do not copy protected expression or use a reference as a substitute for a design decision.
