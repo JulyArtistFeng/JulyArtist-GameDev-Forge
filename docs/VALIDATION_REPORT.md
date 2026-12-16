@@ -174,3 +174,13 @@ This remains repository-level validation. It does not claim any real game's art 
 - Added a scope-aware creative critique Skill and `creative-quality-review/1` evidence record, strict validator, synthetic example and regression tests.
 - Added two routing cases and updated the root router, README and roadmap. This is an AI review workflow, not approved creative canon or proof of market/player appeal.
 - New-head CI is pending; no real-project creative review or human sign-off is claimed.
+
+
+## M2.5 — Creative quality review and benchmark extension
+
+- Added `creative-quality-review` with a seven-dimension scorecard, evidence-bound `creative-quality-review/1` schema, example, validator and regression tests. It limits recommendations to three, requires player-value/identity-fit/effort/risk/simplification/validation rationale, and preserves JulyArtist-GDD-Forge as design authority.
+- Extended the production benchmark from three to four cases with a deliberately simple game scenario that tests meaningful novelty versus restraint. Added human playtest, creative quality and scope discipline as explicit score dimensions.
+- Updated the orchestrator's creative-review routing and benchmark results template.
+- Latest verified preceding commit: `45ebf5dafbe92c95e962d574573b18d15f176708`; Actions run [49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414): **5/5 jobs PASS**, 121 Python tests per matrix job.
+- M2.5 exact head at time of writing: `556f142de50e90b8c57e6e649eb4ee7db6e10023`. Its own CI has not yet been returned. Do not treat the preceding run as validation of M2.5.
+- No real project was evaluated by this new Skill; the example is synthetic and AI review is not human/player approval.

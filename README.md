@@ -14,7 +14,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 
 ## What 0.5.0-alpha adds
 
-- Latest pre-integration orchestrator CI: 5/5 jobs PASS — four OS/Python matrix jobs and one desktop/mobile Chromium job. The Python matrix ran 105 unit tests per job; browser smoke reported 3 passed and 3 skipped (viewport-filtered cases). See [validation report](docs/VALIDATION_REPORT.md).
+- Latest verified pre-M2.5 head (`45ebf5d`): [CI 49858039414](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49858039414), 5/5 jobs PASS across Ubuntu/Windows × Python 3.12/3.13 plus desktop/mobile Chromium. Python suite: 121 tests per matrix job. The subsequent creative-review and benchmark additions require their own exact-head CI run.
 
 - Game Loop for playable milestones, newcomer journeys and bounded iteration.
 - Asset production, audio design, game feel, technical art and game UI/UX.
@@ -25,6 +25,7 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - A host-capability router that discovers actual tools and installed specialist Skills, inspects exact schemas and validates a cost/privacy-aware capability snapshot.
 - A project-state schema, safe dry-run/bootstrap utility and gate-dependency validator.
 - A signature-experience standard for the first 10 seconds, first interaction, first 3–5-minute loop and one memorable moment.
+- Creative Quality Review for identity, originality, coherence, emotional impact, player agency, memorability and restraint, with an evidence-bound review record and a strict novelty-versus-scope decision.
 - 44 static positive/negative routing cases across 21 child Skills, plus a human-adjudicated intended-host evaluation protocol and scorer.
 - A focused production system covering end-to-end orchestration, game-loop execution, art/audio production, game feel, technical art, UI/UX, architecture, testing and independent review.
 
