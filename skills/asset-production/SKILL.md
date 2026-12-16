@@ -17,7 +17,7 @@ Turn approved visual direction into consistent, reusable, technically valid prod
 ## Procedure
 1. Inspect existing assets, style references, import settings, naming and in-game scale. Preserve approved direction.
 2. Convert direction into concrete invariants: silhouette, view, shape language, palette, edge treatment, value range, lighting, detail density, animation and scale.
-3. Create/update a game-art-manifest/1 before batch production. Give each asset stable ID, path, dimensions, frames, pivot, source, rights, production and review state.
+3. Create/update a game-art-manifest/1 before batch production. Give each asset stable ID, path, dimensions, frames, pivot, source, rights, production and review state. When one generator script or atlas produces multiple logical assets, add a unique asset_key per output so the source file can be shared without collapsing asset identity.
 4. Approve a representative seed asset/style board at actual gameplay size against a real background.
 5. Produce related assets as controlled families using approved references. Keep proportions and palette stable.
 6. Normalize deterministically: crop, resize, anchor, slice, name, compress, inspect alpha, palette and seams. Validate animation bounds.

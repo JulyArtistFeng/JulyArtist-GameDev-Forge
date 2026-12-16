@@ -80,17 +80,17 @@ jobs:
                 const body = [
                   '## JulyArtist-GameDev-Forge v0.4.0-alpha',
                   '',
-                  '- Consume or complete the target views before feature coding.',
-                  '- Measure actor, icon and glyph proportions alongside actual data limits.',
-                  '- Bind selected images to separate live comparisons with visual_targets.py.',
-                  '- Validated on Windows and Linux with Python 3.12 and 3.13.',
+                  '- 16 focused child Skills for approved-design implementation, production and verification.',
+                  '- Game Loop for small playable milestones, ordinary-control journeys and bounded iteration.',
+                  '- Asset and audio workflows with provenance, review states and engine-neutral manifests.',
+                  '- Player-facing demo gate: small gameplay scope is acceptable; disposable placeholder art/audio is not.',
                   '',
-                  'Evidence is limited to the tested models, fixtures and reviews. No human playtest, device benchmark or general speedup is claimed.',
-                  'Private game design documents are excluded. This repository release does not install a personal Skill automatically.',
+                  '- 32 static positive/negative routing cases across 16 Skills.',
+                  'This is an alpha Skill package. Static routing cases are not a model-routing benchmark.',\n                  'No full commercial game, human playtest, listening review, target-device performance or store release is claimed.',\n                  'The package does not install a personal Skill automatically. No distribution license has been selected.',
                   '',
                   `Validated commit: ${context.sha}`,
                   `CI: https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`,
-                  'See docs/VISUAL_VALIDATION.md for evidence and limits.'
+                  'See docs/VALIDATION_REPORT.md and docs/ROADMAP.md for evidence and remaining gates.'
                 ].join('\n');
                 release = (await github.rest.repos.createRelease({
                   ...repo, tag_name: tag, target_commitish: context.sha,

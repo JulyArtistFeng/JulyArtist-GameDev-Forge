@@ -4,32 +4,249 @@
   "title": "Game audio asset manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "project_id", "design_revision", "assets"],
+  "required": [
+    "format",
+    "project_id",
+    "design_revision",
+    "assets"
+  ],
   "properties": {
-    "format": {"const": "game-audio-manifest/1"},
-    "project_id": {"type": "string", "minLength": 1},
-    "design_revision": {"type": "string", "minLength": 1},
-    "assets": {"type": "array", "minItems": 1, "items": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "category", "path", "sha256", "source", "license", "duration_ms", "sample_rate_hz", "channels", "loop", "bus", "placeholder", "production_state", "playback_review", "mix_review", "ai_disclosure"],
-      "properties": {
-        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
-        "category": {"enum": ["music", "sfx", "ambience", "voice", "ui"]},
-        "path": {"type": "string", "minLength": 1},
-        "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
-        "source": {"type": "object", "required": ["kind", "ai_generated"], "properties": {"kind": {"enum": ["generated", "authored", "licensed", "procedural"]}, "ai_generated": {"type": "boolean"}, "tool": {"type": "string"}, "source_url": {"type": "string"}}},
-        "license": {"type": "object", "required": ["status", "basis"], "properties": {"status": {"enum": ["original_work", "licensed", "public_domain", "review_required", "restricted"]}, "basis": {"type": "string"}, "attribution": {"type": ["string", "null"]}, "source_url": {"type": ["string", "null"]}}},
-        "duration_ms": {"type": "integer", "minimum": 1},
-        "sample_rate_hz": {"type": "integer", "minimum": 8000},
-        "channels": {"type": "integer", "minimum": 1, "maximum": 8},
-        "loop": {"type": "boolean"},
-        "bus": {"type": "string", "minLength": 1},
-        "placeholder": {"type": "boolean"},
-        "production_state": {"enum": ["draft", "candidate", "approved", "deprecated"]},
-        "playback_review": {"enum": ["not_assessed", "pass", "fail"]},
-        "mix_review": {"enum": ["not_assessed", "pass", "fail"]},
-        "ai_disclosure": {"enum": ["not_applicable", "review_required", "disclosed"]}
+    "format": {
+      "const": "game-audio-manifest/1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "design_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "path",
+          "sha256",
+          "source",
+          "license",
+          "duration_ms",
+          "sample_rate_hz",
+          "channels",
+          "loop",
+          "bus",
+          "placeholder",
+          "production_state",
+          "playback_review",
+          "mix_review",
+          "ai_disclosure"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "category": {
+            "enum": [
+              "music",
+              "sfx",
+              "ambience",
+              "voice",
+              "ui"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "kind",
+              "ai_generated"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "generated",
+                  "authored",
+                  "licensed",
+                  "procedural"
+                ]
+              },
+              "ai_generated": {
+                "type": "boolean"
+              },
+              "tool": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "generated"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "ai_generated": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "ai_generated",
+                    "tool"
+                  ]
+                }
+              }
+            ]
+          },
+          "license": {
+            "type": "object",
+            "required": [
+              "status",
+              "basis"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "original_work",
+                  "licensed",
+                  "public_domain",
+                  "review_required",
+                  "restricted"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "attribution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sample_rate_hz": {
+            "type": "integer",
+            "minimum": 8000
+          },
+          "channels": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "placeholder": {
+            "type": "boolean"
+          },
+          "production_state": {
+            "enum": [
+              "draft",
+              "candidate",
+              "approved",
+              "deprecated"
+            ]
+          },
+          "playback_review": {
+            "enum": [
+              "not_assessed",
+              "pass",
+              "fail"
+            ]
+          },
+          "mix_review": {
+            "enum": [
+              "not_assessed",
+              "pass",
+              "fail"
+            ]
+          },
+          "ai_disclosure": {
+            "enum": [
+              "not_applicable",
+              "review_required",
+              "disclosed"
+            ]
+          },
+          "asset_key": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "production_state": {
+                  "const": "approved"
+                },
+                "source": {
+                  "properties": {
+                    "ai_generated": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "ai_generated"
+                  ]
+                }
+              },
+              "required": [
+                "production_state",
+                "source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ai_disclosure": {
+                  "const": "disclosed"
+                }
+              }
+            }
+          }
+        ]
       }
-    }}
+    }
   }
 }
