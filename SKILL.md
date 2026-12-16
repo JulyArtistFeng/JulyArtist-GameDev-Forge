@@ -1,9 +1,9 @@
 ---
 name: gamedev-forge
-description: "Execute approved game designs in an existing or new game project: inspect the project, plan bounded implementation tasks, code, test, debug, profile, build and prepare delivery. Use when the user asks to implement, fix, verify, optimize or package a game. Do not use as a replacement for GDD-Forge or to invent or silently change approved game design."
+description: "Execute approved game designs in an existing or new game project: inspect the project, create and verify reference screens before visual implementation, plan bounded implementation tasks, code, test, debug, profile, build and prepare delivery. Use when the user asks to implement, fix, verify, optimize or package a game. Do not use as a replacement for GDD-Forge or to invent or silently change approved game design."
 ---
 
-# JulyArtist-GameDev-Forge 0.2.0-alpha
+# JulyArtist-GameDev-Forge 0.3.0-alpha
 
 JulyArtist-GameDev-Forge turns approved design and a real project baseline into verified implementation work. It is an execution skill system, not a game engine, a code generator that ignores project context, or a second GDD authoring system.
 
@@ -36,6 +36,8 @@ JulyArtist-GameDev-Forge turns approved design and a real project baseline into 
 Load only the relevant Skill, the matching engine adapter when needed, and directly needed references. Do not read the whole library for a small task.
 
 ## Default execution loop
+
+**Before coding features or a visual overhaul**, inspect the whole design and amendments, then follow [visual targets](docs/VISUAL_TARGETS.md). Reuse selected views if current. Generate and inspect missing full-screen images yourself for the actual route, including exploration, operation screens, the main encounter and outcome as applicable. Account for end-state occupancy, expansion, projected actor positions and sizes, icon ink, type and hit bounds. Check the target against the design and the user's priorities, correct mismatches and carry it into task acceptance. Do not require routine user approval. Respect text-only and technical-only requests. Compare the same states in the actual build and repair drift before delivery.
 
 1. **Baseline:** identify the exact repository, commit, engine/version, target platform, working-tree changes, and relevant design units. Preserve uncommitted user work.
 2. **Scope:** define one observable player-facing or engineering outcome, in-scope files/systems, exclusions, dependencies, risk, and rollback point.

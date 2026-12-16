@@ -7,6 +7,8 @@ description: "Creates and verifies reproducible game builds, packages and releas
 
 ## Procedure
 
+Keep design-only boards, fixtures and private reference art outside the player package. Relate [visual reviews](../../docs/VISUAL_TARGETS.md) to this build and test the installed route again.
+
 1. Read project build instructions and detect the actual engine/toolchain version, dependency locks, target platforms, signing requirements and output layout.
 2. Record the source commit, working-tree diff, configuration, environment, build command and required inputs. Preserve local changes.
 3. Build from a clean or explicitly documented workspace. Do not claim reproducibility if undeclared local state is required.

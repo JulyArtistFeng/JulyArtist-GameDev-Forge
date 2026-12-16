@@ -11,6 +11,8 @@ Prove the agreed behavior at the level where the player or downstream system exp
 
 ## Procedure
 
+For visual changes, compare the [selected targets](../../docs/VISUAL_TARGETS.md) to actual captures at the matching viewport. Include peak occupancy, first overflow, largest text, navigation, poses and effects across time. Repair drift, replay and retain evidence for the built revision.
+
 1. Bind the check to an exact source revision, build ID and test environment. Record relevant engine/runtime versions.
 2. Translate each acceptance criterion into an observable check. Identify expected state before input, the actual input, expected state/feedback after input, and recovery behavior.
 3. Choose the minimum sufficient layers: static/schema, unit, integration, headless smoke, runtime journey, visual/audio review, target device, human playtest. State what each layer cannot prove.

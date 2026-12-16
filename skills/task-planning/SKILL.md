@@ -17,6 +17,8 @@ Create an executable plan from approved design without taking ownership of desig
 
 ## Procedure
 
+Read the complete applicable design and amendments before planning visual work. Generate and inspect the missing [target views](../../docs/VISUAL_TARGETS.md) first. Record sparse and peak states, data limits, image IDs, composition and input tolerances on the task.
+
 1. Select one player-visible or engineering outcome that matters now. Do not plan the entire game if only the next milestone is authorized.
 2. Map the outcome to source handoff unit IDs and acceptance criteria. Preserve the exact design wording and stable identifiers.
 3. Split work into tasks that each change one coherent behavior or dependency. Each task must name objective, scope, excluded scope, dependencies, likely files/systems, risk, rollback point and owner.

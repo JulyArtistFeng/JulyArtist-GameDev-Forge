@@ -40,3 +40,75 @@ jobs:
         run: python scripts/validate_dev_task.py examples/dev-task.json
       - name: Parse JSON artifacts
         run: python -c "import json,pathlib; files=list(pathlib.Path('.').rglob('*.json')); [json.loads(p.read_text(encoding='utf-8')) for p in files if '.git' not in p.parts and '__pycache__' not in p.parts]; print(f'Validated {len(files)} JSON files')"
+
+  publish_release:
+    name: Publish v0.3.0-alpha after quality gates
+    needs: python-quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[release v0.3.0-alpha]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish exact validated commit
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const tag = 'v0.3.0-alpha';
+            const repo = context.repo;
+            async function publishOnce() {
+              const head = await github.rest.git.getRef({...repo, ref: 'heads/main'});
+              if (head.data.object.sha !== context.sha) {
+                throw new Error('Main moved after this run; refusing to release a stale head.');
+              }
+              try {
+                const ref = await github.rest.git.getRef({...repo, ref: `tags/${tag}`});
+                if (ref.data.object.type !== 'commit' || ref.data.object.sha !== context.sha) {
+                  throw new Error('Existing release tag points elsewhere; it will not be overwritten.');
+                }
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              let release;
+              try {
+                release = (await github.rest.repos.getReleaseByTag({...repo, tag})).data;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                const body = [
+                  '## JulyArtist-GameDev-Forge v0.3.0-alpha',
+                  '',
+                  '- Consume or complete the target views before feature coding.',
+                  '- Measure actor, icon and glyph proportions alongside actual data limits.',
+                  '- Bind selected images to separate live comparisons with visual_targets.py.',
+                  '- Validated on Windows and Linux with Python 3.12 and 3.13.',
+                  '',
+                  'Evidence is limited to the tested models, fixtures and reviews. No human playtest, device benchmark or general speedup is claimed.',
+                  'Private game design documents are excluded. This repository release does not install a personal Skill automatically.',
+                  '',
+                  `Validated commit: ${context.sha}`,
+                  `CI: https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`,
+                  'See docs/VISUAL_VALIDATION.md for evidence and limits.'
+                ].join('\n');
+                release = (await github.rest.repos.createRelease({
+                  ...repo, tag_name: tag, target_commitish: context.sha,
+                  name: 'JulyArtist-GameDev-Forge v0.3.0-alpha', body, draft: false,
+                  prerelease: true, make_latest: 'false'
+                })).data;
+              }
+              return release;
+            }
+            let release;
+            for (let attempt = 0; attempt < 3; attempt++) {
+              try {
+                // After a lost response, check the current branch, tag and release again.
+                release = await publishOnce();
+                break;
+              } catch (error) {
+                const retry = error.message === 'fetch failed' ||
+                  [408, 500, 502, 503, 504].includes(error.status);
+                if (!retry || attempt === 2) throw error;
+                core.warning('Temporary error publishing release. Checking repository state again.');
+                await new Promise(resolve => setTimeout(resolve, 3000 * (attempt + 1)));
+              }
+            }
+            core.info(`Published release: ${release.html_url}`);
+            await core.summary.addLink('JulyArtist-GameDev-Forge v0.3.0-alpha', release.html_url).write();

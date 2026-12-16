@@ -13,6 +13,8 @@ description: "Implements one bounded game-development task against an existing p
 
 ## Procedure
 
+Before feature coding, open [visual targets](../../docs/VISUAL_TARGETS.md) for the matching revision. Generate and review missing views for visual work. Reuse current approved ones. Separate mutable controls and data from painted backgrounds. Use real population limits, typography, icon bounds and projected scale.
+
 1. Read the relevant source and tests before editing. Trace the real data/state path and identify the owning source of truth.
 2. Reproduce current behavior or add a failing test where practical. Record the initial state and the smallest observable symptom.
 3. Implement the smallest root-cause change. Preserve stable IDs, save compatibility, existing architecture and user changes. Avoid unrelated formatting or refactoring.

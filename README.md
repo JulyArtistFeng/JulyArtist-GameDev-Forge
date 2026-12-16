@@ -4,6 +4,12 @@
 
 JulyArtist-GameDev-Forge is a modular, engine-neutral skill system for turning an approved game design and a verified project baseline into bounded implementation tasks, working code, meaningful tests, reproducible builds, and honest delivery evidence.
 
+## Visual targets before implementation
+
+先通读设计，生成并检视真实的画面参考图。识别正式容量、角色位置、图标和文字尺度。开发后用相同视口与玩家操作复查，返工后再次运行。两套工具共用 [画面交接与复查格式](docs/VISUAL_TARGETS.md)。
+
+Use the [visual targets guide](docs/VISUAL_TARGETS.md) after whole-design review and before game feature work. Carry the selected frames, layout tolerances and data limits into the first task. Recheck in the running build. See the [validation limits](docs/VISUAL_VALIDATION.md).
+
 ## Product boundary
 
 - **GDD-Forge** owns game design: creative intent, mechanics, world, narrative, GDD, design QA, scope, and the approved design handoff.
@@ -15,7 +21,7 @@ JulyArtist-GameDev-Forge is a modular, engine-neutral skill system for turning a
 ## Current package status
 
 - Product: `JulyArtist-GameDev-Forge`
-- Version: `0.2.0-alpha`
+- Version: `0.3.0-alpha`
 - M0: independent product boundary established; repository created by the owner.
 - M1: initial competitor research and method-only distillation recorded.
 - M2: seven engine-neutral execution Skills, task contract, route-coverage checks, and a model-routing evaluation protocol are included. Intended-host model evaluation and real-project evidence remain open.
