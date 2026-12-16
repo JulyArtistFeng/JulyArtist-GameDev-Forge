@@ -10,7 +10,7 @@
 - Matrix: Ubuntu and Windows × Python 3.12 and 3.13.
 - Result: **4/4 quality jobs PASS**.
 - All jobs completed compile, unit tests, Skill audit, routing coverage audit, engine adapter audit, read-only project marker probe, dev-task validation, art/audio manifest example validation and JSON parsing.
-- The release-publish job was skipped as expected: this was a pull-request branch, not an authorized release push to `main`.
+- At the time of this historical run, the release-publish job was skipped because this was a pull-request branch. The current policy is stricter: quality CI is verification-only and contains no release-publish job.
 
 ## Media-manifest hardening commit
 
@@ -115,3 +115,11 @@ This remains repository-level validation. It does not claim any real game's art 
 - Commit: `f78eca0ff1981a6744fb86d66a010b4d0f41efac`
 - Added an explicit GitHub Actions step to run `validate_host_capabilities.py` against the example registry on every matrix job.
 - Validation status: awaiting the workflow run for this exact commit.
+
+
+## Release-safety hardening
+
+- Commit: `dab154e83ebb6f0a32583222561d7bf28609d743`
+- Removed the legacy `publish_release` job from `.github/workflows/quality.yml`. The quality workflow now performs verification only and cannot publish the stale `v0.4.0-alpha` release as a side effect of a push.
+- Added an explicit release procedure requiring a maintainer-initiated action, exact validated commit, rights/license review, artifact verification and rollback notes.
+- This is a workflow-policy change. Its CI status must be read from the Actions run attached to the exact resulting commit; earlier green runs do not validate this change.
