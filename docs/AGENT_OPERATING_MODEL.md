@@ -61,7 +61,7 @@ Keep detailed task contracts in `gamedev-dev-task/1` rather than duplicating the
 4. Skill, schema or router changes require a separate commit, tests and routing evaluation.
 5. Preserve failed approaches when they explain a real regression; do not turn one anecdote into a universal rule.
 
-This creates compounding project knowledge without uncontrolled self-modification or cross-project contamination.
+Shared knowledge remains proposal-only until a separate evidence-backed review approves it. This creates compounding project knowledge without uncontrolled self-modification or cross-project contamination.
 
 ## Work-order and integration protocol
 
