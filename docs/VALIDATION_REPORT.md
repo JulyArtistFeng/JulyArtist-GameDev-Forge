@@ -199,4 +199,18 @@ This remains repository-level validation. It does not claim any real game's art 
 - Exact failing run: [Actions 49864122093](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49864122093), commit `54651ba448a3a4bd5d822f0c2d3f994bf1f2ac46`.
 - Browser smoke passed. All four Python matrix jobs failed only on two stale hard-coded assertions: expected 44 routing cases instead of 46, and expected 22 total Skills instead of 23 (root + 22 child Skills). The underlying validators and remaining 139 unit tests passed.
 - Correction: derive expected Skill, route, metadata, case and covered-Skill counts from the audited inventory and routing fixture. This prevents future legitimate Skill additions from breaking unrelated matrix tests solely due to stale totals.
-- The correction commit and its own CI run must be verified before the PR is green. No model routing benchmark, real-project audit or human review is implied by this correction.
+- Correction commit: `e0d782536d3dee994f6113813afd95321da848d0`.
+- Exact-head Actions run: [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647): **5/5 jobs PASS** — Ubuntu/Windows × Python 3.12/3.13 plus Lumenfall desktop/mobile Chromium.
+- Python suite: **141 tests PASS per matrix job**. Skill audit, positive/negative routing coverage, engine adapter audit, project/task/state/capability/media validation and JSON parsing all passed.
+- Browser smoke: **3 passed, 3 skipped**. The skipped cases are viewport-filtered project cases; they are not counted as passes. Diagnostics artifact: [Playwright diagnostics](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647/artifacts/17034090012).
+- The dynamic-count correction is verified on this exact commit. This remains repository and sample-game CI only; no model routing benchmark, real private-game audit, human art/audio sign-off, external human playtest or target-device performance test is implied.
+
+
+## M2.6 — latest verified pull-request head
+
+- Exact verified commit: `e0d782536d3dee994f6113813afd95321da848d0`.
+- GitHub Actions: [49869242647](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647), **5/5 jobs PASS**.
+- Python: **141 tests per each of four OS/Python matrix jobs**. Browser: **3 passed, 3 skipped** (viewport-filtered); diagnostics artifact [17034090012](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49869242647/artifacts/17034090012).
+- Static routing inventory: **46 cases covering 22 child Skills**; root plus children = 23 Skills.
+- This exact commit is the verified PR head at the time of this report. PR #2 remains open; merge status is tracked separately.
+- Repository CI does not certify real-project visual/audio quality, model-routing accuracy, external player sentiment or target-device performance.
