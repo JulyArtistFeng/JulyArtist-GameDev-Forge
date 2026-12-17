@@ -118,3 +118,7 @@
 Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and original repository license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
 
 CI is verification-only and must never publish a tag, release, package or demo deployment as a side effect of a push or test pass. Release preparation follows [Release Process](RELEASE_PROCESS.md): exact-commit checks, explicit maintainer initiation, rights/license review, artifact verification and rollback notes. No release is implied by green CI.
+
+## Independent review handoff
+
+The [offline Lumenfall review](VISUAL_VALIDATION.md#lumenfall-runtime-review) binds a reviewer's findings to captured screens and audio for one build. The operator can pass the packet to a separate reviewer without sharing write access. This demonstrates evidence transfer only. Actual independent review, device coverage and comparisons with single-agent execution remain open.
