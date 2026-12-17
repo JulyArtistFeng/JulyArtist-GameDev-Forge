@@ -262,3 +262,11 @@ This remains repository-level validation. It does not claim any real game's art 
 ## M3.3 — Browser evidence
 
 [PR #6](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/6) passed all five jobs in [PR CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49882770261) and [merge CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49883741239). Merge `306c250087539ff827d13e20711c7b1a564d2745` confirmed three routes, three viewport exclusions, and snapshot SHA-256 `919d1ed36ec68e2e8a9d3f713525719f823ef041f32de710743c94defffc7c7d`. Mobile coverage uses emulation.
+
+## M3.4 and bounded repair experiments
+
+[PR #7](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/7) passed [PR checks](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49884192451) and [merge checks](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49979689150). The cross-run comparison tests used synthetic failure data.
+
+[First Chromium repair exercise](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49979891566) reproduced a deliberately broken Escape binding. Reverting line 1 left desktop-pause failing. Reverting the binding at line 699 recovered all required routes and retained the independent edit. A fresh rerun also passed.
+
+The optional nested Git project test passed locally on Linux with Godot 4.8.stable.official.6b1d9928d, including a source-free PCK replay. This is separate from the historical Godot 4.7.2 fixture and does not change the project version policy.

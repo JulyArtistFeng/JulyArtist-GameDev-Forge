@@ -102,6 +102,7 @@ def run_browser(args, workspace=Path(".")):
     record(root, os.environ["GITHUB_SHA"], suite.hexdigest(), code)
     if code == 0:
         package_run()
+        subprocess.run(["node", "scripts/lumenfall_capture.cjs"], check=True, timeout=100)
         if __package__:
             from .lumenfall_repair import drill
         else:

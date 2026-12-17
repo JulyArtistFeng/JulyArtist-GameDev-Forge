@@ -99,6 +99,15 @@
 ## M3.4 — Browser failure diagnosis and recovery checks
 - Identify missing, failed, duplicated, excluded and retried routes. [Compare retained evidence](VERIFICATION_LEDGER.md) after an implementation change. An observed recovery does not prove the cause.
 
+## M3.5 — Bounded regression repair
+- [Run a single-block repair search](REPAIR_AND_BUILD.md) and require a unique passing candidate plus an independent replay. Broader code synthesis remains open.
+
+## M3.6 — Godot project pack
+- Import an exact Git tree, launch it and replay the exported PCK without the source copy. The opt-in test uses an isolated Linux fixture. A full production project and native exports remain open.
+
+## M3.7 and M3.8 — Presentation evidence and performance sampling
+- Capture game frames and master audio, and measure browser frame intervals and JS heap usage. Asset generation, human reviews, optimization and target hardware validation remain open.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
