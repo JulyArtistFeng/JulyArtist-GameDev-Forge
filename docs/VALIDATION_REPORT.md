@@ -258,3 +258,7 @@ This remains repository-level validation. It does not claim any real game's art 
 ## M3.2 — Task evidence integrity
 
 [PR #5](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/5) passed [branch CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49881879145) and [merge CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49882328206) on `f4df00ce3a4f741b43597b1311dfa54128a31861`. Both completed all five jobs. Each Windows and Ubuntu Python 3.12/3.13 job ran 163 tests. Chromium reported three passes and three viewport exclusions. M3.2 ledger tests used synthetic data.
+
+## M3.3 — Browser evidence
+
+[PR #6](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/pull/6) passed all five jobs in [PR CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49882770261) and [merge CI](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49883741239). Merge `306c250087539ff827d13e20711c7b1a564d2745` confirmed three routes, three viewport exclusions, and snapshot SHA-256 `919d1ed36ec68e2e8a9d3f713525719f823ef041f32de710743c94defffc7c7d`. Mobile coverage uses emulation.

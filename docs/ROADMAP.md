@@ -96,6 +96,9 @@
 ## M3.3 — Lumenfall browser evidence
 - Bind the three named Chromium routes to the tested checkout. Verify the exact browser files and retain a [replayable ledger](VERIFICATION_LEDGER.md) in CI diagnostics.
 
+## M3.4 — Browser failure diagnosis and recovery checks
+- Identify missing, failed, duplicated, excluded and retried routes. [Compare retained evidence](VERIFICATION_LEDGER.md) after an implementation change. An observed recovery does not prove the cause.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 
