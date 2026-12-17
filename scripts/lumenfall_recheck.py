@@ -102,6 +102,11 @@ def run_browser(args, workspace=Path(".")):
     record(root, os.environ["GITHUB_SHA"], suite.hexdigest(), code)
     if code == 0:
         package_run()
+        if __package__:
+            from .lumenfall_repair import drill
+        else:
+            from lumenfall_repair import drill
+        drill()
     return code
 
 
