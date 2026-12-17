@@ -1,6 +1,6 @@
 {
   "name": "julyartist-gamedev-forge",
-  "version": "0.5.0-alpha",
+  "version": "0.6.0-alpha",
   "private": true,
   "description": "Pinned browser-test dependency for the GameDev-Forge Lumenfall showcase.",
   "scripts": {

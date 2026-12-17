@@ -20,6 +20,8 @@ The orchestrator owns sequencing, project state, work orders, integration and ho
 5. Preserve user changes, source assets, saves, stable IDs, manifests, hashes and rollback paths.
 6. A CI pass, generated image, audio file, successful import or headless run is not proof of a complete player experience.
 
+Maintain one reference index across specialists. Track which details are authoritative for each state, with alternatives archived. Hand off the approved views, measured anchors, current build and unresolved comparisons together. A playable subset closes only its own scope. See [visual targets](../../docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance).
+
 ## Entry conditions
 
 Use this Skill when the request means "make the game", "take over this game", "finish this milestone" or coordinates multiple production disciplines. For a single bounded task, route directly to the matching specialist.

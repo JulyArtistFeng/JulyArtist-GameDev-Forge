@@ -13,6 +13,8 @@ Implement approved interface behavior so players understand state, find the next
 - Viewports, safe areas, keyboard/controller/touch schemes and accessibility settings.
 - UI framework/version, fonts, icons and live data sources.
 
+Use the selected concept directly. Match small details such as panel ends, highlight edges, glyph weight, numeral placement, icon ink and focus outlines. Use reusable layers around dynamic labels and controls. Cost the entire catalogue. One icon plus a live explanation can replace a second full illustration per item. See [visual targets](../../docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance).
+
 ## Procedure
 1. Read design and visual targets. Identify consequential initial, typical, peak, empty, disabled, full, error, confirm, cancel, pause, retry and recovery states.
 2. Map navigation/focus: entry, back/cancel, confirmation, focus order, modal ownership, controller navigation and touch hit areas.

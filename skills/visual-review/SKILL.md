@@ -18,6 +18,8 @@ Turn visual intent into a repeatable inspect–diagnose–repair–recheck loop.
 
 If a target is missing, stale or conflicts with approved design, stop the affected comparison and request a design-side resolution. Do not invent a new target.
 
+Review every declared subject and role in each applicable state. Compare detail crops and complete frames. A close bounding box cannot clear the wrong silhouette, typeface or accessory. Record mismatches, repair shared sources and recapture every affected appearance. See [visual targets](../../docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance).
+
 ## Procedure
 
 1. **Bind the review.** Record repository revision, build hash, engine/runtime version, platform, viewport, render scale, camera, locale, input method, state/route and capture timestamp. Keep target and runtime images separate.

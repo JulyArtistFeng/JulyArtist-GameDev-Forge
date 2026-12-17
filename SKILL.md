@@ -3,7 +3,7 @@ name: gamedev-forge
 description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for JulyArtist-GDD-Forge or permission to change approved design."
 ---
 
-# JulyArtist-GameDev-Forge 0.5.0-alpha
+# JulyArtist-GameDev-Forge 0.6.0-alpha
 
 Turn approved design and a verified project baseline into a playable, polished and evidenced game. The root Skill is the single accountable production orchestrator; specialists are loaded only when needed. This is an execution/production system, not a GDD generator.
 
@@ -12,6 +12,8 @@ Turn approved design and a verified project baseline into a playable, polished a
 2. Treat user decisions and JulyArtist-GDD-Forge `gdd-handoff/1` as design authority. Preserve IDs, hashes, dependencies, acceptance and recovery.
 3. Code is evidence of implementation, not permission to redefine design. Return ambiguity and player-facing deviations to JulyArtist-GDD-Forge/user.
 4. Keep core engine/model/platform/vendor neutral. Detect actual project and exact tool version; load only the matching adapter.
+
+**Implement the selected concept directly wherever it applies.** Separate identity, pose, camera, environment and UI choices by subject and state. Carry the original visible details, including marked regions, through shared components and interactive layers. Keep alternate designs archived and out of the active set. Compare matching frames, live controls and motion across every applicable mode, fix differences and replay. Keep project-specific exceptions local. See [the shared comparison record](docs/VISUAL_TARGETS.md#optional-continuity-record).
 
 ## Route by task
 - Complete new game, project takeover or multi-discipline milestone: `skills/production-orchestrator/SKILL.md`.

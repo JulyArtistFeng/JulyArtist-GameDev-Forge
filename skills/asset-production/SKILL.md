@@ -17,6 +17,8 @@ Turn approved visual direction into a distinctive, coherent, reusable and techni
 - Import/rendering profile where known, memory and performance budgets.
 - Rights, provenance and AI-disclosure requirements.
 
+Keep one stable subject and variant ID from world to menu to encounter. Apply the selected shape and colour even when the pose comes from another source. Preserve contact points and visibility across frames. Register unused alternates separately. See [visual targets](../../docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance).
+
 ## Production workflow
 
 1. **Audit the real project.** Inspect existing source art, style references, import settings, naming, camera, scale, palette and runtime captures. Identify style drift, missing families and technical limits before creating new assets.

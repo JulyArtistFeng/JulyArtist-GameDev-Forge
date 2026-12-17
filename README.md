@@ -7,10 +7,16 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 ## Current package
 
 - Product: `JulyArtist-GameDev-Forge`
-- Candidate version: `0.5.0-alpha`
+- Candidate version: `0.6.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
 - Status: alpha; PR #1 (art/audio-first production), PR #2 (production orchestrator + M2.4–M2.6 quality system) and PR #3 (M2.6.1 source-byte verification) are merged into main. Release remains a separate, explicitly authorized step.
+
+## What 0.6.0-alpha adds
+
+能直接采用的概念稿，就按选定部分落地。将同一主体的造型、姿态、站位、环境和界面分别绑定到依据图，逐项记录采用与舍弃的细节。拆出可复用的题匾、图标和控件，保留实际文本与操作。每个状态都要核对实机，修正差异后复测。项目特例只在对应项目生效。
+
+Follow the [concept and runtime comparison](docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance). The optional record shared with GDD Forge 6.8 checks per-state findings, reference status and build digests. Use the [validation notes](docs/VISUAL_VALIDATION.md) for coverage and limits.
 
 ## What 0.5.0-alpha adds
 

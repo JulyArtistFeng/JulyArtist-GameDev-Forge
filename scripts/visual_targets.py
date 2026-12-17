@@ -109,7 +109,76 @@ def capacity_cases(row):
                    if 0 <= n <= high})
 
 
-def audit(path, runtime=None):
+def identities(row, key):
+    ids = sequence(row, key)
+    insist(all(isinstance(v, str) and v.strip() for v in ids) and
+           len(ids) == len(set(ids)), "invalid or repeated " + key)
+    return set(ids)
+
+
+def continuity(target, states, sources, root):
+    """Split a reference by subject and role. Reserve images never authorize a choice."""
+    if "continuity" not in target:
+        return {}
+    spec = target["continuity"]
+    words(spec, "basis")
+    refs = unique(sequence(spec, "references"), "reference")
+    approved = set()
+    digests = set()
+    for name, row in refs.items():
+        words(row, "origin rights status")
+        insist(row["status"] in ("active", "reserve", "retired"), "reference status " + name)
+        picture(row, root)
+        digest = row["sha256"]
+        insist(digest not in digests, "reference registered twice " + name)
+        digests.add(digest)
+        if row["status"] == "active":
+            approved.add(name)
+        else:
+            insist(digest not in sources, "inactive target " + name)
+    sources.update(digests)
+    rules = unique(sequence(spec, "rules"), "rule")
+    expected = {state: set() for state in states}
+    claims = set()
+    used = set()
+    for rid, rule in rules.items():
+        words(rule, "subject role reference keep exclude")
+        ref = rule["reference"]
+        insist(ref in approved, "unknown or inactive reference " + ref)
+        used.add(ref)
+        for state in identities(rule, "states"):
+            insist(state in states, "unknown state " + state)
+            claim = (state, rule["subject"], rule["role"])
+            insist(claim not in claims, "conflicting direction " + str(claim))
+            claims.add(claim)
+            expected[state].add(rid)
+    insist(approved == used, "active reference without a decision")
+    insist(all(expected.values()), "state without continuity rules")
+    return expected
+
+
+def check_build(report, artifact):
+    words(report, "build_sha256")
+    sha = report["build_sha256"]
+    insist(len(sha) == 64 and all(ch in "0123456789abcdef" for ch in sha),
+           "expected lowercase build SHA-256")
+    if artifact is not None:
+        digest = hashlib.sha256()
+        with Path(artifact).open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        insist(sha == digest.hexdigest(), "different build bytes")
+
+
+def check_rules(row, expected, key):
+    checks = unique(sequence(row, "checks"), "observation")
+    insist(set(checks) == expected, key + " missing or unexpected continuity observations")
+    for rid, item in checks.items():
+        words(item, "finding")
+        insist(item.get("result") == "matched", key + " unresolved " + rid)
+
+
+def audit(path, runtime=None, artifact=None):
     path = Path(path)
     target = load(path)
     words(target, "revision scope direction")
@@ -137,6 +206,8 @@ def audit(path, runtime=None):
         for metric, pair in dims.items():
             insist(metric.strip() and isinstance(pair, list) and len(pair) == 2 and
                    all(number(v) for v in pair), key + " invalid " + metric)
+    expected_rules = continuity(target, states, sources, path.parent)
+    insist(artifact is None or runtime, "--build requires --review")
     if not runtime:
         return {"screens": len(states), "stage": "targets only"}
     runtime = Path(runtime)
@@ -145,6 +216,8 @@ def audit(path, runtime=None):
     insist(report.get("format") == "visual-review/1" and
            report.get("targets_sha256") == hashlib.sha256(path.read_bytes()).hexdigest(),
            "wrong review version or stale target revision")
+    if expected_rules or artifact is not None or "build_sha256" in report:
+        check_build(report, artifact)
     shots = unique(sequence(report, "screens"), "capture")
     insist(set(shots) == set(states), "incomplete comparison")
     seen = set()
@@ -154,6 +227,8 @@ def audit(path, runtime=None):
         digest = row["sha256"]
         insist(digest not in sources and digest not in seen, key + " reused image")
         seen.add(digest)
+        if expected_rules:
+            check_rules(row, expected_rules[key], key)
         ref = states[key]
         demand = capacity_cases(ref)
         if demand:
@@ -178,9 +253,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--review", type=Path)
+    parser.add_argument("--build", type=Path, help="compare reviewed build SHA-256 with this file")
     parser.add_argument("--describe", action="store_true", help="print PNG digest and size")
     args = parser.parse_args()
     try:
-        print(json.dumps(describe(args.file) if args.describe else audit(args.file, args.review)))
+        if args.describe and (args.review or args.build):
+            parser.error("--describe cannot review a build")
+        print(json.dumps(describe(args.file) if args.describe else
+                         audit(args.file, args.review, args.build)))
     except (ValueError, OSError, TypeError, OverflowError, struct.error) as error:
         parser.exit(1, "CHECK: " + str(error) + "\n")

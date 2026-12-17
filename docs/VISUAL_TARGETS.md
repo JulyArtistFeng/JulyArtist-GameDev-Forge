@@ -15,9 +15,25 @@ Run after reading the complete relevant design and amendments, before feature co
 
 ## Design for actual occupancy
 
-Read initial, typical, peak, expansion, stack, charge and uniqueness limits. Differentiate slots from item count, entire inventory from filtered results and a slot from one use. For a collection, fit the usable bounds after rails and details. Compute visible rows and columns, page count, residual rows and hit sizes. A handful of starter objects cannot set long-term capacity. Show a sparse and a representative dense state. Keep true art at inspection size in the details pane. Define navigation between pages, last slot, filtering, reordering, empty result, cancellation, focus after use and overflow behavior for each supported device. Preserve durable IDs. Test the longest locale, maximum digits, larger text and the smallest supported window. Also apply this to parties, skill lists, shop stock, quest logs, status rows, multiple damage events and save lists where relevant.
+Read initial, typical, peak, expansion, stack, charge and uniqueness limits. Differentiate slots from item count, entire inventory from filtered results and a slot from one use. For a collection, fit the usable bounds after rails and details. Compute visible rows and columns, page count, residual rows and hit sizes. A handful of starter objects cannot set long-term capacity. Show a sparse and a representative dense state. Budget one usable icon per entry. Choose live details for function, conditions, effects, source and count. Add an inspection illustration only if seeing additional detail serves a real player decision and fits the production budget. Define navigation between pages, last slot, filtering, reordering, empty result, cancellation, focus after use and overflow behavior for each supported device. Preserve durable IDs. Test the longest locale, maximum digits, larger text and the smallest supported window. Also apply this to parties, skill lists, shop stock, quest logs, status rows, multiple damage events and save lists where relevant.
 
 For example, a catalogue showing two tutorial items has 40 slots and later 80. Five columns and four rows fit 20 entries. Provide two then four pages. Exercise 0, 1, 19, 20, 21, 40 and 80 occupied slots plus rejected overflow. Open page two, move one entry back, filter to zero, cancel a drag, use the last stack, reload and recheck its identity. An automatic scroll list can be preferable. The rule is to accommodate the declared data and player actions. No particular grid, theme or count is universal.
+
+## Carry a design through every appearance
+
+When a user points at several frames, record decisions **by subject, role and state**. Resolve conflicts using the latest explicit instruction. Keep image identity stable across turns with a small local index and a digest per source. Label concept, chosen reference, production layer, archived option, synthetic test and live build separately. Link the actual files in the project entry. If approval was delegated, name the choice and why. Reopen the affected rows when a decision changes. Never infer approval from silence.
+
+| Review | Trace from the design to the build |
+| --- | --- |
+| Same person, companion or opponent | Use a stable identity and variant key. Follow silhouette, proportions, markings, accessory count, colours and handedness through portraits, world, combat, defeat, recovery, menu, save and reload. Compare each pose at contact size. A new stance need not change the model. Document intended transformations. |
+| Framing and animation | Keep the selected lens, foot positions, depth ordering, body visibility and direction. Check anticipation, impact, idle and recovery. Compare the crop and waterline on every large pose. Reject unintentional burial, clipping, sliding and anatomy distortion. |
+| Interface family | Inventory the title ornament, corner motif, divider, frame material, icon silhouettes, font, numeral style, baseline, colours, visual sizes, focus, hit areas and sounds. Reuse a common component and tokens. Keep numbers and commands connected to live state. Test every mode that shares this family, including tutorials and retries. |
+| World and light | Compare the navigable path, landmarks, scale, density, palette, time and point of view against the chosen direction. Respect the project’s scope. Inspect both stillness and movement, light sources and reflections, transitions and the distinction between screen and world anchors. |
+| Workload and scope | Count unique assets, sizes, animation states, translations and variants at full capacity. Reuse motifs and icons. A text detail panel can remove a second illustration per entry. Bind a short demo to its parent stage. A successful subset does not close the full stage. If delivery is organized by area, trace each area to its exit conditions, dependencies and progression data. |
+
+**Direct implementation is the default for a selected, usable concept.** Match the visible details it specifies. Apply project-specific exceptions only to the project that supplied them. Place labeled crops alongside matched views at the same scale. Extract or rebuild reusable layers only where permitted. Preserve the chosen contours, type hierarchy and relative proportions, including small marked regions. Keep an alternate reference for the one quality the user selected. Avoid importing its unwanted identity, content or controls. A rights restriction, performance limit or changed mechanic calls for a documented replacement for that part. A generic style description alone loses these choices.
+
+For example, a field guide can supply the keeper's clothing, a separate drawing the reach pose, and a third view the shelf controls. Set a stable keeper ID. State that the coat in the pose study and the study's oversized labels are excluded. Compare both browsing and checkout. If the live checkout has a different scarf, mark that rule unresolved even if the bounding boxes match. Correct the shared asset, rebuild and inspect both states again.
 
 ## Implement and compare
 
@@ -70,3 +86,40 @@ A collection is required for capacity-sensitive screens only. Values are positiv
 ```
 
 The checker verifies PNG container headers and CRC, aspect, file hashes, declared coverage, collection samples and reported measurements. It cannot decode or judge art, infer undeclared states, authenticate a capture, detect recompressed substitutions, determine rights, read evidence prose or prove that a user played. Open the images and inspect the evidence. Keep failed attempts outside the passing report with reasons. Avoid publishing private briefs, prompts, art or game builds as Skill examples.
+
+## Optional continuity record
+
+For a project using the sidecar, add a `continuity` object at the root of the targets file. Here is an extension for the desk example. Reference IDs are local and stable. Use real hashes and only local, permitted PNGs.
+
+```json
+{
+  "basis": "Design 3 and the later decision to use the compact shelf",
+  "references": [
+    {"id":"compact","status":"active","png":"desk.png","sha256":"TARGET_IMAGE_HASH",
+     "origin":"selected desk target","rights":"project artwork"},
+    {"id":"old","status":"reserve","png":"scroll.png","sha256":"OTHER_IMAGE_HASH",
+     "origin":"prior direction","rights":"internal comparison only"}
+  ],
+  "rules": [
+    {"id":"folio","subject":"catalogue","role":"controls","reference":"compact",
+     "states":["desk"],"keep":"folded paper tab, inset title and ochre focus edge",
+     "exclude":"painted labels and sample counts"}
+  ]
+}
+```
+
+An active image must supply a decision. A reserve or retired image stays off the target list and cannot define a rule. Use a single authority per state, subject and role. A single rule may cover many states. Cover every required state. Include identity and presentation separately where sources differ. One image can define several roles. Do not re-register identical files under another ID.
+
+With this extension, add `build_sha256` to the review root and add a `checks` array to **each** reviewed screen. A corresponding desk array would be
+
+```json
+[{"id":"folio","result":"matched","finding":"Folded tab and inset title remain distinct at page 4. The focus edge tracks keyboard selection."}]
+```
+
+Record a concrete finding for each applicable rule exactly once. Keep drift or unavailable observations unresolved. Passing requires a reviewed match for every declared rule. Extra, missing or conflicting entries fail. Attach a failure note and a later recapture for each repair. Do not increase tolerances to pass a failed build.
+
+```sh
+python scripts/visual_targets.py art/targets.json --review captures/review.json --build dist/playable.zip
+```
+
+Use the same artifact that supplied the runtime, including external content packs if they affect the build. For a multi-file release, hash its complete archive or an independently verified manifest. The optional `--build` reads and compares that file. Omitting it checks the declared digest syntax only. A matching hash cannot establish that a capture came from running those bytes or that a reported observation is true. Inspect the real build and preserve the route. Projects without this extension keep their existing exchange format.
