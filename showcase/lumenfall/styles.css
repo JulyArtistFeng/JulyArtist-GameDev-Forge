@@ -103,7 +103,6 @@ kbd { font: inherit; color: #e2d3b8; border: 1px solid rgba(226,211,184,.28); bo
   .stage-wrap { margin: 4px auto; }
   .stage-frame { border-radius: 8px; }
   .mission-card { left: 8px; top: 8px; width: 178px; padding: 8px 9px; }
-  .mission-title { font-size: 9px; }
   .status-card { right: 8px; top: 8px; min-width: 80px; padding: 7px 9px; gap: 3px; }
   .shard-count strong { font-size: 16px; }
   .health-row { font-size: 8px; }
@@ -122,7 +121,6 @@ kbd { font: inherit; color: #e2d3b8; border: 1px solid rgba(226,211,184,.28); bo
 @media (max-width: 480px) {
   .stage-frame { aspect-ratio: 4 / 3; }
   .mission-card { width: 160px; }
-  .mission-title { font-size: 8px; }
   .status-card { min-width: 70px; }
   .touch-pad { grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(2, 36px); }
   .touch-actions button { width: 49px; height: 49px; }

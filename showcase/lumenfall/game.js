@@ -247,7 +247,7 @@
     const count = collectedCount();
     ui.shardCount.textContent = String(count);
     ui.progress.style.width = (count / 3 * 100) + "%";
-    ui.objective.textContent = count < 3 ? "Find the echo fragments — " + count + " / 3" : "The beacon is ready to awaken";
+    ui.objective.textContent = count < 3 ? "Find echoes · " + count + " / 3" : "Awaken beacon";
     ui.health.innerHTML = [0, 1, 2].map((index) => '<span class="' + (index < player.hearts ? "" : "empty") + '">♥</span>').join(" ");
     const nearBeacon = count === 3 && distance(player, beacon) < 76;
     ui.prompt.hidden = !nearBeacon;

@@ -103,6 +103,8 @@ def run_browser(args, workspace=Path(".")):
     if code == 0:
         package_run()
         subprocess.run(["node", "scripts/lumenfall_capture.cjs"], check=True, timeout=100)
+        subprocess.run([sys.executable, "scripts/review_packet.py", str(root)], check=True)
+        subprocess.run(["node", "scripts/test_review_page.cjs"], check=True, timeout=90)
         if __package__:
             from .lumenfall_repair import drill
         else:
