@@ -57,6 +57,18 @@ async function capture(browser, name, device) {
   async function shot(id, mode, input) {
     const state = await snapshot();
     assert.equal(state.mode, mode);
+    if (mode === "playing") {
+      const layout = await page.locator("#objective").evaluate(node => {
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const mission = node.parentElement.getBoundingClientRect();
+        const status = document.querySelector(".status-card").getBoundingClientRect();
+        return { lines: range.getClientRects().length, gap: status.left - mission.right,
+          clipped: node.scrollWidth > node.clientWidth };
+      });
+      assert.equal(layout.lines, 1, name + " objective wrapped");
+      assert(!layout.clipped && layout.gap >= 0, name + " HUD clipped or overlapping");
+    }
     const file = name + "-" + id + ".png";
     const bytes = await page.screenshot({ scale: "css" });
     fs.writeFileSync(path.join(output, file), bytes);
