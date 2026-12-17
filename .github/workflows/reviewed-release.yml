@@ -1,0 +1,38 @@
+name: Publish reviewed 0.6.0-alpha once
+on:
+  push:
+    branches: ["release-request/0.6.0-alpha-f0dc88b"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.event.created && github.actor == 'JulyArtistFeng' && github.repository == 'JulyArtistFeng/JulyArtist-GameDev-Forge'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const reviewed = 'f0dc88b58324942cdf43ea6ec6de1f255b348a75';
+            const tag = 'v0.6.0-alpha';
+            const run = (await github.rest.actions.getWorkflowRun({...repo,run_id:49982801922})).data;
+            if (run.head_sha !== reviewed || run.conclusion !== 'success' || run.head_branch !== 'main' || run.event !== 'push') throw Error('Review mismatch');
+            const head = (await github.rest.git.getRef({...repo,ref:'heads/main'})).data;
+            if (head.object.sha !== reviewed) throw Error('Head moved');
+            try {
+              await github.rest.git.getRef({...repo,ref:'tags/'+tag});
+              throw Error('Tag already exists');
+            } catch(e) { if(e.status !== 404) throw e; }
+            const {data} = await github.rest.repos.createRelease({
+              ...repo, tag_name:tag, target_commitish:reviewed,
+              name:'JulyArtist-GameDev-Forge 0.6.0-alpha', prerelease:true, draft:false,
+              body:[
+                'Implement selected concept details across all states, with scoped references, role-specific findings, catalogue cost and an optional build digest check shared with GDD Forge v6.8.0.',
+                'Includes the current 23 Skills and the merged project, browser and Godot verification tools. See docs/VISUAL_VALIDATION.md and the README for coverage and limits.',
+                'Verification covers fixtures and the browser showcase. It cannot establish human or device playtesting of your game. Original material is MIT licensed. This release contains no private game.',
+                'Source: '+reviewed, 'Quality: '+run.html_url,
+                'This is an explicitly requested prerelease. To roll back, use the previous tagged version and retain this tag for audit.'
+              ].join('\n\n')
+            });
+            core.info(data.html_url);
