@@ -111,7 +111,7 @@ Read [Art-and-audio-first production pipeline](docs/ART_AUDIO_FIRST_PRODUCTION.m
 
 See [media manifests](docs/MEDIA_MANIFESTS.md). Candidate examples are deliberately unapproved. The validator checks structure, hashes and declared review gates; it cannot judge artistic merit, sound quality or legal rights. Procedural source files may identify separate generated assets with distinct `asset_key` values.
 
-See [repair, Godot pack checks and runtime captures](docs/REPAIR_AND_BUILD.md) for reproducible commands, CI artifacts and coverage limits.
+See [repair, Godot pack checks, runtime captures and project checkpoints](docs/REPAIR_AND_BUILD.md) for reproducible commands, CI artifacts and coverage limits.
 
 ## Engine adapters
 

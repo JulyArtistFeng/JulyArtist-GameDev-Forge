@@ -108,6 +108,9 @@
 ## M3.7 and M3.8 — Presentation evidence and performance sampling
 - Capture game frames and master audio, and measure browser frame intervals and JS heap usage. Asset generation, human reviews, optimization and target hardware validation remain open.
 
+## M3.9 — Project checkpoints
+- Save and verify committed state, evidence and outstanding work. Reopen a previous checkpoint in a detached worktree. Long-running autonomous execution still requires host validation.
+
 ## M4 — Agent coordination and real-project validation
 **Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
 

@@ -34,3 +34,15 @@ FORGE_GODOT_VERSION=4.8.stable.official.6b1d9928d python -m unittest discover -s
 The Actions browser job stores desktop and emulated mobile PNG and mono WAV samples alongside capture.json under test-results/evidence. It runs the same three game assets through intercepted requests. The analyser taps the master signal without replacing the output. The checks detect a near-blank canvas, a silent or out-of-range sample and page errors. Each profile records 60 frame intervals, median and p95, a browser-reported JavaScript heap snapshot when available and asset hashes.
 
 These are short headless samples. Browser scheduling and shared CI load affect frame times. Heap size excludes native and GPU memory. Review the files and repeat on target devices before drawing aesthetic, mixing or hardware conclusions.
+
+## Resume work at a verified commit
+
+Use a trusted repository with a clean root and committed .gamedev-forge/project.json. Commit the referenced design manifest, production files and gate evidence. Keep secrets and private assets out of public repositories. Save the checkpoint in trusted storage outside the checkout.
+
+```sh
+python scripts/project_checkpoint.py save ./project ./milestone.json
+python scripts/project_checkpoint.py verify ./project ./milestone.json
+python scripts/project_checkpoint.py reopen ./project ./milestone.json --destination ./previous
+```
+
+Save and verify report the current stage, task lists, blockers, next unresolved gate, commit and file digests. The record is unsigned. Compare against trusted storage. A changed HEAD fails verification. Use reopen only when a separate detached Git worktree is appropriate. It requires a new external directory and leaves the source branch in place. It does not reset, overwrite, commit, push or certify a release. Missing, dirty or conflicting state calls for read-only inspection.

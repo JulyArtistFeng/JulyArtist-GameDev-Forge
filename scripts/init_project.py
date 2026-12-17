@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 import re
 
-from scripts.validate_project_state import validate
+if __package__:
+    from .validate_project_state import validate
+else:
+    from validate_project_state import validate
 
 ID = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
 GATES = ("intake", "project-audit", "architecture", "visual-audio-bible",
