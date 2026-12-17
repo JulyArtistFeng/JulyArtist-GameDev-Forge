@@ -52,7 +52,20 @@ async function capture(browser, name, device) {
     };
   });
   await page.goto("http://fixture.invalid/");
-  await page.getByRole("button", { name: "BEGIN THE JOURNEY" }).click();
+  const states = {};
+  const snapshot = () => page.evaluate(() => window.__LUMENFALL__.snapshot());
+  async function shot(id, mode, input) {
+    const state = await snapshot();
+    assert.equal(state.mode, mode);
+    const file = name + "-" + id + ".png";
+    const bytes = await page.screenshot({ scale: "css" });
+    fs.writeFileSync(path.join(output, file), bytes);
+    states[id] = { file, sha256: hash(bytes), input, state };
+  }
+  const mobile = name === "mobile";
+  const press = selector => mobile ? page.locator(selector).tap() : page.locator(selector).click();
+  await shot("intro", "intro", "Load entry page");
+  await press("#startButton");
   await page.waitForFunction(() => window.meter?.context.state === "running", null, { timeout: 5000 });
   const metrics = await page.evaluate(async () => {
     const times = [];
@@ -73,14 +86,41 @@ async function capture(browser, name, device) {
   const peak = Math.max(...samples.map(Math.abs));
   assert(peak > 0.0001 && peak < 1, "silent or clipped master sample");
   assert(summary.colors >= 16, "low canvas diversity");
-  const image = await page.screenshot();
+  await shot("playing", "playing", "Begin journey");
+  const image = fs.readFileSync(path.join(output, states.playing.file));
+  await press("#pauseButton");
+  await shot("paused", "paused", "Pause button");
+  await press("#resumeButton");
+  assert.equal((await snapshot()).mode, "playing");
+  if (mobile) {
+    const cdp = await page.context().newCDPSession(page);
+    const button = await page.locator('[data-move="right"]').boundingBox();
+    const point = { x: button.x + button.width / 2, y: button.y + button.height / 2 };
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+    await page.waitForFunction(() => window.__LUMENFALL__.snapshot().player.x >= 820, null, { timeout: 15000 });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await press("#mobileInteract");
+  } else {
+    await page.keyboard.down("ArrowRight");
+    await page.waitForFunction(() => window.__LUMENFALL__.snapshot().player.x >= 820, null, { timeout: 15000 });
+    await page.keyboard.up("ArrowRight");
+    await page.keyboard.press("f");
+  }
+  await shot("won", "won", mobile ? "Hold right and tap Awaken" : "Hold right and press F");
+  assert.equal(states.won.state.shardsCollected, 3);
+  assert.equal(states.won.state.beaconActive, true);
+  await press("#againButton");
+  await shot("restart", "playing", "Play again");
+  assert.equal(states.restart.state.shardsCollected, 0);
+  assert.equal(states.restart.state.beaconActive, false);
+  assert.equal(states.restart.state.player.x, states.playing.state.player.x);
   const audio = wav(samples, summary.rate);
   fs.writeFileSync(path.join(output, name + ".png"), image);
   fs.writeFileSync(path.join(output, name + ".wav"), audio);
   assert.deepEqual(errors, []);
   const viewport = page.viewportSize();
   await page.close();
-  return { ...summary, viewport, peak, png: hash(image), wav: hash(audio) };
+  return { ...summary, states, viewport, peak, png: hash(image), wav: hash(audio) };
 }
 
 (async () => {
@@ -92,7 +132,7 @@ async function capture(browser, name, device) {
       desktop: await capture(browser, "desktop", "Desktop Chrome"),
       mobile: await capture(browser, "mobile", "iPhone 13") };
     fs.writeFileSync(path.join(output, "capture.json"), JSON.stringify(report, null, 2));
-    console.log("Chromium captures", JSON.stringify(report));
+    console.log("Chromium captures", report.commit, "desktop + mobile", Object.keys(report.mobile.states));
   } finally {
     await browser.close();
   }
