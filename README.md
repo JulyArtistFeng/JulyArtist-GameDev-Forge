@@ -103,7 +103,7 @@ Use the [Signature Experience Standard](docs/SIGNATURE_EXPERIENCE_STANDARD.md) t
 
 ## First runnable showcase: Lumenfall
 
-[Open the offline review guide](docs/VISUAL_VALIDATION.md#lumenfall-runtime-review) to inspect desktop and touch routes, hear the captured audio and return build-specific findings.
+[Open the offline review guide](docs/VISUAL_VALIDATION.md#lumenfall-runtime-review) to inspect desktop and touch routes, hear the captured audio and return build-specific findings. [Generate repair and inspection tasks](docs/VISUAL_VALIDATION.md#turn-findings-into-tasks) from returned reviews and recheck them on a later build.
 
 The repository includes [LUMENFALL — The Last Tide](showcase/lumenfall/), a compact original browser game with a complete objective loop, three echo fragments, a sky-whale signature moment, a win/retry flow, desktop keyboard controls and mobile touch controls. Its Canvas art and Web Audio score are authored procedurally; the runtime loads no external assets.
 

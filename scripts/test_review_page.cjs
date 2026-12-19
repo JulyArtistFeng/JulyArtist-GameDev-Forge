@@ -1,4 +1,4 @@
-// Exercise export in memory only. Never submit or retain a synthetic assessment.
+// Exercise export in temporary storage. Never submit or retain a synthetic assessment.
 const { chromium } = require("@playwright/test");
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
@@ -28,6 +28,7 @@ const fs = require("node:fs/promises");
     assert.equal(Object.keys(packet.items).length, 12);
     assert(Object.values(packet.items).every(x => x.result === "unassessed"));
     assert.deepEqual(errors, []);
+    if (process.argv[2]) await file.saveAs(process.argv[2]);
     await file.delete();
     console.log("Offline form verified: 10 images, 2 audio controls, 12 unresolved test findings");
   } finally {

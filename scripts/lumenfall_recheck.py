@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import sys
 
 if __package__:
@@ -104,7 +105,15 @@ def run_browser(args, workspace=Path(".")):
         package_run()
         subprocess.run(["node", "scripts/lumenfall_capture.cjs"], check=True, timeout=100)
         subprocess.run([sys.executable, "scripts/review_packet.py", str(root)], check=True)
-        subprocess.run(["node", "scripts/test_review_page.cjs"], check=True, timeout=90)
+        with tempfile.TemporaryDirectory() as directory:
+            response = Path(directory) / "findings.json"
+            output = Path(directory) / "tasks"
+            subprocess.run(["node", "scripts/test_review_page.cjs", str(response)], check=True, timeout=90)
+            followup = subprocess.run([sys.executable, "scripts/review_followup.py", str(root),
+                                       str(output), "--review", str(response)], timeout=60)
+            if followup.returncode != 1 or len(list(output.glob("inspect-*.json"))) != 12:
+                raise ValueError("expected twelve unresolved fixture tasks")
+            print("Review follow-up verified: 12 inspection tasks, no approval")
         if __package__:
             from .lumenfall_repair import drill
         else:
