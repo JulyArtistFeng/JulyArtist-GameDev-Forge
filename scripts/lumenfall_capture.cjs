@@ -58,6 +58,14 @@ async function capture(browser, name, device) {
     const state = await snapshot();
     assert.equal(state.mode, mode);
     if (mode === "playing") {
+      const progress = await page.locator("#progressFill").evaluate(fill => ({
+        width: fill.getBoundingClientRect().width,
+        track: fill.parentElement.getBoundingClientRect().width,
+        count: document.querySelector("#shardCount").textContent
+      }));
+      assert(progress.track > 0, name + " missing progress track");
+      assert.equal(progress.count, "0", name + " stale counter on " + id);
+      assert.equal(progress.width, 0, name + " stale fill on " + id);
       const layout = await page.locator("#objective").evaluate(node => {
         const range = document.createRange();
         range.selectNodeContents(node);
