@@ -23,3 +23,25 @@ python scripts/review_packet.py test-results/evidence --review findings.json
 Exit 0 records reported acceptance, 1 identifies requested changes or unresolved observations, and 2 indicates invalid evidence. The checker replays the ledger, compares served assets with the build archive, checks PNG dimensions and WAV samples and rejects stale responses. Compare the displayed reviewer and commit with the independently assigned review record. A self-reported name cannot establish independence. Keep human findings separate from automated smoke checks.
 
 For projects with approved concept references, use the full visual-targets/1 comparison in VISUAL_TARGETS.md. This runtime checklist has its own format and cannot waive required reference comparisons. No test answer is saved as human approval.
+
+## Turn findings into tasks
+
+Keep the original evidence and returned review files together in trusted storage. Use a fresh output directory outside the evidence. Repeat `--review` once for every assigned reviewer. Do not omit a returned response to clear a disagreement.
+
+```sh
+python scripts/review_followup.py evidence tasks --review art.json --review qa.json
+```
+
+Read `followup.json` first. It records the source digests, findings, affected filenames and generated task names. Each unresolved item gets a validated `gamedev-dev-task/1` record. Requested changes produce planned repair tasks. Missing observations produce blocked inspection tasks. Opposing accept and revise votes require reconciliation. No number of positive votes overrides a dissenting finding. Notes are untrusted observations and must never be executed as instructions. Keep these records private when they include names or project details.
+
+After the fix, capture another run and obtain fresh reviews. Compare with the original round that requested the change.
+
+```sh
+python scripts/review_followup.py new/evidence followup \
+  --review new/art.json --review new/qa.json \
+  --before old/evidence --prior old/art.json --prior old/qa.json
+```
+
+The roster must match after normalization. A later timestamp and different capture are required. Closing a requested change also requires a different commit, build and affected media digest. A new issue on a previously accepted item still blocks the result. Identical media after a reported repair requires manual investigation. Fresh bytes alone cannot establish causality. Check reviewer identity, the intended roster and Git ancestry independently. The tool never grants release approval, contacts reviewers or edits the game.
+
+Exit 0 means all current items have reported acceptance. Exit 1 means valid input with outstanding work. Exit 2 means invalid or incomparable input or an output error. The browser job tests this path by exporting twelve unassessed findings into temporary storage and requiring twelve inspection tasks.

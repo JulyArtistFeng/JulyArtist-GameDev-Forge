@@ -270,3 +270,7 @@ This remains repository-level validation. It does not claim any real game's art 
 [First Chromium repair exercise](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49979891566) reproduced a deliberately broken Escape binding. Reverting line 1 left desktop-pause failing. Reverting the binding at line 699 recovered all required routes and retained the independent edit. A fresh rerun also passed.
 
 The optional nested Git project test passed locally on Linux with Godot 4.8.stable.official.6b1d9928d, including a source-free PCK replay. This is separate from the historical Godot 4.7.2 fixture and does not change the project version policy.
+
+## Review follow-up exercise
+
+The [earlier desktop and mobile run](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/50028435323) and [PR #9 merge run](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/50029759868) supplied two real capture packets. A targeted AI visual check found the last digit of the mobile objective on a second line in the first run and the complete counter on one line in the second. The follow-up comparison reported resolution for mobile-playing.png and kept the other eleven observations unassessed. This check did not involve a human panel. Multi-reviewer conflicts are exercised with synthetic inputs.

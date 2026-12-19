@@ -246,6 +246,8 @@
   function updateHud() {
     const count = collectedCount();
     ui.shardCount.textContent = String(count);
+    // Clear the old journey immediately while keeping collection feedback animated.
+    ui.progress.style.transitionDuration = count === 0 ? "0s" : "";
     ui.progress.style.width = (count / 3 * 100) + "%";
     ui.objective.textContent = count < 3 ? "Find echoes · " + count + " / 3" : "Awaken beacon";
     ui.health.innerHTML = [0, 1, 2].map((index) => '<span class="' + (index < player.hearts ? "" : "empty") + '">♥</span>').join(" ");

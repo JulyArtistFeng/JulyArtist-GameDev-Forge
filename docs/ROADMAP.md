@@ -122,3 +122,7 @@ CI is verification-only and must never publish a tag, release, package or demo d
 ## Independent review handoff
 
 The [offline Lumenfall review](VISUAL_VALIDATION.md#lumenfall-runtime-review) binds a reviewer's findings to captured screens and audio for one build. The operator can pass the packet to a separate reviewer without sharing write access. This demonstrates evidence transfer only. Actual independent review, device coverage and comparisons with single-agent execution remain open.
+
+### Review follow-up
+
+[Convert findings to tasks and compare review rounds](VISUAL_VALIDATION.md#turn-findings-into-tasks). Evidence remains linked to each build. Conflicts and unassessed items stay open. This is sequential review support. Fresh-context independence, parallel host isolation and real-device testing remain unverified.
