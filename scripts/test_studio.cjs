@@ -9,7 +9,7 @@ require("node:child_process").execFileSync("python",["scripts/build_studio.py",o
  const browser=await chromium.launch();
  try{
   const p=await browser.newPage({viewport:{width:1360,height:940}});
-  const errors=[];p.on("pageerror",e=>errors.push(e.message));p.setDefaultTimeout(6000);
+  const errors=[];p.on("pageerror",e=>{errors.push(e.message);console.error(e.message)});p.setDefaultTimeout(6000);
   await p.goto(pathToFileURL(out+"/studio.html").href);
   const frame=p.frameLocator("#frame");
   async function command(value){await p.fill("#command",value);await p.press("#command","Enter")}
@@ -27,6 +27,10 @@ require("node:child_process").execFileSync("python",["scripts/build_studio.py",o
   await p.click("#redo");assert.equal(await p.inputValue("#field-levels"),"4");
   await save("save","project.json");
   await save("export","puzzle.html");
+  await p.setInputFiles("#load",{name:"bad.json",mimeType:"application/json",
+    buffer:Buffer.from(JSON.stringify({format:"forge-studio/1",settings:{kind:"puzzle",title:"<script>",levels:3,map:2}}))});
+  await p.waitForSelector("#status.bad");
+  assert.equal(await p.inputValue("#field-title"),"星港");
   await p.selectOption("#kind","action");
   await command("生命5，速度120，冲刺冷却1，脉冲冷却2秒");
   await frame.locator("#startButton").click();

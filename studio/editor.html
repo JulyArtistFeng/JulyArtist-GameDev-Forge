@@ -59,7 +59,7 @@ function compile(s){
  validate(s);
  if(s.kind==="puzzle")return assets.puzzle.replace("@@GAME@@",JSON.stringify({title:s.title,stages:assets.variants[s.map-1].slice(0,s.levels)}));
  return assets.game.replace("<h1>LUMEN<span>FALL</span></h1>",'<h1 style="font-size:clamp(20px,'+Math.min(8,70/s.title.length)+'vw,72px);letter-spacing:.03em">'+s.title+'</h1>')
- .replaceAll("LUMENFALL",s.title).replace("hearts: 3","hearts: "+s.life).replace("player.hearts = 3;","player.hearts = "+s.life+";")
+ .replace("<title>LUMENFALL","<title>"+s.title).replace("<span>LUMENFALL</span>","<span>"+s.title+"</span>").replace("hearts: 3","hearts: "+s.life).replace("player.hearts = 3;","player.hearts = "+s.life+";")
  .replace("[0, 1, 2].map","Array.from({length:"+s.life+"},(_,i)=>i).map")
  .replace(" * 205 * dt"," * "+205*s.speed/100+" * dt").replace(" * 175 * dt"," * "+175*s.speed/100+" * dt")
  .replace("player.dashCooldown = 1.25;","player.dashCooldown = "+s.dash+";")
