@@ -91,3 +91,16 @@ Do not claim "faster" unless the same task, baseline, model/tool access and time
 ## Reproducibility
 
 Keep the case JSON, exact prompt, baseline commit, project copy instructions, CI/runtime logs, build hash, screenshots, uncut capture, listening notes, score sheet and final decision together. Public reports must exclude private project data and credentials.
+
+## Compare matched attempts
+
+Generate a blank record with the first command. Fill the two arms for each paired attempt and copy the pair with a unique ID for every repetition. The arm names can identify two workflows running with identical resources. Use a separate file per case and configuration.
+
+```sh
+python scripts/compare_production_runs.py --template > runs.json
+python scripts/compare_production_runs.py --input runs.json
+```
+
+Record the brief SHA-256, immutable baseline, host and model versions, tool set, target device, engine and both budgets. Give every attempt a distinct evidence reference. Enter complete, failed or blocked for outcome. Keep failures in the record. Leave unknown telemetry and unassessed scores null. Only mark human_review true for documented human assessment. The evaluator cannot authenticate these declarations.
+
+The report shows the second arm minus the first. Negative time or cost means less was spent. Positive quality deltas favor the second arm. Timing comparisons require completion on both sides. Subjective scores also require human review on both sides. Cost and intervention counts include failed attempts when available. Check omitted counts and completion totals before interpreting any median. Fewer than three pairs is a pilot. More pairs alone cannot establish superiority.

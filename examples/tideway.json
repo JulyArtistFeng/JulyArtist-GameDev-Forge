@@ -1,0 +1,15 @@
+{
+  "format": "tideway/1",
+  "title": "引潮人",
+  "seed": 72026,
+  "stages": [
+    {"name": "初灯", "size": 4, "lights": 10},
+    {"name": "银湾", "size": 4, "lights": 12},
+    {"name": "回声岛", "size": 4, "lights": 14},
+    {"name": "白浪屿", "size": 5, "lights": 16},
+    {"name": "月落港", "size": 5, "lights": 18},
+    {"name": "北辰", "size": 5, "lights": 20},
+    {"name": "深蓝航道", "size": 6, "lights": 23},
+    {"name": "长夜尽头", "size": 6, "lights": 26}
+  ]
+}
