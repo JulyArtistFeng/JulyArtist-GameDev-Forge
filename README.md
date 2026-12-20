@@ -209,3 +209,9 @@ The original materials in this repository are released under the **MIT License**
 ## 多任务交接与复验
 
 [任务隔离操作说明](docs/COORDINATION.md)提供了按文件分配任务、检查越界修改和重新核对评审副本的命令。浏览器测试会把串行与并行构建结果逐字节对照实际试玩过的版本。这里测量的是构建进程，独立 AI 评审仍需单独记录。
+
+## 从同一份关卡生成 Godot 工程
+
+运行 `python scripts/build_tideway_godot.py my-game`，在 Godot 4.8 中导入新目录下的 `project.godot`，按 F5 运行。鼠标单击或方向键移动，Backspace 撤回，H 提示，R 重置，M 静音，过关后按 Enter 继续。自定义数据可通过 `--brief` 传入，格式见 examples/tideway.json。浏览器和 Godot 使用相同的关卡路线，显示和操作各自实现。Godot 版暂不支持网页存档或 Studio 的项目文件。
+
+[Godot 工程复验步骤](docs/TIDEWAY_GODOT.md)

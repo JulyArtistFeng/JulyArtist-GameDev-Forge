@@ -1,0 +1,206 @@
+extends Node2D
+
+const PAYLOAD := "@@B64@@"
+const EXPECTED := "@@DIGEST@@"
+const SEA := Color("0a253a")
+const MINT := Color("8ff5cf")
+const GOLD := Color("ffd889")
+const DUSK := Color("80a6be")
+var game: Dictionary
+var level := 0
+var size_n: int
+var path: Array[int] = []
+var trail: Array[int] = []
+var hint := -1
+var note := ""
+var font := SystemFont.new()
+var speaker := AudioStreamPlayer.new()
+var sound := true
+var clock := 0.0
+
+func _ready():
+    var raw := Marshalls.base64_to_raw(PAYLOAD).get_string_from_utf8()
+    if raw.sha256_text() != EXPECTED:
+        push_error("Level data mismatch")
+        get_tree().quit(1)
+        return
+    game = JSON.parse_string(raw)
+    font.font_names = PackedStringArray(["Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "DejaVu Sans"])
+    add_child(speaker)
+    start(0)
+    if DisplayServer.get_name() == "headless" and OS.get_environment("FORGE_TIDEWAY_TEST") == "1":
+        call_deferred("journey")
+
+func start(i: int):
+    level = i
+    var stage: Dictionary = game.stages[i]
+    size_n = int(stage.size)
+    path.clear()
+    for v in stage.path:
+        path.append(int(v))
+    trail = [path[0]]
+    hint = -1
+    note = "Connect every light. Reach the gold ring last."
+    queue_redraw()
+
+func center(v: int) -> Vector2:
+    var step := 456.0 / size_n
+    return Vector2(42,192) + Vector2(v % size_n + 0.5, floori(float(v)/size_n) + 0.5)*step
+
+func won() -> bool:
+    return trail.back() == path.back() and trail.size() == path.size()
+
+func chime():
+    if not sound:
+        return
+    var wave := AudioStreamWAV.new()
+    wave.format = AudioStreamWAV.FORMAT_16_BITS
+    wave.mix_rate = 22050
+    var pcm := PackedByteArray()
+    pcm.resize(17640)
+    var hz := 220.0 * pow(2.0, [0,3,5,7,10,12,15,17,19][trail.size()%9]/12.0)
+    for i in range(8820):
+        var t := i/22050.0
+        pcm.encode_s16(i*2, int(4200*sin(TAU*hz*t)*minf(1,t*80)*exp(-15*t)))
+    wave.data = pcm
+    speaker.stream = wave
+    speaker.play()
+
+func move_to(v: int):
+    if won() or not path.has(v):
+        return
+    hint = -1
+    if trail.size()>1 and v == trail[-2]:
+        trail.pop_back()
+        note = "One step back."
+    elif trail.has(v) or center(v).distance_to(center(trail.back())) > 457.0/size_n:
+        note = "Choose an adjacent light."
+    elif v == path.back() and trail.size()+1 != path.size():
+        note = "Light every beacon first."
+    else:
+        trail.append(v)
+        chime()
+        note = "Harbour reached!" if won() else "Follow the lights."
+    queue_redraw()
+
+func control(i: int):
+    hint = -1
+    if i == 3:
+        sound = not sound
+        if not sound:
+            speaker.stop()
+    elif won():
+        if i == 1:
+            start((level+1)%game.stages.size())
+    elif i == 0 and trail.size()>1:
+        move_to(trail[-2])
+    elif i == 1:
+        start(level)
+    elif i == 2:
+        if trail == path.slice(0,trail.size()):
+            hint = path[trail.size()]
+            note = "Go to the halo."
+        else:
+            note = "Undo until you rejoin the route."
+    queue_redraw()
+
+func tap(p: Vector2):
+    if Rect2(382,25,126,60).has_point(p):
+        control(3)
+    elif Rect2(36,740,468,72).has_point(p):
+        control(int((p.x-36)/156))
+    else:
+        for v in path:
+            if center(v).distance_to(p) <= 212.0/size_n:
+                move_to(v)
+                return
+
+func _input(e):
+    if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed:
+        tap(e.position)
+    if e is InputEventKey and e.pressed and not e.echo:
+        match e.keycode:
+            KEY_BACKSPACE: control(0)
+            KEY_R, KEY_ENTER: control(1)
+            KEY_H: control(2)
+            KEY_M: control(3)
+            KEY_UP: move_to(trail.back()-size_n)
+            KEY_DOWN: move_to(trail.back()+size_n)
+            KEY_LEFT: move_to(trail.back()-1)
+            KEY_RIGHT: move_to(trail.back()+1)
+
+func _process(delta):
+    clock += delta
+    queue_redraw()
+
+func label_at(x, y, text, px, color, width):
+    draw_string(font, Vector2(x,y), text, HORIZONTAL_ALIGNMENT_CENTER, width, px, color)
+
+func _draw():
+    for i in range(72):
+        draw_circle(Vector2((i*109)%540,(i*i*13)%850),1.1,Color(0.6,0.9,1,0.22+sin(i+clock)*0.13))
+    label_at(30,60,"T I D E W A Y",17,MINT,145)
+    label_at(382,60,"Sound on" if sound else "Muted",16,DUSK,126)
+    label_at(10,119,str(game.title),33,Color.WHITE,520)
+    label_at(10,160,"%02d / %02d    ·    %s" % [level+1,game.stages.size(),game.stages[level].name],18,GOLD,520)
+    for v in range(size_n*size_n):
+        var pos := center(v)
+        draw_circle(pos, 200.0/size_n, SEA if path.has(v) else Color("091725"))
+        draw_circle(pos, 3, DUSK if path.has(v) else SEA)
+    for i in range(1,trail.size()):
+        draw_line(center(trail[i-1]),center(trail[i]),MINT,4,true)
+    for v in path:
+        var pos := center(v)
+        var color := GOLD if v==path.back() or v==hint else MINT if trail.has(v) else DUSK
+        if trail.has(v):
+            draw_circle(pos,21,Color(color,0.13))
+        draw_circle(pos,7,color)
+        if v==path.back() or v==hint or v==trail.back():
+            draw_arc(pos,17+sin(clock*3)*2,0,TAU,48,color,2,true)
+    label_at(10,690,note,18,MINT,520)
+    label_at(10,718,"%d / %d" % [trail.size(),path.size()],16,DUSK,520)
+    for i in range(3):
+        if won() and i!=1:
+            continue
+        draw_rect(Rect2(40+i*156,745,148,60),GOLD if won() else SEA)
+        var title := "Next" if level+1<game.stages.size() else "Play again"
+        label_at(40+i*156,782,title if won() else ["Undo","Reset","Hint"][i],18,SEA if won() else MINT,148)
+
+func press_at(p: Vector2):
+    var event := InputEventMouseButton.new()
+    event.button_index = MOUSE_BUTTON_LEFT
+    event.position = p
+    event.pressed = true
+    _input(event)
+
+func journey():
+    for i in range(game.stages.size()):
+        if level != i or trail.size()!=1:
+            return fail_run()
+        press_at(center(path.back()))
+        press_at(Vector2(426,775))
+        if trail.size()!=1 or hint!=path[1]:
+            return fail_run()
+        press_at(center(path[1]))
+        if trail.size()!=2 or speaker.stream == null:
+            return fail_run()
+        press_at(Vector2(114,775))
+        if trail.size()!=1:
+            return fail_run()
+        for v in path.slice(1):
+            press_at(center(v))
+        if not won():
+            return fail_run()
+        print("STAGE_OK ", i+1, " ", trail.size())
+        press_at(Vector2(270,775))
+    if level != 0 or trail.size()!=1:
+        return fail_run()
+    speaker.stop()
+    speaker.stream = null
+    await get_tree().create_timer(0.6).timeout
+    print("TIDEWAY_OK ", game.stages.size(), " ", EXPECTED)
+    get_tree().quit()
+
+func fail_run():
+    push_error("Tideway journey failed at stage " + str(level+1))
+    get_tree().quit(1)

@@ -130,3 +130,7 @@ The [offline Lumenfall review](VISUAL_VALIDATION.md#lumenfall-runtime-review) bi
 ### M4.1 — Scoped delivery and replay
 
 [Prepare scoped tasks and check the review snapshot](COORDINATION.md). The browser job compares serial and concurrent builds of Tideway and Studio against the played files. These are deterministic builders. The M2/M3 exit conditions, real isolated agent trials and independent review are tracked separately.
+
+### M3.10 — Playable Godot project
+
+[Build Tideway and replay the exported project](TIDEWAY_GODOT.md) from the same brief as its browser version. The installed-engine test covers eight stages through the game input handler in source and PCK. Visual review, actual device input and listening are separate checks.
