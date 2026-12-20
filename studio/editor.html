@@ -20,6 +20,14 @@ label input,select{width:62%;min-width:0}#kind,form input{width:100%}hr{border:0
 #stage.phone{max-width:392px;height:760px}#stage:fullscreen{width:100%;max-width:none;height:100%;border-radius:0}
 #status{color:#abe5cc;min-height:26px}#status.bad{color:#ffb593}#load{display:none}#guide{line-height:1.9}
 @media(max-width:850px){main{display:block}aside{min-height:0;padding:16px}section{padding:14px}header{padding:14px}header strong{width:100%}#stage{height:790px}hr{margin:12px 0}header small{display:none}}
+dialog{color:inherit;background:#181c20;border:1px solid #424d59;border-radius:18px;width:min(94vw,430px);padding:20px}
+dialog::backdrop{background:#05090cca}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0}
+#tiles button{aspect-ratio:1;padding:0;font-size:17px}
+#tiles .lit{background:#22474b;color:#b5fff0;border-color:#58bcb5}
+#tiles .end{background:#ffbd86;color:#241909}
+#design{width:100%;color:#b5fff0}
+#verdict{display:block;min-height:48px}
 </style>
 <header><strong><em>✦</em> 七月 · 游戏工坊 <small> / GAMEDEV FORGE</small></strong>
 <div class="row"><button id="open">打开项目</button><input id="load" type="file" accept=".json"><button id="save">保存项目</button><button class="primary" id="export">导出游戏 ↓</button></div></header>
@@ -30,6 +38,14 @@ label input,select{width:62%;min-width:0}#kind,form input{width:100%}hr{border:0
 <p id="guide"></p>
 <hr><div class="row"><b>游戏参数</b><small>自动预览</small></div>
 <div id="controls"></div>
+<button id="design">设计第一关</button>
+<dialog id="maker" aria-labelledby="heading">
+<div class="row"><strong id="heading">设计第一关 · 4 × 4</strong><button id="cancel">取消</button></div>
+<p>点击格子切换航灯与礁石。起点和终点固定，必须沿上下左右经过每盏灯恰好一次。数字显示解题顺序。</p>
+<div class="row"><button id="generate">随机生成</button><button id="repair">自动修复</button><button id="clearMap">恢复预设</button></div>
+<div id="tiles"></div><output id="verdict" aria-live="polite"></output>
+<button id="commitMap" class="primary">应用并试玩</button>
+</dialog>
 <p>参数修改后会重新加载游戏。保存项目可继续编辑，导出游戏可离线游玩。</p>
 <hr><div class="row"><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button><button id="reset">恢复默认</button></div>
 </aside>
@@ -46,18 +62,40 @@ const defaults={puzzle:{kind:"puzzle",title:"引潮人",levels:8,map:1},action:{
 const fields={title:["名称"],levels:["关卡",1,8,1],map:["地图",1,6,1],life:["生命",1,5,1],speed:["速度",60,160,5],dash:["冲刺冷却",0.5,3,.05],pulse:["脉冲冷却",1,6,.1]};
 let historyList=[defaults.puzzle],at=0;
 const current=()=>historyList[at];
+// Endpoints stay fixed. A 16-cell board bounds the search even for imported files.
+function routes(mask){
+ if(!Number.isInteger(mask)||mask<0||mask>65535||(mask&32769)!==32769)return [];
+ const answers=[],path=[0];
+ function visit(v,left){
+  if(v===15){if(!left&&path.length>=7)answers.push([...path]);return}
+  for(const w of [v-4,v+4,v-1,v+1]){
+   if(w<0||w>15||!(left&(1<<w))||Math.abs(v%4-w%4)>1)continue;
+   path.push(w);visit(w,left^(1<<w));path.pop();
+   if(answers.length===2)return
+  }
+ }
+ visit(0,mask^1);return answers
+}
 function validate(s){
- if(!s||typeof s.kind!=="string"||!Object.hasOwn(defaults,s.kind)||JSON.stringify(Object.keys(s).sort())!==JSON.stringify(Object.keys(defaults[s.kind]).sort()))throw Error("项目字段不匹配");
+ if(!s||typeof s.kind!=="string"||!Object.hasOwn(defaults,s.kind)||JSON.stringify(Object.keys(s).filter(k=>k!=="board"||s.kind!=="puzzle").sort())!==JSON.stringify(Object.keys(defaults[s.kind]).sort()))throw Error("项目字段不匹配");
  if(typeof s.title!=="string"||!/^[- A-Za-z0-9\u4e00-\u9fff·]{1,10}$/.test(s.title)||!s.title.trim())throw Error("名称限 1–10 个中英文、数字、空格、短横或间隔号");
  for(const [k,v] of Object.entries(s)){
   if(k==="kind"||k==="title")continue;
+  if(k==="board"){
+   if(routes(v).length!==1)throw Error("自定义关卡需要唯一解");
+   continue
+  }
   const [label,min,max,step]=fields[k];
   if(!Number.isFinite(v)||v<min||v>max||Math.abs(v/step-Math.round(v/step))>1e-7)throw Error(label+"范围 "+min+"–"+max+"，步长 "+step)
  }
 }
 function compile(s){
  validate(s);
- if(s.kind==="puzzle")return assets.puzzle.replace("@@GAME@@",JSON.stringify({title:s.title,stages:assets.variants[s.map-1].slice(0,s.levels)}));
+ if(s.kind==="puzzle"){
+  const stages=assets.variants[s.map-1].slice(0,s.levels);
+  if(s.board)stages[0]={name:"自定航线",size:4,path:routes(s.board)[0]};
+  return assets.puzzle.replace("@@GAME@@",JSON.stringify({title:s.title,stages}))
+ }
  return assets.game.replace("<h1>LUMEN<span>FALL</span></h1>",'<h1 style="font-size:clamp(20px,'+Math.min(8,70/s.title.length)+'vw,72px);letter-spacing:.03em">'+s.title+'</h1>')
  .replace("<title>LUMENFALL","<title>"+s.title).replace("<span>LUMENFALL</span>","<span>"+s.title+"</span>").replace("hearts: 3","hearts: "+s.life).replace("player.hearts = 3;","player.hearts = "+s.life+";")
  .replace("[0, 1, 2].map","Array.from({length:"+s.life+"},(_,i)=>i).map")
@@ -68,6 +106,8 @@ function compile(s){
 function say(msg,bad=false){$("#status").textContent=msg;$("#status").className=bad?"bad":""}
 function draw(){
  const s=current(), puzzle=s.kind==="puzzle";
+ $("#design").hidden=!puzzle;
+ $("#design").textContent=s.board?"编辑第一关 · 自定航线":"设计第一关";
  $("#kind").value=s.kind;$("#name").textContent=s.title;
  $("#command").placeholder=puzzle?"改名为星港，4关，地图3":"生命5，速度120，冲刺冷却1";
  $("#guide").textContent="使用下列参数名和数字，逗号分隔。例如："+$("#command").placeholder+"。仅支持列出的指令。";
@@ -87,6 +127,48 @@ function apply(s){
  try{validate(s);historyList.splice(at+1);historyList.push(s);if(historyList.length>80)historyList.shift();at=historyList.length-1;draw();return true}
  catch(e){say(e.message,true);return false}
 }
+let draft,options;
+function validBoards(){
+ if(!options){
+  options=[];
+  for(let i=32769;i<=65535;i+=2)if(routes(i).length===1)options.push(i)
+ }
+ return options
+}
+function paint(note=""){
+ const paths=routes(draft),ok=paths.length===1;
+ $("#commitMap").disabled=!ok;$("#repair").disabled=ok;
+ $("#verdict").textContent=note+(ok?"唯一解 · 共 "+paths[0].length+" 格":paths.length?"存在多条路线，请调整航灯。":"无法通关，请调整航灯。");
+ for(let i=0;i<16;i++){
+  const b=$("#tiles").children[i],lit=!!(draft&(1<<i));
+  b.className=b.disabled?"end":lit?"lit":"";
+  b.textContent=i===0?"起":i===15?"终":!lit?"·":ok?paths[0].indexOf(i)+1:"✦";
+  b.setAttribute("aria-pressed",String(lit))
+ }
+}
+for(let i=0;i<16;i++){
+ const b=document.createElement("button");
+ b.id="tile"+i;b.disabled=i===0||i===15;
+ b.setAttribute("aria-label","第"+(1+(i>>2))+"行第"+(1+i%4)+"列");
+ b.onclick=()=>{draft^=1<<i;paint()};$("#tiles").append(b)
+}
+$("#design").onclick=()=>{draft=current().board||34959;paint();$("#maker").showModal()};
+$("#cancel").onclick=()=>$("#maker").close();
+$("#generate").onclick=()=>{
+ const pool=validBoards().filter(v=>v!==draft);
+ draft=pool[Math.floor(Math.random()*pool.length)];paint()
+};
+$("#repair").onclick=()=>{
+ let best,dist=17;
+ for(const mask of validBoards()){
+  let d=0;
+  for(let x=draft^mask;x;x&=x-1)d++;
+  if(d<dist){dist=d;best=mask}
+ }
+ draft=best;paint("已最少改动 "+dist+" 格 · ")
+};
+$("#commitMap").onclick=()=>{if(apply({...current(),board:draft}))$("#maker").close()};
+$("#clearMap").onclick=()=>{const s={...current()};delete s.board;if(apply(s))$("#maker").close()};
 $("#kind").onchange=e=>{apply(defaults[e.target.value]);$("#command").value=""};
 $("#undo").onclick=()=>{at--;draw()};$("#redo").onclick=()=>{at++;draw()};
 $("#reset").onclick=()=>apply(defaults[current().kind]);
