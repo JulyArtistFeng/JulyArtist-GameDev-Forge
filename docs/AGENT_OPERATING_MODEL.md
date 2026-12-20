@@ -122,3 +122,7 @@ Do not claim the team is faster or better because it has more agents or Skills. 
 - No unapproved engine migration, destructive migration, dependency installation, public upload of private assets or paid-service switch.
 - No store submission, external publishing, account action or deployment without explicit authorization.
 - If a required tool or device is absent, report BLOCKED or NOT ASSESSED and continue independent work where safe.
+
+## Executable handoff
+
+Use the [scoped batch commands](COORDINATION.md) for a clean local Git project when exact file ownership is known. This verifies candidate bytes without granting shared write access or inferring approval. The host still owns isolation, review assignment and the decision to integrate.
