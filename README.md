@@ -130,6 +130,20 @@ The core is engine-, language-, platform-, model- and vendor-neutral. Adapters a
 
 An adapter's presence does not make its engine mandatory. Fixture runtime does not prove the full game project, macOS, mobile devices, visual quality or audio quality.
 
+## Play a generated game
+
+From the repository root, use Python 3.12+ to build **引潮人 / Tideway** in a new directory.
+
+```sh
+python scripts/build_tideway.py my-game
+```
+
+Open `my-game/index.html` in a browser. Drag, tap or use the arrow keys to visit every light once before reaching the boat. The generated file works offline with no package installation or API key. Save persistence depends on browser storage. The output also contains the brief and build digests.
+
+To create a variation, copy `examples/tideway.json`, edit the title, seed and stages, and pass `--brief your-copy.json`. Choose 1–24 stages, grid size 4–6 and between 2n and n²−2 lights for grid width n. The compiler rejects unknown fields and stops if it cannot verify uniqueness within the search budget. The fixed mechanics apply only to this route puzzle. Other designs use the normal production workflow below.
+
+CI exercises every sample stage on Chromium with keyboard and emulated touch, plus reload, undo, hints, drag and replay. Inspect `test-results/tideway/journey.json` and the captures in the browser diagnostics. The replay uses the generated solution. It checks execution, not player difficulty. For controlled comparisons, see [matched attempts](docs/PRODUCTION_BENCHMARK_PROTOCOL.md#compare-matched-attempts).
+
 ## Quick start
 
 1. Open the target game repository and read its own instructions first.
