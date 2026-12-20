@@ -143,6 +143,8 @@ python scripts/build_studio.py studio.html
 | 引潮人 | 改名为星港，4关，地图3 | 6 组固定地图，每组 1–8 关 |
 | 微光之境 | 生命5，速度120，冲刺冷却1，脉冲冷却2秒 | 生命 1–5，速度 60–160%，冲刺 0.5–3 秒，脉冲 1–6 秒 |
 
+在「引潮人」中点击「设计第一关」可自己摆放航灯，或随机生成一关。4×4 棋盘的起终点固定。自动修复会从全部 116 种唯一解布局中选择改动格数最少的一种。按「应用并试玩」后自定关卡替换第一关，切换地图仍保留。选择「恢复预设」移除自定关卡。新编辑器可打开旧项目，带自定关卡的项目需要新编辑器。
+
 指令采用固定语法。任一参数无效时整条指令不生效。切换玩法会加载默认值，可撤销。保存项目会下载参数文件，重新打开后可继续编辑。导出游戏会生成可单独运行的 HTML。编辑器中的窄屏模式只改变视口宽度，不能代替实体设备测试。预览每次修改都会重新开始，请在关闭页面前保存需要保留的参数。
 
 The offline studio is an optional browser adapter for these two rule sets. Use the main orchestrator for other approved designs. The browser job checks both exported games, including a four-stage puzzle and an action victory. Automated completion measures functionality only.

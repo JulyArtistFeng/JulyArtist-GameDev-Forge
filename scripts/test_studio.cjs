@@ -1,3 +1,4 @@
+require("./check_boards.cjs");
 const {chromium}=require("@playwright/test");
 const fs=require("node:fs");
 const {pathToFileURL}=require("node:url");
@@ -25,7 +26,19 @@ require("node:child_process").execFileSync("python",["scripts/build_studio.py",o
   assert.equal(await p.inputValue("#field-map"),"3");
   await p.click("#undo");assert.equal(await p.inputValue("#field-levels"),"8");
   await p.click("#redo");assert.equal(await p.inputValue("#field-levels"),"4");
+  await p.click("#design");
+  await p.click("#tile1");
+  assert(await p.isDisabled("#commitMap"));
+  await p.click("#repair");
+  assert.match(await p.textContent("#verdict"),/改动 1 格/);
+  await p.click("#generate");
+  await p.click("#commitMap");
+  await frame.getByText(/自定航线/).first().waitFor();
   await save("save","project.json");
+  const custom=JSON.parse(fs.readFileSync(out+"/project.json","utf8")).settings.board;
+  assert(custom && custom!==34959);
+  await p.click("#design");await p.click("#clearMap");
+  await p.click("#undo");
   await save("export","puzzle.html");
   await p.setInputFiles("#load",{name:"bad.json",mimeType:"application/json",
     buffer:Buffer.from(JSON.stringify({format:"forge-studio/1",settings:{kind:"puzzle",title:"<script>",levels:3,map:2}}))});
@@ -39,11 +52,13 @@ require("node:child_process").execFileSync("python",["scripts/build_studio.py",o
   await save("export","action.html");
   await p.setInputFiles("#load",out+"/project.json");
   await frame.getByText("星港",{exact:true}).waitFor();
+  await frame.getByText(/自定航线/).first().waitFor();
   await p.setViewportSize({width:390,height:844});
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await p.goto(pathToFileURL(out+"/puzzle.html").href);
   const levels=JSON.parse(await p.locator("#brief").textContent()).stages;
   assert.equal(levels.length,4);
+  assert.equal(levels[0].path.reduce((mask,v)=>mask|(1<<v),0),custom);
   for(const level of levels){
    for(const v of level.path.slice(1))await p.click('[data-v="'+v+'"]');
    await p.click("#next");
