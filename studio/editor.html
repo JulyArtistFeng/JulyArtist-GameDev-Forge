@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七月 · 游戏工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f1e9;background:#101316;font:14px/1.55 system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit;border:1px solid #363c43;border-radius:9px;background:#20252a;padding:10px 13px;min-height:42px}
+button{cursor:pointer;font-weight:540}button:disabled{opacity:.4;cursor:default}button:enabled:hover{filter:brightness(1.24)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #afe0bf}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:16px 3vw;border-bottom:1px solid #31373e}strong{font-size:18px;letter-spacing:1px}
+em{font-style:normal;color:#ffb678}small{font:12px monospace;color:#acb6bf;letter-spacing:1px}
+main{display:grid;grid-template-columns:315px minmax(0,1fr);max-width:1700px;margin:auto}
+aside{background:#181c20;padding:22px;border-right:1px solid #31373e;min-height:calc(100vh - 80px)}
+section{padding:20px 2vw;min-width:0}h2{font-size:14px;color:#b8c7cf;margin:0 0 12px}
+p{color:#a6b1b9;margin:9px 0 16px;font-size:13px}label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:11px 0}
+label input,select{width:62%;min-width:0}#kind,form input{width:100%}hr{border:0;border-top:1px solid #333941;margin:21px 0}
+.primary{background:#ffbd86;color:#221b16;border:0;font-weight:650}form button{margin-top:8px;width:100%}
+#frame{display:block;width:100%;height:100%;border:0;background:#081920;border-radius:12px}
+#stage{margin:14px auto;height:clamp(660px,calc(100svh - 220px),920px);border:1px solid #384a53;border-radius:13px;overflow:hidden}
+#stage.phone{max-width:392px;height:760px}#stage:fullscreen{width:100%;max-width:none;height:100%;border-radius:0}
+#status{color:#abe5cc;min-height:26px}#status.bad{color:#ffb593}#load{display:none}#guide{line-height:1.9}
+@media(max-width:850px){main{display:block}aside{min-height:0;padding:16px}section{padding:14px}header{padding:14px}header strong{width:100%}#stage{height:790px}hr{margin:12px 0}header small{display:none}}
+</style>
+<header><strong><em>✦</em> 七月 · 游戏工坊 <small> / GAMEDEV FORGE</small></strong>
+<div class="row"><button id="open">打开项目</button><input id="load" type="file" accept=".json"><button id="save">保存项目</button><button class="primary" id="export">导出游戏 ↓</button></div></header>
+<main><aside>
+<h2>选择玩法</h2>
+<select id="kind" aria-label="选择玩法"><option value="puzzle">引潮人 · 连线解谜</option><option value="action">微光之境 · 探索冒险</option></select>
+<hr><h2>用中文调整</h2><form><input id="command" aria-label="调整指令" autocomplete="off"><button class="primary">应用并试玩</button></form>
+<p id="guide"></p>
+<hr><div class="row"><b>游戏参数</b><small>自动预览</small></div>
+<div id="controls"></div>
+<p>参数修改后会重新加载游戏。保存项目可继续编辑，导出游戏可离线游玩。</p>
+<hr><div class="row"><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button><button id="reset">恢复默认</button></div>
+</aside>
+<section><div class="row"><div><small>PLAYTEST</small>　<b id="name"></b></div><div class="row"><button id="phone">窄屏预览</button><button id="full">全屏试玩</button></div></div>
+<div id="stage"><iframe id="frame" sandbox="allow-scripts" title="游戏试玩"></iframe></div>
+<footer><span id="status" role="status"></span><small>LOCAL / OFFLINE</small></footer>
+<p id="help"></p>
+</section></main>
+<script type="application/json" id="assets">@@BUNDLE@@</script>
+<script>
+"use strict";
+const assets=JSON.parse(document.querySelector("#assets").textContent), $=s=>document.querySelector(s);
+const defaults={puzzle:{kind:"puzzle",title:"引潮人",levels:8,map:1},action:{kind:"action",title:"微光之境",life:3,speed:100,dash:1.25,pulse:3.2}};
+const fields={title:["名称"],levels:["关卡",1,8,1],map:["地图",1,6,1],life:["生命",1,5,1],speed:["速度",60,160,5],dash:["冲刺冷却",0.5,3,.05],pulse:["脉冲冷却",1,6,.1]};
+let historyList=[defaults.puzzle],at=0;
+const current=()=>historyList[at];
+function validate(s){
+ if(!s||typeof s.kind!=="string"||!Object.hasOwn(defaults,s.kind)||JSON.stringify(Object.keys(s).sort())!==JSON.stringify(Object.keys(defaults[s.kind]).sort()))throw Error("项目字段不匹配");
+ if(typeof s.title!=="string"||!/^[- A-Za-z0-9\u4e00-\u9fff·]{1,10}$/.test(s.title)||!s.title.trim())throw Error("名称限 1–10 个中英文、数字、空格、短横或间隔号");
+ for(const [k,v] of Object.entries(s)){
+  if(k==="kind"||k==="title")continue;
+  const [label,min,max,step]=fields[k];
+  if(!Number.isFinite(v)||v<min||v>max||Math.abs(v/step-Math.round(v/step))>1e-7)throw Error(label+"范围 "+min+"–"+max+"，步长 "+step)
+ }
+}
+function compile(s){
+ validate(s);
+ if(s.kind==="puzzle")return assets.puzzle.replace("@@GAME@@",JSON.stringify({title:s.title,stages:assets.variants[s.map-1].slice(0,s.levels)}));
+ return assets.game.replace("<h1>LUMEN<span>FALL</span></h1>",'<h1 style="font-size:clamp(20px,'+Math.min(8,70/s.title.length)+'vw,72px);letter-spacing:.03em">'+s.title+'</h1>')
+ .replace("<title>LUMENFALL","<title>"+s.title).replace("<span>LUMENFALL</span>","<span>"+s.title+"</span>").replace("hearts: 3","hearts: "+s.life).replace("player.hearts = 3;","player.hearts = "+s.life+";")
+ .replace("[0, 1, 2].map","Array.from({length:"+s.life+"},(_,i)=>i).map")
+ .replace(" * 205 * dt"," * "+205*s.speed/100+" * dt").replace(" * 175 * dt"," * "+175*s.speed/100+" * dt")
+ .replace("player.dashCooldown = 1.25;","player.dashCooldown = "+s.dash+";")
+ .replace("player.pulseCooldown = 3.2;","player.pulseCooldown = "+s.pulse+";")
+}
+function say(msg,bad=false){$("#status").textContent=msg;$("#status").className=bad?"bad":""}
+function draw(){
+ const s=current(), puzzle=s.kind==="puzzle";
+ $("#kind").value=s.kind;$("#name").textContent=s.title;
+ $("#command").placeholder=puzzle?"改名为星港，4关，地图3":"生命5，速度120，冲刺冷却1";
+ $("#guide").textContent="使用下列参数名和数字，逗号分隔。例如："+$("#command").placeholder+"。仅支持列出的指令。";
+ $("#help").textContent=puzzle?"从灯塔出发，点亮所有航灯后到达帆船。预览不保留局内存档，导出后可在支持存储的浏览器续玩。":"点击 BEGIN THE JOURNEY 开始。方向键移动，Shift 冲刺，E 脉冲，F 激活信标。收集三枚碎片后前往最右侧。";
+ $("#controls").replaceChildren();
+ for(const k of Object.keys(defaults[s.kind]).slice(1)){
+  const [label,min,max,step]=fields[k],line=document.createElement("label"),input=document.createElement("input");
+  line.textContent=label+(k==="speed"?" %":k==="dash"||k==="pulse"?" 秒":"");
+  if(k!=="title")Object.assign(input,{type:"number",min,max,step});
+  input.value=s[k];input.id="field-"+k;input.onchange=()=>{if(!apply({...s,[k]:k==="title"?input.value:Number(input.value)}))input.value=s[k]};
+  line.append(input);$("#controls").append(line)
+ }
+ $("#undo").disabled=at===0;$("#redo").disabled=at===historyList.length-1;
+ $("#frame").srcdoc=compile(s);say("已载入 · "+s.title)
+}
+function apply(s){
+ try{validate(s);historyList.splice(at+1);historyList.push(s);if(historyList.length>80)historyList.shift();at=historyList.length-1;draw();return true}
+ catch(e){say(e.message,true);return false}
+}
+$("#kind").onchange=e=>{apply(defaults[e.target.value]);$("#command").value=""};
+$("#undo").onclick=()=>{at--;draw()};$("#redo").onclick=()=>{at++;draw()};
+$("#reset").onclick=()=>apply(defaults[current().kind]);
+$("form").onsubmit=e=>{
+ e.preventDefault();const s={...current()};
+ for(const raw of $("#command").value.split(/[,，、；;]/)){
+  const part=raw.trim(),title=/^(?:改名为|名称|叫)\s*(.+)$/.exec(part);
+  if(title){s.title=title[1];continue}
+  const m=/^(关卡|地图|生命|速度|冲刺冷却|脉冲冷却)?\s*(?:改为|设为)?\s*(\d+(?:\.\d+)?)\s*(关|秒|%)?$/.exec(part);
+  const key=m&&Object.keys(s).find(k=>fields[k]?.[0]===(m[1]||"关卡"));
+  if(!key||(!m[1]&&m[3]!=="关")||(m[3]&&m[3]!==({levels:"关",pulse:"秒",dash:"秒",speed:"%"})[key]))return say("未识别："+part+"。本次修改未应用。",true);
+  s[key]=Number(m[2])
+ }
+ if(apply(s))$("#command").value=""
+};
+function download(name,data,type){
+ const link=document.createElement("a");link.download=name;link.href=URL.createObjectURL(new Blob([data],{type}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+$("#save").onclick=()=>download("project.json",JSON.stringify({format:"forge-studio/1",settings:current()},null,2),"application/json");
+$("#export").onclick=()=>download(current().title+".html",compile(current()),"text/html");
+$("#open").onclick=()=>$("#load").click();
+$("#load").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>8192)throw Error();const doc=JSON.parse(await f.text());if(doc.format!=="forge-studio/1")throw Error();apply(doc.settings)}
+ catch{say("项目文件无效，原版本已保留。",true)}finally{e.target.value=""}
+};
+$("#phone").onclick=e=>{e.target.textContent=$("#stage").classList.toggle("phone")?"宽屏预览":"窄屏预览"};
+$("#full").onclick=()=>$("#stage").requestFullscreen?.().catch(()=>say("当前浏览器不支持全屏",true));
+draw()
+</script></html>

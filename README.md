@@ -130,6 +130,23 @@ The core is engine-, language-, platform-, model- and vendor-neutral. Adapters a
 
 An adapter's presence does not make its engine mandatory. Fixture runtime does not prove the full game project, macOS, mobile devices, visual quality or audio quality.
 
+## 中文离线游戏工坊
+
+在仓库根目录运行下方命令，双击生成的 HTML 即可编辑、试玩和导出。也可以从成功的浏览器 CI 产物中打开 `test-results/studio/studio.html`。工作台不需要账号、服务器或 API 密钥。
+
+```sh
+python scripts/build_studio.py studio.html
+```
+
+| 玩法 | 可输入的指令示例 | 支持范围 |
+| --- | --- | --- |
+| 引潮人 | 改名为星港，4关，地图3 | 6 组固定地图，每组 1–8 关 |
+| 微光之境 | 生命5，速度120，冲刺冷却1，脉冲冷却2秒 | 生命 1–5，速度 60–160%，冲刺 0.5–3 秒，脉冲 1–6 秒 |
+
+指令采用固定语法。任一参数无效时整条指令不生效。切换玩法会加载默认值，可撤销。保存项目会下载参数文件，重新打开后可继续编辑。导出游戏会生成可单独运行的 HTML。编辑器中的窄屏模式只改变视口宽度，不能代替实体设备测试。预览每次修改都会重新开始，请在关闭页面前保存需要保留的参数。
+
+The offline studio is an optional browser adapter for these two rule sets. Use the main orchestrator for other approved designs. The browser job checks both exported games, including a four-stage puzzle and an action victory. Automated completion measures functionality only.
+
 ## Play a generated game
 
 From the repository root, use Python 3.12+ to build **引潮人 / Tideway** in a new directory.
