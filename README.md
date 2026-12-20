@@ -205,3 +205,7 @@ The core is engine-, language-, platform-, model- and vendor-neutral. Engine-spe
 See [asset rights and provenance policy](docs/RIGHTS_AND_PROVENANCE.md), [roadmap](docs/ROADMAP.md), [definition of done](docs/DEFINITION_OF_DONE.md), [engine adapter contract](docs/ENGINE_ADAPTER_CONTRACT.md), [validation report](docs/VALIDATION_REPORT.md) and [visual validation](docs/VISUAL_VALIDATION.md).
 
 The original materials in this repository are released under the **MIT License**. The license applies only to original JulyArtist-GameDev-Forge materials; linked or referenced third-party projects and materials retain their own licenses and terms. See [LICENSE](LICENSE) and [LICENSE_STATUS.md](LICENSE_STATUS.md).
+
+## 多任务交接与复验
+
+[任务隔离操作说明](docs/COORDINATION.md)提供了按文件分配任务、检查越界修改和重新核对评审副本的命令。浏览器测试会把串行与并行构建结果逐字节对照实际试玩过的版本。这里测量的是构建进程，独立 AI 评审仍需单独记录。

@@ -126,3 +126,7 @@ The [offline Lumenfall review](VISUAL_VALIDATION.md#lumenfall-runtime-review) bi
 ### Review follow-up
 
 [Convert findings to tasks and compare review rounds](VISUAL_VALIDATION.md#turn-findings-into-tasks). Evidence remains linked to each build. Conflicts and unassessed items stay open. This is sequential review support. Fresh-context independence, parallel host isolation and real-device testing remain unverified.
+
+### M4.1 — Scoped delivery and replay
+
+[Prepare scoped tasks and check the review snapshot](COORDINATION.md). The browser job compares serial and concurrent builds of Tideway and Studio against the played files. These are deterministic builders. The M2/M3 exit conditions, real isolated agent trials and independent review are tracked separately.
