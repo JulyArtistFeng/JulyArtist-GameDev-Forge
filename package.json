@@ -2,7 +2,7 @@
   "name": "julyartist-gamedev-forge",
   "version": "0.7.0-alpha",
   "private": true,
-  "description": "Engine-neutral AI game-development execution, production Skills and verification toolkit.",
+  "description": "Pinned Playwright browser-test dependency for GameDev-Forge showcases and generated-game journeys.",
   "scripts": {
     "test:browser": "python scripts/lumenfall_recheck.py --run",
     "posttest:browser": "node scripts/test_tideway.cjs && node scripts/test_studio.cjs && python scripts/coordination_trial.py && node scripts/test_pilot.cjs"
