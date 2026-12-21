@@ -274,3 +274,13 @@ The optional nested Git project test passed locally on Linux with Godot 4.8.stab
 ## Review follow-up exercise
 
 The [earlier desktop and mobile run](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/50028435323) and [PR #9 merge run](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/50029759868) supplied two real capture packets. A targeted AI visual check found the last digit of the mobile objective on a second line in the first run and the complete counter on one line in the second. The follow-up comparison reported resolution for mobile-playing.png and kept the other eleven observations unassessed. This check did not involve a human panel. Multi-reviewer conflicts are exercised with synthetic inputs.
+
+
+## 0.7.0-alpha consolidation candidate — 2026-12-21
+
+- Consolidates the merged mainline through M4: PRs #1–#16 are closed and merged.
+- Mainline includes 22 child Skills plus the root router (23 total), static routing coverage, art/audio-first production gates, production orchestration and persistent project state, host capability discovery, baseline/worktree safety, visual/runtime evidence, repair/build verification, offline Studio, browser and Godot Tideway generation, scoped coordination/review snapshots, and the bounded paired takeover pilot.
+- Latest pre-release main commit: `bb7a1d0cf9294d2725520ed65b9a5b3042512b17`; quality run [50738073854](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/50738073854) completed successfully (5-job workflow).
+- Version metadata is being aligned to `0.7.0-alpha` across VERSION, package.json, README and the root Skill.
+- This consolidation does not claim the open production gates are passed: intended-host model routing, real-host secure parallel isolation, broad independently adjudicated benchmarks, human visual/audio/listening approval, representative physical-device tests and arbitrary private-game production runs remain NOT ASSESSED or pending.
+- Historical `v0.6.0-alpha` remains unchanged. The new release must point to the exact post-consolidation commit and its own successful quality run.
