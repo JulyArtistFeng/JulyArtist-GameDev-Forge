@@ -23,7 +23,11 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 
 能直接采用的概念稿，就按选定部分落地。将同一主体的造型、姿态、站位、环境和界面分别绑定到依据图，逐项记录采用与舍弃的细节。拆出可复用的题匾、图标和控件，保留实际文本与操作。每个状态都要核对实机，修正差异后复测。项目特例只在对应项目生效。
 
-Follow the [concept and runtime comparison](docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance). The optional record shared with GDD Forge 6.8 checks per-state findings, reference status and build digests. Use the [validation notes](docs/VISUAL_VALIDATION.md) for coverage and limits.
+Follow the [concept and runtime comparison](docs/VISUAL_TARGETS.md#carry-a-design-through-every-appearance). The optional record shared with JulyArtist-GDD-Forge checks per-state findings, reference status and build digests. Use the [validation notes](docs/VISUAL_VALIDATION.md) for coverage and limits.
+
+The 0.7.0-alpha consolidation includes all merged work through M4: scoped task handoffs and review snapshots, deterministic serial/concurrent build replay, a paired existing-project takeover pilot, multi-step undo/redo, generated browser and Godot Tideway projects, and the offline Chinese game studio. See [M4 pilot report](docs/M4_PILOT_REPORT.md), [coordination protocol](docs/COORDINATION.md), and [Godot Tideway guide](docs/TIDEWAY_GODOT.md).
+
+This remains an alpha production toolchain, not a claim that arbitrary games can be shipped autonomously. Real-host agent isolation, broad independent benchmarks, human visual/audio approval, physical-device testing and production-project validation remain explicit open gates.
 
 ## What 0.5.0-alpha adds
 
