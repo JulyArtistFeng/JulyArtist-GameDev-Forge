@@ -7,12 +7,19 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 ## Current package
 
 - Product: `JulyArtist-GameDev-Forge`
-- Candidate version: `0.6.0-alpha`
+- Current version: `0.7.0-alpha`
 - Root Skill ID: `gamedev-forge` (stable routing identity)
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
-- Status: alpha; PR #1 (art/audio-first production), PR #2 (production orchestrator + M2.4–M2.6 quality system) and PR #3 (M2.6.1 source-byte verification) are merged into main. Release remains a separate, explicitly authorized step.
+- Status: alpha milestone release candidate; M4 paired takeover pilot and Tideway multi-step redo are integrated into `main`. See [M4 pilot closeout](docs/M4_PILOT_REPORT.md). The prior `v0.6.0-alpha` release is preserved.
 
-## What 0.6.0-alpha adds
+## What 0.7.0-alpha adds
+
+- Consolidates the M4 paired game-takeover pilot and Tideway multi-step redo into the mainline release candidate.
+- Preserves the six original candidate submissions and blind-review records, plus the integrated showcase evidence.
+- Documents the pilot findings and their limits in [M4 pilot closeout](docs/M4_PILOT_REPORT.md); no unsupported claim of general agent superiority or commercial production readiness is made.
+- Aligns the root `VERSION`, npm package metadata and root Skill version at `0.7.0-alpha`.
+
+## What 0.6.0-alpha added
 
 能直接采用的概念稿，就按选定部分落地。将同一主体的造型、姿态、站位、环境和界面分别绑定到依据图，逐项记录采用与舍弃的细节。拆出可复用的题匾、图标和控件，保留实际文本与操作。每个状态都要核对实机，修正差异后复测。项目特例只在对应项目生效。
 
@@ -91,7 +98,7 @@ GitHub Actions quality workflows run checks only. They do not create tags, GitHu
 
 ## Project baseline safety
 
-Before editing an existing repository, run [Project Baseline Protocol](docs/PROJECT_BASELINE_PROTOCOL.md) and `scripts/audit_project_baseline.py`. The audit is read-only, records exact Git/worktree state and never authorizes in-place edits. Stop before mutation when the audit reports a dirty tree or an active Git operation. M3.1 is merged; see [CI 49874331963](https://github.com/JulyArtistFeng/JulyArtist-GameDev-Forge/actions/runs/49874331963).
+Before editing an existing repository, run [Project Baseline Protocol](docs/PROJECT_BASELINE_PROTOCOL.md) and `scripts/audit_project_baseline.py`. The audit is read-only, records exact Git/worktree state and never authorizes in-place edits. Stop before mutation when the audit reports a dirty tree or an active Git operation. M4 is merged; see the [M4 pilot closeout](docs/M4_PILOT_REPORT.md) and its linked exact-commit CI evidence.
 
 ## Super-agent operating model
 

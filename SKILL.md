@@ -3,7 +3,7 @@ name: gamedev-forge
 description: "Execute approved game designs through project inspection, specialist game-production workflows, bounded implementation, real playtesting, testing, debugging, performance and delivery. Use for game implementation and production. Not a replacement for JulyArtist-GDD-Forge or permission to change approved design."
 ---
 
-# JulyArtist-GameDev-Forge 0.6.0-alpha
+# JulyArtist-GameDev-Forge 0.7.0-alpha
 
 Turn approved design and a verified project baseline into a playable, polished and evidenced game. The root Skill is the single accountable production orchestrator; specialists are loaded only when needed. This is an execution/production system, not a GDD generator.
 
