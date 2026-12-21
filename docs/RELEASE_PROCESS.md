@@ -21,8 +21,8 @@ Before any release, a maintainer must explicitly initiate the release and verify
 - Review the release candidate and its evidence.
 - Build from a clean checkout of the exact validated commit.
 - Verify the artifact and record SHA-256 hashes.
-- Have the maintainer initiate the GitHub Release/tag or other publication action deliberately.
-- Confirm the published tag points to the validated commit and that uploaded artifacts match the recorded hashes.
+- Have the maintainer initiate publication deliberately. For this repository, create a **new** branch named `release-request/vX.Y.Z-alpha-<12-char-validated-main-sha>` from the exact validated `main` commit. The dedicated release-request workflow checks that the branch was newly created by the repository owner, the embedded SHA matches current `main`, VERSION/package/root Skill metadata agree, and the exact commit has a successful `quality` run before creating a prerelease. This is the explicit release action; ordinary pushes to `main` never publish.
+- Confirm the published tag points to the validated commit. This source-only alpha release has no uploaded binary artifacts; if artifacts are added later, verify their hashes against the recorded build.
 - Record the release URL, timestamp, commit, artifact hashes and any follow-up issue.
 
 ## Forbidden shortcuts

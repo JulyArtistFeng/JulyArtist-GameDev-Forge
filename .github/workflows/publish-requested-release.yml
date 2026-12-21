@@ -1,0 +1,68 @@
+name: Publish explicitly requested release
+
+on:
+  push:
+    branches:
+      - "release-request/**"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    if: github.event.created == true && github.actor == 'JulyArtistFeng' && github.repository == 'JulyArtistFeng/JulyArtist-GameDev-Forge'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate exact release request and publish
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const match = context.ref.match(/^refs\/heads\/release-request\/(v\d+\.\d+\.\d+-alpha)-([0-9a-f]{12})$/);
+            if (!match) throw new Error('Invalid release request branch name');
+            const [, tag, shortSha] = match;
+            const version = tag.slice(1);
+            const main = (await github.rest.git.getRef({...repo, ref: 'heads/main'})).data.object.sha;
+            if (!main.startsWith(shortSha)) throw new Error('Release request does not match current main HEAD');
+
+            async function readText(path) {
+              const file = (await github.rest.repos.getContent({...repo, path, ref: main})).data;
+              return Buffer.from(file.content, 'base64').toString('utf8');
+            }
+            const versionFile = (await readText('VERSION')).trim();
+            const packageJson = JSON.parse(await readText('package.json'));
+            const skill = await readText('SKILL.md');
+            if (versionFile !== version || packageJson.version !== version || !skill.includes('# JulyArtist-GameDev-Forge ' + version)) {
+              throw new Error('Release metadata mismatch');
+            }
+
+            const runs = (await github.rest.actions.listWorkflowRunsForHeadCommit({...repo, head_sha: main, per_page: 100})).data.workflow_runs;
+            const quality = runs.find(run => run.name === 'quality' && run.head_branch === 'main' && run.event === 'push' && run.status === 'completed' && run.conclusion === 'success');
+            if (!quality) throw new Error('No successful quality workflow for the exact main commit');
+
+            const releases = (await github.rest.repos.listReleases({...repo, per_page: 100})).data;
+            if (releases.some(release => release.tag_name === tag)) throw new Error('Release tag already exists; refusing to overwrite');
+
+            const body = [
+              'Consolidated alpha source release for JulyArtist-GameDev-Forge.',
+              '',
+              'Includes all merged repository work through M4: production orchestrator and specialist Skills, art/audio-first gates, project safety and evidence systems, Lumenfall, offline Studio, Tideway browser/Godot generation, scoped coordination, paired takeover pilot and multi-step redo.',
+              '',
+              'This is an alpha toolchain release, not a certification of commercial game quality or autonomous production on arbitrary projects. Human visual/audio approval, physical-device validation, intended-host routing benchmarks and secure real-host parallel isolation remain open.',
+              '',
+              'Source commit: ' + main,
+              'Quality run: ' + quality.html_url,
+              'Previous releases and tags are preserved. No binary artifacts are attached.'
+            ].join('\n');
+
+            const release = await github.rest.repos.createRelease({
+              ...repo,
+              tag_name: tag,
+              target_commitish: main,
+              name: 'JulyArtist-GameDev-Forge ' + version,
+              prerelease: true,
+              draft: false,
+              body
+            });
+            core.info(release.data.html_url);

@@ -12,12 +12,21 @@ A modular, engine-neutral Skill system for turning an approved design and verifi
 - Design interface: JulyArtist-GDD-Forge `gdd-handoff/1`
 - Status: alpha milestone release candidate; M4 paired takeover pilot and Tideway multi-step redo are integrated into `main`. See [M4 pilot closeout](docs/M4_PILOT_REPORT.md). The prior `v0.6.0-alpha` release is preserved.
 
-## What 0.7.0-alpha adds
+## What 0.7.0-alpha consolidates
 
-- Consolidates the M4 paired game-takeover pilot and Tideway multi-step redo into the mainline release candidate.
-- Preserves the six original candidate submissions and blind-review records, plus the integrated showcase evidence.
-- Documents the pilot findings and their limits in [M4 pilot closeout](docs/M4_PILOT_REPORT.md); no unsupported claim of general agent superiority or commercial production readiness is made.
-- Aligns the root `VERSION`, npm package metadata and root Skill version at `0.7.0-alpha`.
+This release consolidates all merged work through M4, rather than introducing only the latest pilot.
+
+- **Production super-agent core:** one accountable orchestrator, persistent project state, host-capability discovery, specialist routing and a conditional isolated-team operating model.
+- **Production disciplines:** game loop, implementation, asset production, audio design, game feel, technical art, game UI/UX, architecture review, testing, debugging, performance, gameplay verification and build/release preparation.
+- **Quality and evidence:** read-only project/worktree audit, task evidence ledger, visual target/runtime comparison, exploratory playtesting, creative quality review, cross-pack content integrity and source-byte provenance checks.
+- **Art/audio-first pipeline:** visual/audio bibles, golden samples, presentation-first slice, player-ready demo gate, reusable pipelines and explicit human review requirements.
+- **Runnable examples and adapters:** Lumenfall browser showcase, offline Chinese game studio, Tideway browser generator, optional Godot project generator and Godot adapter verification.
+- **M4 coordination:** scoped work orders, review snapshots, serial/concurrent deterministic replay, paired Tideway takeover pilot, retained candidate submissions and multi-step redo.
+- **Compatibility:** stable root Skill ID `gamedev-forge`; JulyArtist-GDD-Forge remains the design authority through `gdd-handoff/1`.
+
+See [M4 pilot closeout](docs/M4_PILOT_REPORT.md), [roadmap](docs/ROADMAP.md), [coordination protocol](docs/COORDINATION.md), [Godot guide](docs/TIDEWAY_GODOT.md) and [validation report](docs/VALIDATION_REPORT.md).
+
+This is an **alpha source release**. It does not certify arbitrary game production, commercial visual/audio quality, human playtesting, physical-device performance, intended-host routing accuracy or secure parallel execution on every host. Those gates remain explicit and evidence-bound..
 
 ## What 0.6.0-alpha added
 
