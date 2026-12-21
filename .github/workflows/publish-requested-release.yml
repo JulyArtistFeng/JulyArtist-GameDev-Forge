@@ -37,7 +37,7 @@ jobs:
               throw new Error('Release metadata mismatch');
             }
 
-            const runs = (await github.rest.actions.listWorkflowRuns({...repo, branch: 'main', head_sha: main, per_page: 100})).data.workflow_runs;
+            const runs = (await github.rest.actions.listWorkflowRunsForRepo({...repo, branch: 'main', head_sha: main, per_page: 100})).data.workflow_runs;
             const quality = runs.find(run => run.name === 'quality' && run.head_branch === 'main' && run.head_sha === main && run.event === 'push' && run.status === 'completed' && run.conclusion === 'success');
             if (!quality) throw new Error('No successful quality workflow for the exact main commit');
 
