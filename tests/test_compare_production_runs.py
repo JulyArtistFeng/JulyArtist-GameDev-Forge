@@ -43,3 +43,34 @@ class ProductionComparison(unittest.TestCase):
             self.pair[arm]["scores"]["visual_quality"] = 5
         self.pair["direct"]["human_review"] = False
         self.assertIsNone(compare(self.doc)["paired"]["visual_quality"]["median_delta"])
+
+    def test_coordination_metrics(self):
+        for arm in self.doc["arms"]:
+            self.pair[arm]["coordination"].update(journey="pass", rework_minutes=5,
+                retries=1, integration_conflicts=0, criteria={"ui": "verified", "sound": "missing"})
+        team = self.pair["forge"]["coordination"]
+        team.update(rework_minutes=3, integration_conflicts=1, journey="fail")
+        team["criteria"]["sound"] = "verified"
+        result = compare(self.doc)
+        self.assertEqual(result["arms"]["forge"]["completed"], 0)
+        self.assertEqual(result["arms"]["forge"]["journeys"], {"fail": 1})
+        for k, d in [("rework_minutes", -2), ("integration_conflicts", 1),
+                     ("journey_passed", -1), ("evidence_coverage", .5)]:
+            self.assertEqual(result["paired"][k]["median_delta"], d)
+
+    def test_legacy_and_unknown(self):
+        del self.pair["forge"]["coordination"]
+        report = compare(self.doc)
+        self.assertEqual(report["paired"]["journey_passed"]["omitted"], 1)
+        self.assertEqual(report["arms"]["forge"]["journeys"], {"not_assessed": 1})
+        self.assertIsNone(report["paired"]["evidence_coverage"]["median_delta"])
+
+    def test_reject_bad_coordination(self):
+        record = self.pair["forge"]["coordination"]
+        for key, value in [("integration_conflicts", True), ("retries", -1),
+                           ("criteria", {"other": "verified"}), ("journey", "winning")]:
+            old = record[key]
+            record[key] = value
+            with self.assertRaises(ValueError):
+                compare(self.doc)
+            record[key] = old

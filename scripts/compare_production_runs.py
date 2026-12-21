@@ -13,6 +13,30 @@ CONTROLS = ("case", "brief_sha256", "baseline", "host", "model", "tools", "devic
 METRICS = ("minutes_to_build", "minutes_to_approval", "cost_usd", "interventions", "regressions")
 
 
+COORDINATION = ("rework_minutes", "integration_conflicts", "retries", "journey_passed", "evidence_coverage")
+
+
+def coordination(row):
+    details = row.get("coordination")
+    if details is None:
+        return dict.fromkeys(COORDINATION)
+    expected = {"rework_minutes", "integration_conflicts", "retries", "journey", "criteria"}
+    require(type(details) is dict and set(details) == expected, "invalid coordination record")
+    for field in ("integration_conflicts", "retries", "rework_minutes"):
+        v = details[field]
+        require(v is None or (known(v) and (field == "rework_minutes" or type(v) is int)), "invalid "+field)
+    outcome = details["journey"]
+    require(outcome in (None, "pass", "fail"), "invalid journey result")
+    criteria = details["criteria"]
+    require(type(criteria) is dict and criteria and all(nonempty(k) and k.strip() == k for k in criteria)
+            and all(v in ("verified", "missing", "rejected", None) for v in criteria.values()),
+            "invalid acceptance criteria")
+    coverage = None if None in criteria.values() else sum(v == "verified" for v in criteria.values())/len(criteria)
+    return dict(rework_minutes=details["rework_minutes"], integration_conflicts=details["integration_conflicts"],
+                retries=details["retries"], journey_passed=None if outcome is None else int(outcome == "pass"),
+                evidence_coverage=coverage)
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -28,6 +52,8 @@ def nonempty(s):
 
 def template():
     row = dict.fromkeys(CONTROLS + METRICS)
+    row["coordination"] = dict(rework_minutes=None, integration_conflicts=None, retries=None,
+                               journey=None, criteria={"replace-with-criterion-id": None})
     row.update(case=CASES["cases"][0]["id"], outcome=None, hard_failures=[], evidence=None,
                human_review=False, scores=dict.fromkeys(DIMENSIONS))
     return {"format": "production-pairs/1", "arms": ["direct", "forge"],
@@ -67,6 +93,8 @@ def compare(doc):
     pairs = doc["pairs"]
     require(type(pairs) is list and pairs, "no trials")
     evidence, ids, conditions = set(), set(), None
+    criterion_ids = None
+    observed = {}
     for pair in pairs:
         require(set(pair) == {"id", *arms} and nonempty(pair["id"]) and pair["id"] not in ids,
                 "unpaired or repeated attempt")
@@ -74,6 +102,12 @@ def compare(doc):
         for arm in arms:
             row = pair[arm]
             check(row)
+            observed[pair["id"], arm] = coordination(row)
+            if row.get("coordination") is not None:
+                ids_now = set(row["coordination"]["criteria"])
+                if criterion_ids is None:
+                    criterion_ids = ids_now
+                require(ids_now == criterion_ids, "different acceptance criteria")
             current = {k: row[k] for k in CONTROLS}
             if conditions is None:
                 conditions = current
@@ -82,7 +116,8 @@ def compare(doc):
             evidence.add(row["evidence"].strip())
 
     def complete(row):
-        return row["outcome"] == "complete" and not row["hard_failures"]
+        return (row["outcome"] == "complete" and not row["hard_failures"]
+                and coordination(row)["journey_passed"] != 0)
 
     results = {}
     for arm in arms:
@@ -92,12 +127,17 @@ def compare(doc):
                             human_reviews=sum(r["human_review"] for r in rows),
                             hard_failures={p["id"]: p[arm]["hard_failures"] for p in pairs if p[arm]["hard_failures"]},
                             missing={k: sum(r[k] is None for r in rows) for k in METRICS})
+        results[arm]["journeys"] = dict(Counter(
+            {0: "fail", 1: "pass", None: "not_assessed"}[observed[p["id"], arm]["journey_passed"]]
+            for p in pairs))
     differences = {}
-    for key in (*METRICS, *DIMENSIONS):
+    for key in (*METRICS, *DIMENSIONS, *COORDINATION):
         values = []
         for p in pairs:
             left, right = [p[a] for a in arms]
-            if key in DIMENSIONS:
+            if key in COORDINATION:
+                left, right = [observed[p["id"], a] for a in arms]
+            elif key in DIMENSIONS:
                 if not all(r["human_review"] and complete(r) for r in (left, right)):
                     continue
                 left, right = left["scores"], right["scores"]
@@ -108,6 +148,7 @@ def compare(doc):
         differences[key] = dict(pairs=len(values), omitted=len(pairs)-len(values),
                                 median_delta=statistics.median(values) if values else None)
     return dict(conditions=conditions, arms=results, pilot=len(pairs) < 3,
+                coordination_criteria=sorted(criterion_ids or []),
                 direction=f"{arms[1]} minus {arms[0]}", paired=differences,
                 scope="Self-reported inputs. Verify evidence and review independence separately.")
 

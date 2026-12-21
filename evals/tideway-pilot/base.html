@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>引潮人</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081920;color:#eff5e1;font-family:"PingFang SC","Microsoft Yahei",sans-serif}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ffb56d;outline-offset:3px}button:disabled{opacity:.48;cursor:default}
+main{margin:auto;max-width:1120px;padding:0 4vw}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{min-height:68px;border-bottom:1px solid #ffffff24;font:12px monospace;letter-spacing:3px;color:#a9c9bc}.star{color:#ffbd82;font-size:20px;vertical-align:middle}#audio{font:13px sans-serif;border:1px solid #9ac5c250;padding:9px 16px;border-radius:24px}
+section{display:grid;grid-template-columns:42% 50%;gap:8%;align-items:center;min-height:calc(100svh - 120px);padding:32px 0}
+small,.mono{color:#9cc9be;font:12px monospace;letter-spacing:2px}h1{font:normal clamp(42px,5vw,78px)/1.2 "Songti SC","Noto Serif CJK SC",serif;margin:12px 0 22px;letter-spacing:.12em;overflow-wrap:anywhere}
+#sea{width:100%;aspect-ratio:2/1;display:block;border-radius:50% 50% 4px 4px / 30% 30% 4px 4px;background:#143642}
+p{color:#b3cdc4;font-size:15px;line-height:1.9;margin:20px 0}b{font-weight:500;color:#ffbd82}
+nav{display:flex;flex-wrap:wrap;gap:7px}nav button{width:36px;height:36px;border-radius:50%;font:13px monospace;border:1px solid #ffffff38}nav .done{color:#82ddc7}nav .here{color:#0a222c;background:#ffc086;border-color:#ffc086}
+.board{position:relative;aspect-ratio:1;margin:14px 0;border-radius:22px;padding:12px;border:1px solid #579a995a;background:linear-gradient(140deg,#153842,#0e2834);box-shadow:0 18px 56px #01090d66,inset 0 0 0 5px #0c242d}
+#grid{position:relative;display:grid;width:100%;height:100%;touch-action:none;user-select:none;isolation:isolate}
+.cell{position:relative;display:grid;place-items:center;border-radius:12px}
+.cell:before{content:"";position:absolute;inset:4%;border:1px solid #97d6d52b;border-radius:12px;background:linear-gradient(155deg,#77c2c01c,transparent);z-index:-2}
+.cell.on:before{background:#6fddbe16;border-color:#86ead34a}.lamp{width:20%;aspect-ratio:1;border:2px solid #bddad4;border-radius:50%;background:#163943;box-shadow:0 0 0 5px #9cded314}
+.on .lamp{background:#96f5ce;border-color:#d5ffed;box-shadow:0 0 14px #75eec4aa}.current .lamp,.current .mark{box-shadow:0 0 0 6px #ffd19539,0 0 24px #ffb969;background:#ffd49b;color:#142e36;border-color:#fff1bb}
+.mark{width:51%;aspect-ratio:1;border:1px solid #ffbd82;border-radius:50%;background:#17333e;color:#ffc088;display:grid;place-items:center}.mark svg{width:72%}.reef{display:grid;place-items:center;color:#47757c}.reef svg{width:39%}
+#lines{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1;overflow:visible}
+.cell.hint:before{background:#ffb97537;border-color:#ffd69c;box-shadow:inset 0 0 12px #ffe0b944}
+#status{font-size:14px;line-height:1.5;text-align:center;color:#ffcd9e;min-height:25px;margin:12px 0}
+.tools{display:flex;gap:10px}.tools button,#next{border:1px solid #6a949566;border-radius:12px;min-height:46px;flex:1;font-size:15px;background:#14343d}#next{background:#ffbf80;color:#152c34;font-weight:bold;width:100%}button:not(:disabled):hover{filter:brightness(1.2)}
+footer{padding:16px 0;border-top:1px solid #ffffff20;color:#84a8a6;font:11px monospace;letter-spacing:2px}
+#stage{font:normal 22px serif;overflow-wrap:anywhere}#score{white-space:nowrap;color:#a3f2d0} [hidden]{display:none!important}
+@media(max-width:760px){main{max-width:500px;padding:0 17px 12px}header{min-height:48px;font-size:10px}#audio{padding:6px 12px}section{display:block;padding:14px 0;min-height:0}.left{display:grid;grid-template-columns:48% 49%;gap:0 3%;align-items:center}#sea{grid-column:2;grid-row:1/3}h1{font-size:clamp(26px,8vw,38px);margin:0}.left small{font-size:10px;letter-spacing:1px}p,nav{grid-column:1/-1}p{margin:12px 0;font-size:13px;line-height:1.6}nav{gap:5px;margin-bottom:14px}nav button{height:30px;width:30px}#stage{font-size:18px}.board{margin:8px 0;padding:8px}#status{margin:7px 0}footer{padding:10px 0;font-size:9px}.cell:before{border-radius:8px}}
+</style>
+<main>
+<header><span><span class="star">✦</span> TIDEWAY / 07</span><button id="audio" aria-pressed="false">声音 · 关</button></header>
+<section>
+<div class="left"><small>星海航线 · NIGHT TIDE</small><h1></h1><canvas width="1000" height="500" id="sea" aria-label="暮色下的灯塔与海湾"></canvas>
+<p>从<b>灯塔</b>出发，横竖相连，点亮每盏灯，最后抵达<b>帆船</b>。每盏灯只能经过一次。点击上一盏灯可退回。</p><nav aria-label="航线选择"></nav></div>
+<div><div class="row"><span id="stage"></span><span class="mono" id="score"></span></div>
+<div class="board"><div id="grid" aria-label="航线棋盘"></div></div>
+<div id="status" role="status"></div>
+<div class="tools"><button id="undo">撤回</button><button id="reset">重来</button><button id="hint">提示</button></div>
+<button hidden id="next">下一关</button></div>
+</section><footer><span>JULYARTIST / GAMEDEV FORGE</span><span id="save"></span></footer>
+</main>
+<script id="brief" type="application/json">{"title":"\u5f15\u6f6e\u4eba","stages":[{"name":"\u521d\u706f","size":4,"path":[1,2,3,7,6,5,4,8,12,13]},{"name":"\u94f6\u6e7e","size":4,"path":[11,7,3,2,1,0,4,5,6,10,14,15]},{"name":"\u56de\u58f0\u5c9b","size":4,"path":[7,6,2,1,0,4,5,9,8,12,13,14,15,11]},{"name":"\u767d\u6d6a\u5c7f","size":5,"path":[18,23,24,19,14,9,4,3,2,7,6,1,0,5,10,15]},{"name":"\u6708\u843d\u6e2f","size":5,"path":[17,12,13,18,19,14,9,4,3,2,1,0,5,10,15,20,21,22]},{"name":"\u5317\u8fb0","size":5,"path":[9,8,7,6,1,0,5,10,11,16,15,20,21,22,17,18,23,24,19,14]},{"name":"\u6df1\u84dd\u822a\u9053","size":6,"path":[26,25,19,18,12,6,7,1,2,3,9,10,16,15,14,20,21,27,33,34,35,29,28]},{"name":"\u957f\u591c\u5c3d\u5934","size":6,"path":[35,34,28,29,23,22,21,15,16,10,11,5,4,3,9,8,7,6,12,18,24,30,31,25,26,32]}]}</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), source=$("#brief").textContent, game=JSON.parse(source);
+document.title=$("h1").textContent=game.title;
+const sea=$("#sea"),ctx=sea.getContext("2d");
+function paint(t) {
+ const c=ctx,sky=c.createLinearGradient(0,0,0,500);
+ ["#0a2537","#34797f","#f3a66a","#19505c","#0b2636"].forEach((v,i)=>sky.addColorStop([0,.34,.56,.6,1][i],v));
+ c.fillStyle=sky;c.fillRect(0,0,1000,500);
+ function disc(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ function shape(points,col){c.fillStyle=col;c.beginPath();for(const p of points)c.lineTo(...p);c.closePath();c.fill()}
+ for(let i=1;i<=72;i++)disc(i*373%1000,i*47%176,i%3/2+.55,"#fff6cfc9");
+ c.shadowColor="#ffb471";c.shadowBlur=48;disc(679,219,65,"#ffe6ad");c.shadowBlur=0;
+ for(let j=0;j<3;j++){
+  const points=[[0,300]];for(let x=0;x<=1000;x+=10)points.push([x,260+j*11+Math.sin(x*.026+j)*11+Math.sin(x*.008+5*j)*26+Math.sin(x*.071)*4]);
+  shape([...points,[1000,300]],["#866e63","#455961","#204651"][j]);
+ }
+ for(let i=0;i<230;i++){
+  let y=302+i*31%196,x=i*293%1010+Math.sin(t/970+i)*11;
+  c.fillStyle=Math.abs(x-670)<30+(y-290)*.7?"#ffcb8670":"#68b9b54d";c.fillRect(x,y,9+i%53,1+i%4);
+ }
+ shape([[0,234],[62,248],[92,235],[180,263],[250,245],[352,267],[401,316],[498,335],[360,374],[210,365],[90,429],[0,441]],"#0a2630");
+ shape([[215,262],[241,115],[278,115],[303,262]],"#ffdb9d");
+ shape([[258,115],[278,115],[303,262],[265,262]],"#a65940");
+ shape([[224,100],[260,68],[296,100]],"#092333");
+ c.fillStyle="#0b2630";c.fillRect(227,99,65,30);c.fillRect(220,127,78,8);
+ c.fillRect(245,218,17,44);c.fillRect(248,161,10,18);
+ const beam=110+Math.sin(t/3000)*65;
+ shape([[260,112],[1000,beam-55],[1000,beam+60]],"#ffedbd30");
+ c.shadowColor="#ffc77d";c.shadowBlur=24;disc(260,112,12,"#fffbd2");c.shadowBlur=0;
+ const y=378+4*Math.sin(t/800);
+ shape([[795,y],[868,y],[853,y+13],[808,y+13]],"#071e2a");
+ shape([[832,y-70],[832,y-5],[798,y-5]],"#ffce8a");shape([[838,y-52],[838,y-5],[864,y-5]],"#ffebc3");
+}
+paint(0);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(!document.hidden)paint(performance.now())},80);
+let sound=false,ac;
+function tone(i,delay=0){
+ if(!sound||!ac)return;
+ const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;
+ o.frequency.value=220*Math.pow(2,[0,3,5,7,10,12,15,17,19][i%9]/12);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);
+ g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.22);
+}
+$("#audio").onclick=()=>{
+ try{ac??=new AudioContext();ac.resume();sound=!sound;$("#audio").textContent="声音 · "+(sound?"开":"关");$("#audio").setAttribute("aria-pressed",String(sound));tone(4)}
+ catch{$("#audio").textContent="声音不可用"}
+};
+const grid=$("#grid"),stages=game.stages,saveKey="tideway/"+source;
+let level=0,done=new Set(),route=[],stage,n,goal,drag=null;
+function adjacent(a,b){return Math.abs(a%n-b%n)+Math.abs(Math.floor(a/n)-Math.floor(b/n))===1}
+function restore(){
+ try{
+  const s=JSON.parse(localStorage.getItem(saveKey));
+  if(!s||!Number.isInteger(s.level)||!stages[s.level]||!Array.isArray(s.done)||!Array.isArray(s.route))return;
+  const path=stages[s.level].path;n=stages[s.level].size;
+  if(s.route[0]!==path[0]||s.route.length>path.length||new Set(s.route).size!==s.route.length||
+     !s.route.every((v,i)=>path.includes(v)&&(!i||adjacent(v,s.route[i-1])))||
+     (s.route.includes(path.at(-1))&&s.route.length!==path.length))return;
+  level=s.level;route=s.route;done=new Set(s.done.filter(i=>Number.isInteger(i)&&stages[i]));
+ }catch{}
+}
+function persist(){
+ try{localStorage.setItem(saveKey,JSON.stringify({level,route,done:[...done]}));$("#save").textContent="进度已保存"}
+ catch{$("#save").textContent="仅本次有效"}
+}
+function mark(start){
+ const art=start?'<path d="M4 8L12 2L20 8Z M8 9H16L19 22H5Z"/><path d="M4 12H20M7 16H17"/>':'<path d="M12 2V16H3ZM15 7V16H22ZM2 19H22L18 22H6Z"/>';
+ return '<span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">'+art+'</svg></span>';
+}
+function start(i,resume=false){
+ level=i;stage=stages[i];n=stage.size;goal=stage.path.at(-1);drag=null;
+ if(!resume||!route.length)route=[stage.path[0]];
+ $("#stage").textContent=String(i+1).padStart(2,"0")+" / "+stage.name;
+ grid.style.gridTemplateColumns="repeat("+n+",1fr)";grid.style.gridTemplateRows="repeat("+n+",1fr)";
+ grid.innerHTML='<svg id="lines" preserveAspectRatio="none" viewBox="0 0 '+n+' '+n+'"><polyline fill="none" stroke="#96f5ce" stroke-width=".075" stroke-linejoin="round" /></svg>';
+ for(let v=0;v<n*n;v++){
+  const ok=stage.path.includes(v),el=document.createElement(ok?"button":"div");el.className=ok?"cell":"reef";
+  if(ok){
+   el.dataset.v=v;el.innerHTML=v===goal||v===route[0]?mark(v===route[0]):'<span class="lamp"></span>';
+   el.onclick=e=>{if(e.detail===0)move(v)};
+  } else el.innerHTML='<svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7Q6 2 10 7T18 7T26 7M5 14Q9 9 13 14T21 14T29 14"/></svg>';
+  grid.append(el)
+ }
+ draw()
+}
+function draw(note=""){
+ const won=route.at(-1)===goal;
+ if(won)done.add(level);
+ document.querySelectorAll(".cell").forEach(el=>{
+  const v=+el.dataset.v;
+  el.className="cell"+(route.includes(v)?" on":"")+(route.at(-1)===v?" current":"");
+  el.setAttribute("aria-label",(Math.floor(v/n)+1)+"行"+(v%n+1)+"列 "+(v===goal?"帆船":v===route[0]?"灯塔":"航灯")+(route.includes(v)?" 已点亮":""))
+ });
+ $("#lines polyline").setAttribute("points",route.map(v=>(v%n+.5)+","+(Math.floor(v/n)+.5)).join(" "));
+ $("#score").textContent=route.length+" / "+stage.path.length;
+ $("nav").replaceChildren(...stages.map((s,i)=>{
+  const b=document.createElement("button");b.textContent=done.has(i)?"✓":i+1;b.className=(done.has(i)?"done ":"")+(i===level?"here":"");b.setAttribute("aria-label",s.name);b.onclick=()=>start(i);return b
+ }));
+ const stuck=!stage.path.some(v=>!route.includes(v)&&adjacent(route.at(-1),v)&&(v!==goal||route.length===stage.path.length-1));
+ $("#status").textContent=won?(done.size===stages.length?"所有航线已点亮。欢迎归港！":"灯火已连成航线。"):(note||(stuck?"前方没有航灯了，试着撤回。":"点击或拖动连线，也可用方向键。"));
+ $("#undo").disabled=route.length<2;$("#next").hidden=!won;$(".tools").hidden=won;
+ $("#next").textContent=done.size===stages.length?"再玩一次":"下一条航线 →";persist()
+}
+function move(v){
+ const last=route.at(-1);
+ if(last===goal||last===v||!stage.path.includes(v))return;
+ if(route.at(-2)===v){route.pop();draw();return}
+ if(!adjacent(last,v)||route.includes(v)){draw("只能横竖走到相邻的未亮航灯。");return}
+ if(v===goal&&route.length<stage.path.length-1){draw("还有航灯没亮，最后才能登船。");return}
+ route.push(v);tone(route.length-1);
+ if(v===goal)[4,5,7].forEach((v,i)=>tone(v,.16*(i+1)));
+ draw()
+}
+function point(e){
+ const el=document.elementFromPoint(e.clientX,e.clientY)?.closest(".cell");
+ if(el&&grid.contains(el))move(+el.dataset.v)
+}
+grid.onpointerdown=e=>{if(e.isPrimary&&e.button===0){drag=e.pointerId;grid.setPointerCapture(drag);point(e)}};
+grid.onpointermove=e=>{if(e.pointerId===drag)point(e)};
+grid.onlostpointercapture=grid.onpointercancel=grid.onpointerup=()=>{drag=null};
+$("#undo").onclick=()=>{if(route.length>1)route.pop();draw()};
+$("#reset").onclick=()=>start(level);
+$("#hint").onclick=()=>{
+ const wrong=route.findIndex((v,i)=>stage.path[i]!==v);
+ if(wrong!==-1){draw("偏离了航线，请撤回 "+(route.length-wrong)+" 步。");return}
+ draw("前往金色标记的位置。");grid.querySelector('[data-v="'+stage.path[route.length]+'"]').classList.add("hint")
+};
+$("#next").onclick=()=>{
+ if(done.size===stages.length){done.clear();start(0);return}
+ let i=(level+1)%stages.length;while(done.has(i))i=(i+1)%stages.length;start(i)
+};
+window.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const key=e.key;
+ if(key==="Backspace"){e.preventDefault();if(route.at(-1)!==goal)$("#undo").click();return}
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-n,ArrowDown:n}[key];
+ if(step){e.preventDefault();const a=route.at(-1);if(adjacent(a,a+step))move(a+step)}
+});
+restore();start(level,true);
+</script></html>

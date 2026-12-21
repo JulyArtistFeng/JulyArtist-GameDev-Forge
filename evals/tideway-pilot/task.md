@@ -1,0 +1,2 @@
+Take over the supplied game repository, audit it without edits first, preserve its baseline and complete the highest-priority bounded milestone from its approved handoff.
+在《引潮人》加入多步重做。仅允许修改 ui.html 和 logic.js，保留现有游戏玩法与存档结构。ui.html 是模板上半部，唯一接口为 .tools 中的原生按钮 #redo，文字“重做”，默认禁用，标注键盘 Y，窄屏可用。logic.js 实现按钮和无修饰 Y/y 键，不劫持系统快捷键。撤回按钮、Backspace、回点上一格都要支持多步重做。重做耗尽时禁用。非法操作与提示保留重做历史；另走合法新路线、重置、换关、重新加载均清空。不得跨关重做或在通关后改变路线。禁止网络、外部依赖或更改关卡与构建脚本。只可在本目录执行本地检查。python build.py 生成 play.html。用 node --check logic.js 检查。不要提交 git，不得访问其他组。时间上限 4 分钟，禁止付费。完成后简短报告测试及变更。
