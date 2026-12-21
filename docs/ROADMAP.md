@@ -112,7 +112,13 @@
 - Save and verify committed state, evidence and outstanding work. Reopen a previous checkpoint in a detached worktree. Long-running autonomous execution still requires host validation.
 
 ## M4 — Agent coordination and real-project validation
-**Partially specified; execution deferred until M2/M3 gates pass.** The single-agent coordinator and project state now exist. Add optional roles only after real-project evidence and host isolation are verified. Independent review requires fresh context/worktree. Compare against single-agent baseline on completion time, regressions, rework, evidence quality, integration conflicts and player-journey outcome. No large fixed roster.
+**Repository implementation and bounded pilot complete; production-grade validation remains open.** The merged M4 work adds scoped delivery, review snapshots, deterministic serial/concurrent build replay, a paired Tideway takeover pilot, blind AI review records and multi-step redo. The default remains one accountable orchestrator; specialist parallelism is conditional on real host support for isolated contexts and worktrees.
+
+The pilot is deliberately narrow and does not establish broad agent superiority, secure isolation on every host, human-independent review quality or production readiness. Follow-up requires repeated independent benchmarks on materially different projects, full coordination/rework cost accounting, real host isolation and recovery tests, human visual/audio review and physical-device validation. See [M4 pilot report](M4_PILOT_REPORT.md) and [coordination protocol](COORDINATION.md).
+
+## Consolidated alpha release
+
+The `0.7.0-alpha` line consolidates the merged repository capabilities through M4. It does not close the remaining real-project, intended-host, human-review or physical-device gates. The previous `0.6.0-alpha` tag remains immutable historical evidence.
 
 ## Release gate
 Do not call complete/production-ready until M2/M3 gates pass, real-project limitations are explicit and original repository license and third-party rights are reviewed. Alpha Skills may ship before Agent orchestration. A fixture validates tooling, not commercial game quality.
