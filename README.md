@@ -215,3 +215,7 @@ The original materials in this repository are released under the **MIT License**
 运行 `python scripts/build_tideway_godot.py my-game`，在 Godot 4.8 中导入新目录下的 `project.godot`，按 F5 运行。鼠标单击或方向键移动，Backspace 撤回，H 提示，R 重置，M 静音，过关后按 Enter 继续。自定义数据可通过 `--brief` 传入，格式见 examples/tideway.json。浏览器和 Godot 使用相同的关卡路线，显示和操作各自实现。Godot 版暂不支持网页存档或 Studio 的项目文件。
 
 [Godot 工程复验步骤](docs/TIDEWAY_GODOT.md)
+
+### 《引潮人》多步重做
+
+网页版支持连续撤回和重做。点击上一格、按 Backspace 或点「撤回」，再用 Y 或「重做」恢复。换关、重开、刷新或手动走出下一步会清空重做历史。旧存档格式保持不变。参见[六份匿名交付的对照实验](evals/tideway-pilot/README.md)。

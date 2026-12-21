@@ -134,3 +134,7 @@ The [offline Lumenfall review](VISUAL_VALIDATION.md#lumenfall-runtime-review) bi
 ### M3.10 — Playable Godot project
 
 [Build Tideway and replay the exported project](TIDEWAY_GODOT.md) from the same brief as its browser version. The installed-engine test covers eight stages through the game input handler in source and PCK. Visual review, actual device input and listening are separate checks.
+
+### M4.2 — Existing game pilot
+
+[Three paired Tideway submissions](../evals/tideway-pilot/README.md) compare direct and split ownership in fresh model contexts, followed by two blind AI reviews and browser replay. The first narrow pilot is implemented. The same-host file boundary is cooperative. This does not close the real-project, human, device or production gates.

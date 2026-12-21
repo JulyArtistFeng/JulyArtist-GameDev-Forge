@@ -1,0 +1,565 @@
+{
+  "A": {
+    "arm": "direct",
+    "pair": 1,
+    "patch": [
+      [
+        26,
+        26,
+        [
+          "#redo::after{content:\" Y\";font:12px monospace;color:#a9c9bc}\n",
+          "@media(max-width:360px){.tools{gap:5px;flex-wrap:wrap}.tools button{flex-basis:54px}}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" disabled aria-keyshortcuts=\"Y\" title=\"重做 (Y)\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        91,
+        91,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#undo\").disabled=won||route.length<2;$(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        145,
+        146,
+        [
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());\n",
+          " draw()\n",
+          "}\n",
+          "function move(v,redo=false){\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v)return undo();\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " if(redo)redoStack.pop();else redoStack.length=0;\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=()=>{if(redoStack.length)move(redoStack.at(-1),true)};\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if(!e.shiftKey&&!e.isComposing&&(key===\"y\"||key===\"Y\")){\n",
+          "  if(!$(\"#redo\").disabled){e.preventDefault();$(\"#redo\").click()}\n",
+          "  return\n",
+          " }\n"
+        ]
+      ]
+    ],
+    "sha256": "ee751b09c9d78ec270e248c009dd8f5db7d5cf263475d7b3dbeacfcd85bfbc8c",
+    "window_seconds": 54.561,
+    "worker_seconds": [
+      54.561
+    ]
+  },
+  "B": {
+    "arm": "direct",
+    "pair": 3,
+    "patch": [
+      [
+        22,
+        23,
+        [
+          ".tools{display:flex;flex-wrap:wrap;gap:10px}.tools button{min-width:48px}.tools button,#next{border:1px solid #6a949566;border-radius:12px;min-height:46px;flex:1;font-size:15px;background:#14343d}#next{background:#ffbf80;color:#152c34;font-weight:bold;width:100%}button:not(:disabled):hover{filter:brightness(1.2)}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" disabled aria-keyshortcuts=\"Y\" title=\"重做 (Y)\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        90,
+        90,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#undo\").disabled=won||route.length<2;$(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v)return undo();\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " redoStack.length=0;\n",
+          " advance(v)\n",
+          "}\n",
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());draw()\n",
+          "}\n",
+          "function redo(){\n",
+          " if(!redoStack.length||route.at(-1)===goal)return;\n",
+          " advance(redoStack.pop())\n",
+          "}\n",
+          "function advance(v){\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=redo;\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if((key===\"y\"||key===\"Y\")&&!e.shiftKey&&!e.isComposing&&!e.defaultPrevented){\n",
+          "  if(redoStack.length){e.preventDefault();redo()}\n",
+          "  return\n",
+          " }\n"
+        ]
+      ]
+    ],
+    "sha256": "8ff5c4fd31614b79de0d13196805280dc34bbce58ca2b41adb933db33c2a24bd",
+    "window_seconds": 34.816,
+    "worker_seconds": [
+      34.816
+    ]
+  },
+  "C": {
+    "arm": "direct",
+    "pair": 2,
+    "patch": [
+      [
+        22,
+        23,
+        [
+          ".tools{display:flex;flex-wrap:wrap;gap:10px}.tools button{min-width:48px}.tools button,#next{border:1px solid #6a949566;border-radius:12px;min-height:46px;flex:1;font-size:15px;background:#14343d}#next{background:#ffbf80;color:#152c34;font-weight:bold;width:100%}button:not(:disabled):hover{filter:brightness(1.2)}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" type=\"button\" disabled aria-keyshortcuts=\"Y\" title=\"重做 (Y)\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        90,
+        90,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#undo\").disabled=won||route.length<2;\n",
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "}\n",
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());\n",
+          " draw()\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v)return undo();\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " if(redoStack.at(-1)===v)redoStack.pop();\n",
+          " else redoStack.length=0;\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=()=>{if(redoStack.length)move(redoStack.at(-1))};\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if(!e.shiftKey&&!e.isComposing&&(key===\"y\"||key===\"Y\")){\n",
+          "  e.preventDefault();$(\"#redo\").click();return\n",
+          " }\n"
+        ]
+      ]
+    ],
+    "sha256": "1924ee3605f6d0b831ebaeaa327ad5d9f84bb6b4fc95269b3e049d6d1396a3ca",
+    "window_seconds": 35.149,
+    "worker_seconds": [
+      35.149
+    ]
+  },
+  "D": {
+    "arm": "team",
+    "pair": 3,
+    "patch": [
+      [
+        23,
+        23,
+        [
+          "#redo::after{content:attr(aria-keyshortcuts);margin-left:5px;font:12px monospace;color:#9cc9be}\n",
+          "@media(max-width:310px){.tools{display:grid;grid-template-columns:1fr 1fr}}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" type=\"button\" disabled aria-keyshortcuts=\"Y\" title=\"重做 (Y)\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        90,
+        90,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#undo\").disabled=won||route.length<2;$(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "}\n",
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());\n",
+          " draw()\n",
+          "}\n",
+          "function redo(){\n",
+          " if(!redoStack.length||route.at(-1)===goal)return;\n",
+          " route.push(redoStack.pop());\n",
+          " tone(route.length-1);\n",
+          " draw()\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v)return undo();\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=redo;\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if(!e.shiftKey&&(key===\"y\"||key===\"Y\")){e.preventDefault();redo();return}\n"
+        ]
+      ]
+    ],
+    "sha256": "269cfe858eaa21961c8ce3bdca7b2c28fa72ad2712e49948ffb764912319290c",
+    "window_seconds": 27.524,
+    "worker_seconds": [
+      12.995,
+      27.524
+    ]
+  },
+  "E": {
+    "arm": "team",
+    "pair": 2,
+    "patch": [
+      [
+        22,
+        23,
+        [
+          ".tools{display:flex;flex-wrap:wrap;gap:10px}.tools button{min-width:46px}.tools button,#next{border:1px solid #6a949566;border-radius:12px;min-height:46px;flex:1;font-size:15px;background:#14343d}#next{background:#ffbf80;color:#152c34;font-weight:bold;width:100%}button:not(:disabled):hover{filter:brightness(1.2)}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" type=\"button\" disabled aria-keyshortcuts=\"Y\" title=\"重做（键盘 Y）\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        91,
+        91,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#undo\").disabled=won||route.length<2;\n",
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "}\n",
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());\n",
+          " draw()\n",
+          "}\n",
+          "function redo(){\n",
+          " if(!redoStack.length||route.at(-1)===goal)return;\n",
+          " advance(redoStack.pop())\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v){undo();return}\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " redoStack.length=0;\n",
+          " advance(v)\n",
+          "}\n",
+          "function advance(v){\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=redo;\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if(!e.shiftKey&&!e.isComposing&&(key===\"y\"||key===\"Y\")){\n",
+          "  if(redoStack.length&&route.at(-1)!==goal){e.preventDefault();redo()}\n",
+          "  return\n",
+          " }\n"
+        ]
+      ]
+    ],
+    "sha256": "b9f93aa34fded3fd32b8dbed4c94791228164653688468217bd88648a950235d",
+    "window_seconds": 38.228,
+    "worker_seconds": [
+      12.847,
+      34.301
+    ]
+  },
+  "F": {
+    "arm": "team",
+    "pair": 1,
+    "patch": [
+      [
+        26,
+        26,
+        [
+          "@media(max-width:360px){.tools{gap:6px}}\n"
+        ]
+      ],
+      [
+        35,
+        36,
+        [
+          "<div class=\"tools\"><button id=\"undo\">撤回</button><button id=\"redo\" type=\"button\" disabled aria-keyshortcuts=\"Y\" title=\"重做（Y）\">重做</button><button id=\"reset\">重来</button><button id=\"hint\">提示</button></div>\n"
+        ]
+      ],
+      [
+        91,
+        91,
+        [
+          "const redoStack=[];\n"
+        ]
+      ],
+      [
+        112,
+        112,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        142,
+        143,
+        [
+          " $(\"#redo\").disabled=won||!redoStack.length;\n",
+          " $(\"#undo\").disabled=won||route.length<2;$(\"#next\").hidden=!won;$(\".tools\").hidden=won;\n"
+        ]
+      ],
+      [
+        144,
+        144,
+        [
+          "}\n",
+          "function undo(){\n",
+          " if(route.length<2||route.at(-1)===goal)return;\n",
+          " redoStack.push(route.pop());\n",
+          " draw()\n",
+          "}\n",
+          "function redo(){\n",
+          " if(!redoStack.length||route.at(-1)===goal)return;\n",
+          " route.push(redoStack.pop());\n",
+          " tone(route.length-1);\n",
+          " draw()\n"
+        ]
+      ],
+      [
+        148,
+        149,
+        [
+          " if(route.at(-2)===v)return undo();\n"
+        ]
+      ],
+      [
+        151,
+        151,
+        [
+          " redoStack.length=0;\n"
+        ]
+      ],
+      [
+        162,
+        163,
+        [
+          "$(\"#undo\").onclick=undo;\n",
+          "$(\"#redo\").onclick=redo;\n"
+        ]
+      ],
+      [
+        176,
+        176,
+        [
+          " if(!e.shiftKey&&!e.isComposing&&(key===\"y\"||key===\"Y\")){\n",
+          "  e.preventDefault();redo();return\n",
+          " }\n"
+        ]
+      ]
+    ],
+    "sha256": "db4c85ab9e297c8299166edfce5068aaec4d84c702d80dbad53264539a790b26",
+    "window_seconds": 26.046,
+    "worker_seconds": [
+      11.162,
+      26.046
+    ]
+  }
+}
