@@ -7,7 +7,7 @@ All notable releases of JulyArtist-GameDev-Forge are documented here.
 ### Consolidated
 - Consolidates the full merged mainline through M4, not only the final pilot increment.
 - Includes the production orchestrator, persistent project state, host capability routing and conditional specialist-team model.
-- Includes the 22 specialist Skills plus the stable root router: production planning, implementation, game loop, art/audio, game feel, technical art, UI/UX, architecture, testing, debugging, performance, gameplay verification and release preparation.
+- Includes 22 specialist Skills plus the stable root router: production planning, implementation, game loop, art/audio, game feel, technical art, UI/UX, architecture, testing, debugging, performance, gameplay verification and release preparation.
 - Includes visual target/runtime review, exploratory playtesting, creative quality review, cross-pack content integrity, source-byte verification, project baseline/worktree safety and the task verification ledger.
 - Includes the art/audio-first pipeline, reusable production bible templates, player-ready demo gate and explicit human review requirements.
 - Includes Lumenfall browser showcase, offline Chinese game studio, Tideway browser and Godot generation, Godot adapter checks, M4 scoped coordination, deterministic serial/concurrent replay, paired takeover pilot and multi-step redo.
